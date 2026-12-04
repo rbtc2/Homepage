@@ -14,6 +14,11 @@ const HUB_LINKS = [
     desc: '푸터 주소·연락처, 단체 후원(회원가입 신청 링크)',
   },
   {
+    href: '/admin/settings/menus',
+    title: '메뉴 노출',
+    desc: '헤더 대분류·소메뉴 숨김과 표시',
+  },
+  {
     href: '/admin/settings/history',
     title: '연혁',
     desc: '단체 소개 연혁 페이지 항목',

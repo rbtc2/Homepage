@@ -657,7 +657,7 @@
 }
 
 .adm-settings__feedback {
-  margin: 0;
+  margin: 0 0 1rem;
   padding: 0.65rem 0.85rem;
   font-size: 0.8125rem;
   line-height: 1.45;
@@ -739,6 +739,61 @@
 /* author display:flex가 UA [hidden]보다 우선해 탭 내용이 겹쳐 보이는 것 방지 */
 .adm-site-tabs__panel[hidden] {
   display: none !important;
+}
+
+.adm-nav-vis {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.adm-nav-vis__section {
+  margin: 0;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.adm-nav-vis__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.adm-nav-vis__row input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--brand, #124fa6);
+  cursor: pointer;
+}
+
+.adm-nav-vis__row--section {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.adm-nav-vis__children {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0.7rem 0 0 1.55rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.adm-nav-vis__row--muted {
+  color: var(--muted);
+  cursor: default;
+}
+
+.adm-nav-vis__row--muted input {
+  cursor: default;
 }
 
 .adm-settings__field-hint {

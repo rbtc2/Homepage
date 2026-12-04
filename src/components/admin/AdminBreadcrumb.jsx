@@ -30,6 +30,7 @@ const SETTINGS_BASE = '/admin/settings';
 
 const SETTINGS_SUBPAGE_LABELS = {
   '/admin/settings/site': '사이트 기본 정보',
+  '/admin/settings/menus': '메뉴 노출',
   '/admin/settings/history': '연혁',
   '/admin/settings/account': '관리자 계정',
 };

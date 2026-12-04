@@ -1,5 +1,5 @@
 import Footer from '@/components/Footer';
-import Header from '@/components/Header';
+import SiteHeader from '@/components/SiteHeader';
 
 export const metadata = {
   title: {
@@ -11,7 +11,7 @@ export const metadata = {
 export default function EnLayout({ children }) {
   return (
     <>
-      <Header locale="en" />
+      <SiteHeader locale="en" />
       {children}
       <Footer locale="en" />
     </>

@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { normalizeHiddenNavKeys } from './nav-visibility';
 import { supabase } from './supabase';
 
 /** DB 마이그레이션 전·오류 시 푸터 기본값 */
@@ -63,4 +64,24 @@ export const getSiteFooterSettings = unstable_cache(
   fetchSiteFooterFromDb,
   ['site-footer-settings'],
   { tags: ['site-footer'] }
+);
+
+async function fetchNavHiddenState() {
+  const { data, error } = await supabase
+    .from('site_settings')
+    .select('nav_hidden')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (error || !data) {
+    return { keys: [], ready: false };
+  }
+  return { keys: normalizeHiddenNavKeys(data.nav_hidden), ready: true };
+}
+
+/** 헤더 숨김 키와 저장 가능 여부. 조회 실패 시 메뉴는 전부 노출. */
+export const getNavHiddenState = unstable_cache(
+  fetchNavHiddenState,
+  ['site-nav-hidden-state'],
+  { tags: ['site-nav'] }
 );

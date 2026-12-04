@@ -1,10 +1,10 @@
 import Footer from '@/components/Footer';
-import Header from '@/components/Header';
+import SiteHeader from '@/components/SiteHeader';
 
 export default function SiteLayout({ children }) {
   return (
     <>
-      <Header locale="ko" />
+      <SiteHeader locale="ko" />
       {children}
       <Footer locale="ko" />
     </>

@@ -7,6 +7,7 @@ const SETTINGS_NAV = [
   { href: '/admin/settings', label: '개요', exact: true },
   { href: '/admin/settings/account', label: '관리자 계정' },
   { href: '/admin/settings/site', label: '사이트 기본 정보' },
+  { href: '/admin/settings/menus', label: '메뉴 노출' },
   { href: '/admin/settings/history', label: '연혁' },
 ];
 
@@ -38,7 +39,7 @@ export default function SettingsLayoutClient({ children }) {
         </nav>
 
         <p className="adm-settings__notice" role="status">
-          「사이트 기본 정보」와 「연혁」은 저장 시 반영됩니다.
+          「사이트 기본 정보」, 「메뉴 노출」, 「연혁」은 저장 시 반영됩니다.
         </p>
 
         {children}

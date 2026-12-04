@@ -12,14 +12,16 @@ import {
   toEnPath,
   toKoPath,
 } from '@/lib/i18n';
+import { filterVisibleNav } from '@/lib/nav-visibility';
 
-export default function Header({ locale = 'ko' }) {
+export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const ui = HEADER_UI[locale] ?? HEADER_UI.ko;
   const langHref = locale === 'en' ? toKoPath(pathname) : toEnPath(pathname);
+  const sections = filterVisibleNav(NAV_ITEMS, hiddenNavKeys);
 
   useEffect(() => {
     fetch('/api/auth/check')
@@ -49,9 +51,13 @@ export default function Header({ locale = 'ko' }) {
           />
         </Link>
 
-        <nav className="header__nav" aria-label={ui.navAria}>
-          <ul className="header__nav-grid">
-            {NAV_ITEMS.map((section) => {
+        {sections.length > 0 ? (
+          <nav className="header__nav" aria-label={ui.navAria}>
+            <ul
+              className="header__nav-grid"
+              style={{ '--nav-cols': String(sections.length) }}
+            >
+            {sections.map((section) => {
               const sectionLabel = section.label[locale];
               return (
                 <li key={section.id} className="header__nav-cell">
@@ -89,8 +95,9 @@ export default function Header({ locale = 'ko' }) {
                 </li>
               );
             })}
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        ) : null}
 
         <div className="header__tools">
           {isAdmin ? (
