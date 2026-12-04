@@ -1,56 +1,176 @@
 /* ── Projects (진행사업) ────────────────────────────────────────
-   페이지 제목과 같은 왼쪽 선 아래의 사업 목록.
-   번호는 페이지 라벨과 같은 작은 글자. 설명이 있을 때만 이름 아래에 한 문장.
+   소개 페이지와 같은 에디토리얼. 카드·그림자·남색 표지 없음.
+   본문은 왼쪽, 문장 안의 문화와 교육 순서는 오른쪽 목차.
    ─────────────────────────────────────────────────────────────── */
 
-.pj {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-
-.pj-list {
-  box-sizing: border-box;
+.pj-wrap {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 var(--pad-x);
-  list-style: none;
+  padding: clamp(2rem, 5vw, 3rem) var(--pad-x) clamp(3.5rem, 8vw, 5.5rem);
 }
 
-.pj-item {
-  margin: 0;
-  padding: 1.2rem 0 1.45rem;
+.pj-open {
+  max-width: 40rem;
+  padding-top: clamp(0.25rem, 1vw, 0.5rem);
+  border-top: 2px solid var(--ink);
 }
 
-.pj-item + .pj-item {
-  border-top: 1px solid var(--line);
+.pj-en {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem 0.85rem;
+  margin: clamp(1.35rem, 3vw, 1.75rem) 0 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-.pj-item__index {
-  margin: 0 0 0.4rem;
+.pj-en__no {
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
   color: var(--brand);
 }
 
-.pj-item__title {
+.pj-title {
   margin: 0;
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
   font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.pj-lead {
+  margin: clamp(1.15rem, 2.5vw, 1.5rem) 0 0;
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.75;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.pj-lead__emph {
+  color: var(--brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pj-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 18.5rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+  padding-top: clamp(2rem, 4.5vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.pj-prose > p:not(.pj-close) {
+  margin: 0;
+  max-width: 38rem;
+  font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.9;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.pj-index__label {
+  margin: 0 0 0.85rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--brand);
+}
+
+.pj-fields {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem 1.25rem;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.pj-fields li {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.pj-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pj-steps li {
+  display: grid;
+  grid-template-columns: 1.85rem minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.72rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.pj-steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.pj-steps__no {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+.pj-steps__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.45;
   color: var(--ink);
   word-break: keep-all;
 }
 
-.pj-item__summary {
-  margin: 0.45rem 0 0;
-  max-width: 40rem;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  letter-spacing: -0.012em;
+.pj-prose .pj-close {
+  max-width: 32rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  padding-top: clamp(1.35rem, 3vw, 1.75rem);
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.2rem, 2.1vw, 1.4375rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.7;
-  color: var(--muted);
-  word-break: keep-all;
+  color: #001c65;
+}
+
+@media (max-width: 52rem) {
+  .pj-body {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-index {
+    padding-top: 0.25rem;
+  }
 }
