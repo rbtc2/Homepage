@@ -1,23 +1,12 @@
-import ProjectsComingSoon from '@/components/projects/ProjectsComingSoon';
+import EnPendingPage from '@/components/en/EnPendingPage';
+import SourcePage from '@/app/(site)/projects/page';
 
-export const metadata = {
-  title: 'Ongoing projects',
-  description: 'The WORLD RIGHTS ongoing projects page is under development.',
-};
+export const metadata = { title: 'Ongoing projects' };
 
-export default function EnProjectsPage() {
+export default function EnProjectsPage(props) {
   return (
-    <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">What we do</p>
-          <h1 className="page-header__title" id="projects-heading">
-            Ongoing projects
-          </h1>
-        </div>
-      </div>
-
-      <ProjectsComingSoon locale="en" />
-    </main>
+    <EnPendingPage>
+      <SourcePage {...props} />
+    </EnPendingPage>
   );
 }

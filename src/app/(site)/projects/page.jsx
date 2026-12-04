@@ -1,8 +1,8 @@
-import ProjectsComingSoon from '@/components/projects/ProjectsComingSoon';
+import ProjectsCatalog from '@/components/projects/ProjectsCatalog';
 
 export const metadata = {
   title: '진행사업 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
-  description: '월드라이츠 진행사업 소개 페이지는 개발 예정입니다.',
+  description: '월드라이츠 진행사업. 이주여성 문화강사 양성.',
 };
 
 export default function ProjectsPage() {
@@ -17,7 +17,7 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      <ProjectsComingSoon locale="ko" />
+      <ProjectsCatalog />
     </main>
   );
 }
