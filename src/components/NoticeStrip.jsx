@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getPinnedNotices, localizeNotices } from '@/lib/notices';
+import { canReadNavSection } from '@/lib/nav-access';
 
 const HOME_PINNED_LIMIT = 2;
 
@@ -18,6 +19,7 @@ function ArrowIcon() {
 }
 
 export default async function NoticeStrip({ locale = 'ko' }) {
+  if (!(await canReadNavSection('/notices'))) return null;
   let pinnedNotices = [];
   try {
     const pinned = localizeNotices(await getPinnedNotices(), locale);

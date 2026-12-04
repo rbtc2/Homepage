@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { normalizeHiddenNavKeys } from './nav-visibility';
+import { normalizeHiddenNavKeys, normalizeLockedNavKeys } from './nav-visibility';
 import { supabase } from './supabase';
 
 /** DB 마이그레이션 전·오류 시 푸터 기본값 */
@@ -67,21 +67,42 @@ export const getSiteFooterSettings = unstable_cache(
 );
 
 async function fetchNavHiddenState() {
-  const { data, error } = await supabase
+  const both = await supabase
+    .from('site_settings')
+    .select('nav_hidden, nav_locked')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (!both.error && both.data) {
+    return {
+      keys: normalizeHiddenNavKeys(both.data.nav_hidden),
+      lockedKeys: normalizeLockedNavKeys(both.data.nav_locked),
+      ready: true,
+      passwordReady: true,
+    };
+  }
+
+  const hiddenOnly = await supabase
     .from('site_settings')
     .select('nav_hidden')
     .eq('id', 1)
     .maybeSingle();
 
-  if (error || !data) {
-    return { keys: [], ready: false };
+  if (!hiddenOnly.error && hiddenOnly.data) {
+    return {
+      keys: normalizeHiddenNavKeys(hiddenOnly.data.nav_hidden),
+      lockedKeys: [],
+      ready: true,
+      passwordReady: false,
+    };
   }
-  return { keys: normalizeHiddenNavKeys(data.nav_hidden), ready: true };
+
+  return { keys: [], lockedKeys: [], ready: false, passwordReady: false };
 }
 
-/** 헤더 숨김 키와 저장 가능 여부. 조회 실패 시 메뉴는 전부 노출. */
+/** 헤더 숨김·소메뉴 비밀번호와 저장 가능 여부. 조회 실패 시 메뉴는 전부 노출되고 비밀번호는 꺼집니다. */
 export const getNavHiddenState = unstable_cache(
   fetchNavHiddenState,
-  ['site-nav-hidden-state'],
+  ['site-nav-state-v3'],
   { tags: ['site-nav'] }
 );

@@ -16,7 +16,7 @@ const HUB_LINKS = [
   {
     href: '/admin/settings/menus',
     title: '메뉴 노출',
-    desc: '헤더 대분류·소메뉴 숨김과 표시',
+    desc: '헤더 대분류·소메뉴 숨김과 표시, 소메뉴 비밀번호',
   },
   {
     href: '/admin/settings/history',

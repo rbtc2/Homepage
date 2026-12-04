@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getWrNewsPage, localizeWrNewsPosts } from '@/lib/wr-news';
 import { SITE_IMAGE } from '@/lib/site-image';
+import { canReadNavSection } from '@/lib/nav-access';
 
 const LIST_PATH_KO = '/wr-news';
 const LIST_PATH_EN = '/en/wr-news';
@@ -46,6 +47,7 @@ function Chevron() {
 }
 
 export default async function HomeWrNewsBlock({ locale = 'ko' }) {
+  if (!(await canReadNavSection('/wr-news'))) return null;
   const isEn = locale === 'en';
   const listPath = isEn ? LIST_PATH_EN : LIST_PATH_KO;
 

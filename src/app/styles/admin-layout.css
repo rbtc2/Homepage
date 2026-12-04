@@ -796,6 +796,30 @@
   cursor: default;
 }
 
+.adm-settings__card--menus {
+  max-width: 42rem;
+}
+
+.adm-nav-vis__child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.adm-nav-vis__lock {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nav-lock {
+  max-width: 40rem;
+  margin: clamp(2rem, 6vw, 4.5rem) auto;
+  padding: 0 var(--pad-x);
+}
+
 .adm-settings__field-hint {
   margin: 0.15rem 0 0;
   font-size: 0.75rem;
