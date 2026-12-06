@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import LoginModal from '@/components/LoginModal';
@@ -14,6 +14,20 @@ import {
 } from '@/lib/i18n';
 import { filterVisibleNav } from '@/lib/nav-visibility';
 
+/** 가장 넓은 항목 기준으로, 한 줄에 들어가는 최대 칸 수. */
+function phoneNavColumns(widths, available, gap) {
+  const count = widths.length;
+  if (count === 0) return 0;
+  const rowWidth = (cols) => {
+    const widest = [...widths].sort((a, b) => b - a).slice(0, cols);
+    return widest.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, cols - 1);
+  };
+  if (rowWidth(count) <= available + 1) return count;
+  let cols = Math.ceil(count / 2);
+  while (cols > 1 && rowWidth(cols) > available + 1) cols -= 1;
+  return cols;
+}
+
 export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -22,6 +36,36 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
   const ui = HEADER_UI[locale] ?? HEADER_UI.ko;
   const langHref = locale === 'en' ? toKoPath(pathname) : toEnPath(pathname);
   const sections = filterVisibleNav(NAV_ITEMS, hiddenNavKeys);
+  const navRef = useRef(null);
+  const [phoneCols, setPhoneCols] = useState(null);
+
+  useLayoutEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+
+    const apply = () => {
+      const narrow = window.matchMedia('(max-width: 640px)').matches;
+      if (!narrow) {
+        setPhoneCols((prev) => (prev === null ? prev : null));
+        return;
+      }
+      const items = [...el.querySelectorAll(':scope > .header__nav-cell .header__nav-item')];
+      const widths = items.map((item) => item.getBoundingClientRect().width);
+      const gap = Number.parseFloat(getComputedStyle(el).columnGap) || 0;
+      const next = phoneNavColumns(widths, el.clientWidth, gap);
+      const resolved = next === items.length ? null : next;
+      setPhoneCols((prev) => (prev === resolved ? prev : resolved));
+    };
+
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    window.addEventListener('resize', apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', apply);
+    };
+  }, [sections.length, locale]);
 
   useEffect(() => {
     fetch('/api/auth/check')
@@ -54,8 +98,13 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
         {sections.length > 0 ? (
           <nav className="header__nav" aria-label={ui.navAria}>
             <ul
+              ref={navRef}
               className="header__nav-grid"
-              style={{ '--nav-cols': String(sections.length) }}
+              data-phone-wrap={phoneCols ? 'balance' : undefined}
+              style={{
+                '--nav-cols': String(sections.length),
+                ...(phoneCols ? { '--nav-phone-cols': String(phoneCols) } : null),
+              }}
             >
             {sections.map((section) => {
               const sectionLabel = section.label[locale];
