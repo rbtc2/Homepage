@@ -1,17 +1,140 @@
 export const metadata = {
   title: '프로그램 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
-  description: '월드라이츠의 파트너십 프로그램을 소개합니다.',
+  description:
+    '월드라이츠의 문화 프로그램은 이주여성 전문 문화강사와 함께하는 참여형 문화체험입니다. 기업의 워크숍부터 소규모 모임까지, 즐거움과 사회적 가치를 한 자리에서 만듭니다.',
 };
 
 export default function PartnershipProgramsPage() {
   return (
-    <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">파트너십</p>
-          <h1 className="page-header__title">프로그램</h1>
+    <main className="pp" role="main">
+      <section className="pp-hero">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Culture for Impact</p>
+          <h1>
+            우리의 즐거운 하루가,
+            <br />
+            누군가의 새로운 기회로.
+          </h1>
+          <p className="pp-lede">
+            함께하는 사람들에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운
+            가능성을.
+          </p>
         </div>
-      </div>
+        <div className="pp-photo pp-photo--wide" role="img" aria-label="사진 자리">
+          <strong>(사진)</strong>
+          <span>16:9 · 여럿이 한 테이블에 모인 장면</span>
+        </div>
+        <div className="pp-wrap pp-hero__after">
+          <p className="pp-lede">
+            기업의 워크숍부터 교육기관의 특별활동, 소규모 모임까지. 월드라이츠와 함께 즐거움과
+            사회적 가치를 더하는 특별한 시간을 만들어보세요.
+          </p>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-01">
+        <div className="pp-wrap pp-split">
+          <div>
+            <p className="pp-kicker">Section 01 · Culture for Impact</p>
+            <h2 id="pp-section-01">
+              우리의 즐거운 하루가,
+              <br />
+              누군가의 새로운 기회로.
+            </h2>
+            <p className="pp-lede pp-lede--spaced">
+              임직원에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운 가능성을.
+              월드라이츠와 함께 의미 있는 워크숍을 만들어보세요.
+            </p>
+          </div>
+          <div className="pp-photo pp-photo--portrait" role="img" aria-label="사진 자리">
+            <strong>(사진)</strong>
+            <span>4:5 · 강사와 참가자</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-02">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 02 · 프로그램의 차별성</p>
+          <h2 id="pp-section-02">
+            즐거움과 사회적 가치,
+            <br />
+            이제 하나의 프로그램으로.
+          </h2>
+          <p className="pp-lede pp-lede--spaced">
+            월드라이츠의 문화 프로그램은 이주여성 전문 문화강사와 함께하는 참여형 문화체험
+            프로그램입니다. 새로운 문화를 경험하고, 함께하는 사람들과 소통하며, 일상 속에서
+            자연스럽게 사회적 가치를 만들어갈 수 있습니다.
+          </p>
+          <div className="pp-rows">
+            <article className="pp-row">
+              <b>01</b>
+              <h3>특별한 문화 경험</h3>
+              <p>
+                익숙한 일상에서 벗어나 세계 곳곳의 문화를 직접 배우고 경험하는 특별한 시간을
+                제공합니다.
+              </p>
+            </article>
+            <article className="pp-row">
+              <b>02</b>
+              <h3>함께하며 쌓는 유대감</h3>
+              <p>함께 만들고 이야기를 나누는 과정에서 자연스러운 소통과 교류, 팀빌딩을 경험합니다.</p>
+            </article>
+            <article className="pp-row">
+              <b>03</b>
+              <h3>일상 속 다양성과 포용</h3>
+              <p>서로 다른 문화를 직접 경험하며 문화적 다양성과 상호 존중의 가치를 발견합니다.</p>
+            </article>
+            <article className="pp-row">
+              <b>04</b>
+              <h3>지속 가능한 사회공헌</h3>
+              <p>
+                프로그램 참여를 통해 이주여성의 전문 강사 활동과 지속적인 경제활동 기회를
+                지원합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-03">
+        <div className="pp-wrap">
+          <p className="pp-kicker">03 · 참여 대상 안내</p>
+          <h2 id="pp-section-03">
+            함께하는 곳이라면,
+            <br />
+            어디든 특별한 문화 경험을.
+          </h2>
+          <p className="pp-lede pp-lede--spaced">
+            조직의 규모나 형태에 관계없이, 함께하는 사람들과 의미 있는 시간을 만들고 싶은 누구나
+            월드라이츠와 함께할 수 있습니다.
+          </p>
+          <div className="pp-cols">
+            <article className="pp-col">
+              <h3>기업 및 단체</h3>
+              <p>임직원 워크숍, 팀빌딩, 사내 복지, ESG·CSR 프로그램</p>
+            </article>
+            <article className="pp-col">
+              <h3>학교 및 교육기관</h3>
+              <p>세계문화 교육, 방과후 활동, 학원·태권도장 특별수업, 방학 특강</p>
+            </article>
+            <article className="pp-col">
+              <h3>공공기관 및 지역사회</h3>
+              <p>복지관, 도서관, 주민센터, 문화센터, 지역 축제 및 문화행사</p>
+            </article>
+            <article className="pp-col">
+              <h3>소규모 모임 및 커뮤니티</h3>
+              <p>동호회, 사내 소모임, 가족 모임, 친목 모임, 커뮤니티 특별활동</p>
+            </article>
+          </div>
+          <div className="pp-close">
+            <h2>작은 모임도 환영합니다.</h2>
+            <p className="pp-lede">
+              참여 인원과 연령, 모임의 목적에 맞는 프로그램을 함께 기획해 드립니다.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

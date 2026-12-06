@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>안 A · 이어지는 구성</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#f7f6f3; --ink:#111; --muted:#5f5f5c; --line:#dedcd6; --photo:#e7e6e1; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans KR",sans-serif; line-height:1.7; }
+    .chrome { position:sticky; top:0; z-index:5; background:#111; color:var(--paper); font-size:12px; letter-spacing:.08em; padding:9px 28px; }
+    .wrap { width:min(1160px, calc(100% - 72px)); margin:0 auto; }
+    .kicker { margin:0; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; }
+    h1,h2,h3 { font-weight:700; letter-spacing:-.045em; }
+    h1 { margin:36px 0 28px; font-size:clamp(36px,3.6vw,52px); line-height:1.28; }
+    h2 { margin:16px 0 0; font-size:clamp(32px,3.4vw,48px); line-height:1.32; }
+    .lede { max-width:38em; margin:0; color:var(--muted); font-size:16px; }
+    .lede + .lede { margin-top:16px; }
+    .photo { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:var(--photo); border:1px solid var(--line); text-align:center; }
+    .photo strong { font-weight:500; letter-spacing:.16em; font-size:13px; }
+    .photo span { color:var(--muted); font-size:11px; letter-spacing:.08em; }
+    .hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr); gap:64px; align-items:stretch; padding:72px 0 96px; }
+    .hero-copy { display:flex; flex-direction:column; justify-content:space-between; }
+    .hero .photo { aspect-ratio:4/5; }
+    .band { padding:72px 0; border-top:1px solid var(--line); }
+    .split { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.86fr); gap:72px; align-items:center; }
+    .split .photo { aspect-ratio:3/2; }
+    .points { display:grid; grid-template-columns:1fr 1fr; gap:0 64px; margin-top:56px; }
+    .point { padding:28px 0; border-top:1px solid var(--line); }
+    .point b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.12em; }
+    .point h3 { margin:0 0 8px; font-size:22px; }
+    .point p { margin:0; color:var(--muted); }
+    .audiences { margin-top:48px; }
+    .aud { display:grid; grid-template-columns:220px minmax(0,1fr); gap:32px; padding:28px 0; border-top:1px solid var(--line); }
+    .aud h3 { margin:0; font-size:20px; }
+    .aud p { margin:0; color:var(--muted); }
+    .close { padding:88px 0 110px; text-align:center; }
+    .close h2 { margin:0 auto; }
+    .close p { margin:18px auto 0; }
+    @media (max-width:860px) {
+      .wrap { width:min(100% - 40px,1160px); }
+      .hero,.split,.points,.aud { grid-template-columns:1fr; }
+      .hero .photo { max-width:420px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome">안 A · 소개 페이지와 같은 좌우 구성 — 적용 전 초안. 프로그램 페이지용입니다.</div>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="kicker">Culture for Impact</p>
+        <div>
+          <h1>우리의 즐거운 하루가,<br />누군가의 새로운 기회로.</h1>
+          <p class="lede">함께하는 사람들에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운 가능성을.</p>
+          <p class="lede">기업의 워크숍부터 교육기관의 특별활동, 소규모 모임까지. 월드라이츠와 함께 즐거움과 사회적 가치를 더하는 특별한 시간을 만들어보세요.</p>
+        </div>
+      </div>
+      <div class="photo" role="img" aria-label="사진 자리"><strong>(사진)</strong><span>4:5 · 워크숍 중인 사람들</span></div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="kicker">Section 01 · Culture for Impact</p>
+        <h2>우리의 즐거운 하루가,<br />누군가의 새로운 기회로.</h2>
+        <p class="lede" style="margin-top:22px;">임직원에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운 가능성을. 월드라이츠와 함께 의미 있는 워크숍을 만들어보세요.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="kicker">Section 02 · 프로그램의 차별성</p>
+            <h2>즐거움과 사회적 가치,<br />이제 하나의 프로그램으로.</h2>
+            <p class="lede" style="margin-top:22px;">월드라이츠의 문화 프로그램은 이주여성 전문 문화강사와 함께하는 참여형 문화체험 프로그램입니다. 새로운 문화를 경험하고, 함께하는 사람들과 소통하며, 일상 속에서 자연스럽게 사회적 가치를 만들어갈 수 있습니다.</p>
+          </div>
+          <div class="photo" role="img" aria-label="사진 자리"><strong>(사진)</strong><span>3:2 · 손으로 만드는 장면</span></div>
+        </div>
+        <div class="points">
+          <article class="point"><b>01</b><h3>특별한 문화 경험</h3><p>익숙한 일상에서 벗어나 세계 곳곳의 문화를 직접 배우고 경험하는 특별한 시간을 제공합니다.</p></article>
+          <article class="point"><b>02</b><h3>함께하며 쌓는 유대감</h3><p>함께 만들고 이야기를 나누는 과정에서 자연스러운 소통과 교류, 팀빌딩을 경험합니다.</p></article>
+          <article class="point"><b>03</b><h3>일상 속 다양성과 포용</h3><p>서로 다른 문화를 직접 경험하며 문화적 다양성과 상호 존중의 가치를 발견합니다.</p></article>
+          <article class="point"><b>04</b><h3>지속 가능한 사회공헌</h3><p>프로그램 참여를 통해 이주여성의 전문 강사 활동과 지속적인 경제활동 기회를 지원합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="kicker">03 · 참여 대상 안내</p>
+        <h2>함께하는 곳이라면,<br />어디든 특별한 문화 경험을.</h2>
+        <p class="lede" style="margin-top:22px;">조직의 규모나 형태에 관계없이, 함께하는 사람들과 의미 있는 시간을 만들고 싶은 누구나 월드라이츠와 함께할 수 있습니다.</p>
+        <div class="audiences">
+          <article class="aud"><h3>기업 및 단체</h3><p>임직원 워크숍, 팀빌딩, 사내 복지, ESG·CSR 프로그램</p></article>
+          <article class="aud"><h3>학교 및 교육기관</h3><p>세계문화 교육, 방과후 활동, 학원·태권도장 특별수업, 방학 특강</p></article>
+          <article class="aud"><h3>공공기관 및 지역사회</h3><p>복지관, 도서관, 주민센터, 문화센터, 지역 축제 및 문화행사</p></article>
+          <article class="aud"><h3>소규모 모임 및 커뮤니티</h3><p>동호회, 사내 소모임, 가족 모임, 친목 모임, 커뮤니티 특별활동</p></article>
+        </div>
+        <div class="close">
+          <h2>작은 모임도 환영합니다.</h2>
+          <p class="lede">참여 인원과 연령, 모임의 목적에 맞는 프로그램을 함께 기획해 드립니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
