@@ -1,0 +1,251 @@
+/* 파트너십 소개 — A안 배치, C안 색·폰트 */
+
+.pi {
+  --pi-paper: #f7f6f3;
+  --pi-ink: #111111;
+  --pi-muted: #5f5f5c;
+  --pi-line: #dedcd6;
+  --pi-photo: #e7e6e1;
+  flex: 1;
+  background: var(--pi-paper);
+  color: var(--pi-ink);
+  font-family: var(--font-noto), "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+.pi-wrap {
+  width: min(1160px, calc(100% - 72px));
+  margin: 0 auto;
+}
+
+.pi-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pi-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+  gap: 80px;
+  align-items: stretch;
+  padding: 72px 0 96px;
+}
+
+.pi-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pi h1,
+.pi h2,
+.pi h3 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.pi h1 {
+  margin: 36px 0 28px;
+  font-size: clamp(40px, 4.4vw, 62px);
+  line-height: 1.28;
+}
+
+.pi-lede {
+  max-width: 38em;
+  margin: 0;
+  color: var(--pi-muted);
+  font-size: 16px;
+}
+
+.pi-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--pi-photo);
+  color: var(--pi-ink);
+  border: 1px solid var(--pi-line);
+  text-align: center;
+}
+
+.pi-photo strong {
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-size: 13px;
+}
+
+.pi-photo span {
+  color: var(--pi-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.pi-hero .pi-photo {
+  aspect-ratio: 4 / 5;
+}
+
+.pi-approach {
+  padding: 28px 0 96px;
+  border-top: 1px solid var(--pi-line);
+}
+
+.pi-approach__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.86fr);
+  gap: 72px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.pi h2 {
+  margin: 18px 0 0;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.32;
+}
+
+.pi-approach .pi-lede {
+  margin-top: 22px;
+}
+
+.pi-approach .pi-photo {
+  aspect-ratio: 3 / 2;
+}
+
+.pi-programs {
+  padding: 8px 0 40px;
+}
+
+.pi-programs__head {
+  padding-top: 64px;
+  border-top: 1px solid var(--pi-line);
+}
+
+.pi-programs__title {
+  margin: 10px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.pi-program {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  gap: 64px;
+  align-items: center;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--pi-line);
+}
+
+.pi-program .pi-photo {
+  aspect-ratio: 4 / 5;
+}
+
+.pi-index {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pi-muted);
+}
+
+.pi-program h3 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.35;
+}
+
+.pi-program p {
+  margin: 0;
+  max-width: 38em;
+  color: var(--pi-muted);
+}
+
+.pi-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--pi-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--pi-ink);
+  padding-bottom: 3px;
+}
+
+.pi-program--open {
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+
+.pi-num {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.pi-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 28px;
+  padding: 14px 22px;
+  border: 1px solid var(--pi-ink);
+  background: transparent;
+  color: var(--pi-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pi-link:hover,
+.pi-btn:hover {
+  opacity: 0.62;
+}
+
+.pi-link:focus-visible,
+.pi-btn:focus-visible {
+  outline: 2px solid var(--pi-ink);
+  outline-offset: 3px;
+}
+
+.pi-close {
+  padding: 108px 0 120px;
+  text-align: center;
+}
+
+.pi-close h2 {
+  margin: 18px auto 0;
+}
+
+.pi-close .pi-btn {
+  margin-top: 36px;
+  background: var(--pi-ink);
+  color: var(--pi-paper);
+}
+
+@media (max-width: 860px) {
+  .pi-wrap {
+    width: min(100% - 40px, 1160px);
+  }
+
+  .pi-hero,
+  .pi-approach__grid,
+  .pi-program,
+  .pi-program--open {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .pi-hero {
+    padding-top: 48px;
+  }
+
+  .pi-hero .pi-photo {
+    max-width: 420px;
+  }
+}

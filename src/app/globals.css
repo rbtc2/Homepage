@@ -18,6 +18,7 @@
      editor        — 리치 텍스트 에디터 (ep-*, dp-*, tgp-*)
      member        — 회원가입 (단체 소개·절차·도식 전폭)
      projects      — 진행사업 (양성과정 본문)
+     partnership-intro — 파트너십 소개 랜딩
 ────────────────────────────────────────────────────────────── */
 
 @import './styles/base.css';
@@ -41,6 +42,7 @@
 @import './styles/history.css';
 @import './styles/member.css';
 @import './styles/projects.css';
+@import './styles/partnership-intro.css';
 @import './styles/gallery.css';
 @import './styles/wr-news.css';
 @import './styles/site-popup.css';
