@@ -39,7 +39,8 @@ export const NAV_ITEMS = [
     id: 'partnerships',
     label: { ko: '파트너십', en: 'Partnerships' },
     children: [
-      { href: '/partnerships', label: { ko: '파트너십', en: 'Partnerships' } },
+      { href: '/partnerships/intro', label: { ko: '소개', en: 'About' } },
+      { href: '/partnerships/programs', label: { ko: '프로그램', en: 'Programs' } },
     ],
   },
   {

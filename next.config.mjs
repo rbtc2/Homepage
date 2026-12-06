@@ -25,6 +25,16 @@ const nextConfig = {
         destination: '/en/contact',
         permanent: true,
       },
+      {
+        source: '/partnerships',
+        destination: '/partnerships/programs',
+        permanent: true,
+      },
+      {
+        source: '/en/partnerships',
+        destination: '/en/partnerships/programs',
+        permanent: true,
+      },
     ];
   },
   images: {
