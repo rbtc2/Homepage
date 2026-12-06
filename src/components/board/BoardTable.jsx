@@ -10,6 +10,8 @@ const TABLE_UI = {
     date: '작성일',
     views: '조회',
     pin: '공지',
+    secret: '비밀글',
+    viewsMeta: (count) => `조회 ${count}`,
     emptyNone: '등록된 게시물이 없습니다',
     emptySearchTitle: '검색 결과가 없습니다',
     emptySearchDesc: (query, emptyText) => (
@@ -28,6 +30,8 @@ const TABLE_UI = {
     date: 'Date',
     views: 'Views',
     pin: 'Notice',
+    secret: 'Private',
+    viewsMeta: (count) => `Views ${count}`,
     emptyNone: 'No posts yet',
     emptySearchTitle: 'No matching posts',
     emptySearchDesc: (query, emptyText) => (
@@ -41,6 +45,32 @@ const TABLE_UI = {
     allListSuffix: '.',
   },
 };
+
+function BoardTitleLink({ href, post, pinned, categoryLabel, isSearching, query, ui }) {
+  const title = isSearching
+    ? <HighlightedText text={post.title} query={query} />
+    : post.title;
+
+  return (
+    <Link
+      href={href}
+      className={post.isSecret ? 'notice-table__link notice-table__link--secret' : 'notice-table__link'}
+    >
+      {post.isSecret ? <span className="notice-table__secret">{ui.secret}</span> : null}
+      {post.isSecret ? <span className="notice-table__lock" aria-hidden="true">🔒</span> : null}
+      <span className="notice-table__title-line">
+        <CategoryMark label={categoryLabel} />
+        <span className="notice-table__title-text">{title}</span>
+      </span>
+      <span className="notice-table__sub">
+        {pinned ? <span className="notice-badge">{ui.pin}</span> : null}
+        {categoryLabel ? <span className="notice-table__sub-cat">{categoryLabel}</span> : null}
+        <time className="notice-table__sub-date" dateTime={post.createdAt}>{post.createdAt}</time>
+        <span className="notice-table__sub-views">{ui.viewsMeta(post.views.toLocaleString())}</span>
+      </span>
+    </Link>
+  );
+}
 
 /**
  * 게시판 테이블 + 빈 결과 상태
@@ -112,13 +142,15 @@ export default function BoardTable({
                   {pinned ? <span className="notice-badge">{ui.pin}</span> : post.rowNum}
                 </td>
                 <td className="notice-table__td notice-table__td--title">
-                  <Link href={`${basePath}/${post.id}`} className="notice-table__link">
-                    {post.isSecret ? '🔒 ' : ''}
-                    <CategoryMark label={categoryLabels?.[post.categoryId]} />
-                    {isSearching
-                      ? <HighlightedText text={post.title} query={query} />
-                      : post.title}
-                  </Link>
+                  <BoardTitleLink
+                    href={`${basePath}/${post.id}`}
+                    post={post}
+                    pinned={pinned}
+                    categoryLabel={categoryLabels?.[post.categoryId]}
+                    isSearching={isSearching}
+                    query={query}
+                    ui={ui}
+                  />
                 </td>
                 <td className="notice-table__td notice-table__td--author">{post.author}</td>
                 <td className="notice-table__td notice-table__td--date">{post.createdAt}</td>
