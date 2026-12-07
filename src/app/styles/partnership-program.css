@@ -106,7 +106,7 @@
   cursor: pointer;
 }
 
-#pp-section-04 {
+[id^='pp-section-'] {
   scroll-margin-top: 24px;
 }
 
@@ -444,6 +444,86 @@
 
 .pp-cta .pp-btn--solid:hover {
   opacity: 0.9;
+}
+
+.pp-spy {
+  display: none;
+}
+
+@media (min-width: 1320px) {
+  .pp-spy {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    z-index: 20;
+    display: block;
+    padding: 10px 12px 10px 16px;
+    background: rgba(238, 242, 247, 0.92);
+    transform: translateY(-50%);
+  }
+
+  .pp-spy ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pp-spy li + li {
+    margin-top: 2px;
+  }
+
+  .pp-spy a {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 7px 0;
+    color: var(--pp-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .pp-spy__num {
+    flex-shrink: 0;
+    min-width: 1.5em;
+    text-align: right;
+  }
+
+  .pp-spy__label {
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    white-space: nowrap;
+    text-align: right;
+    transition:
+      max-width 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .pp-spy:hover .pp-spy__label,
+  .pp-spy a.is-active .pp-spy__label,
+  .pp-spy a:focus-visible .pp-spy__label {
+    max-width: 14em;
+    opacity: 1;
+  }
+
+  .pp-spy a.is-active {
+    color: var(--pp-ink);
+  }
+
+  .pp-spy a:hover,
+  .pp-spy a:focus-visible {
+    color: var(--pp-ink);
+  }
+
+  .pp-spy a:focus-visible {
+    outline: 2px solid var(--pp-ink);
+    outline-offset: 4px;
+  }
 }
 
 @media (max-width: 900px) {

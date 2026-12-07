@@ -1,6 +1,16 @@
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
+import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
+
+const SECTION_NAV = [
+  { id: 'pp-section-01', label: 'Culture for Impact' },
+  { id: 'pp-section-02', label: 'What sets it apart' },
+  { id: 'pp-section-03', label: "Who it's for" },
+  { id: 'pp-section-04', label: 'Programs' },
+  { id: 'pp-section-05', label: 'How to take part' },
+  { id: 'pp-section-06', label: 'FAQ' },
+];
 
 const FAQ_ITEMS = [
   {
@@ -43,6 +53,7 @@ export const metadata = {
 export default function EnPartnershipProgramsPage() {
   return (
     <main className="pp" role="main">
+      <ProgramSectionNav items={SECTION_NAV} ariaLabel="Page sections" />
       <section className="pp-hero">
         <div className="pp-wrap">
           <p className="pp-kicker">Culture for Impact</p>
@@ -72,11 +83,11 @@ export default function EnPartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-01">
+      <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">
           <div>
             <p className="pp-kicker">Section 01 · Culture for Impact</p>
-            <h2 id="pp-section-01">
+            <h2 id="pp-section-01-title">
               A joyful day for us,
               <br />
               a new chance for someone.
@@ -93,10 +104,10 @@ export default function EnPartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-02">
+      <section className="pp-band" id="pp-section-02" aria-labelledby="pp-section-02-title">
         <div className="pp-wrap">
           <p className="pp-kicker">Section 02 · What sets it apart</p>
-          <h2 id="pp-section-02">
+          <h2 id="pp-section-02-title">
             Enjoyment and social value,
             <br />
             now in one program.
@@ -143,10 +154,10 @@ export default function EnPartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-03">
+      <section className="pp-band" id="pp-section-03" aria-labelledby="pp-section-03-title">
         <div className="pp-wrap">
           <p className="pp-kicker">Section 03 · Who it&apos;s for</p>
-          <h2 id="pp-section-03">
+          <h2 id="pp-section-03-title">
             Wherever people gather,
             <br />
             a cultural experience set apart.
@@ -261,7 +272,7 @@ export default function EnPartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-05-title">
+      <section className="pp-band" id="pp-section-05" aria-labelledby="pp-section-05-title">
         <div className="pp-wrap">
           <p className="pp-kicker">Section 05 · How to take part</p>
           <h2 id="pp-section-05-title">
@@ -300,7 +311,7 @@ export default function EnPartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-06-title">
+      <section className="pp-band" id="pp-section-06" aria-labelledby="pp-section-06-title">
         <div className="pp-wrap">
           <p className="pp-kicker">Section 06 · Frequently asked questions</p>
           <h2 id="pp-section-06-title">Have a question?</h2>
