@@ -1,4 +1,5 @@
 import ProgramCard from '@/components/partnerships/ProgramCard';
+import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 export const metadata = {
   title: 'Programs',
@@ -24,9 +25,9 @@ export default function EnPartnershipProgramsPage() {
             With World Rights, make time that adds both enjoyment and social value.
           </p>
           <div className="pp-actions">
-            <button className="pp-btn" type="button">
+            <ScrollToButton className="pp-btn" targetId="pp-section-04">
               Browse programs
-            </button>
+            </ScrollToButton>
             <button className="pp-btn pp-btn--solid" type="button">
               Apply for a program
             </button>
@@ -155,10 +156,10 @@ export default function EnPartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-04">
+      <section className="pp-band" id="pp-section-04" aria-labelledby="pp-section-04-title">
         <div className="pp-wrap">
           <p className="pp-kicker">Section 04 · Program overview</p>
-          <h2 id="pp-section-04">
+          <h2 id="pp-section-04-title">
             Diverse cultures,
             <br />
             varied experiences.

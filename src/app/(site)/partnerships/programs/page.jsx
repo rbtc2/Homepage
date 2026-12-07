@@ -1,4 +1,5 @@
 import ProgramCard from '@/components/partnerships/ProgramCard';
+import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 export const metadata = {
   title: '프로그램 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
@@ -24,9 +25,9 @@ export default function PartnershipProgramsPage() {
             월드라이츠와 함께 즐거움과 사회적 가치를 더하는 특별한 시간을 만들어보세요.
           </p>
           <div className="pp-actions">
-            <button className="pp-btn" type="button">
+            <ScrollToButton className="pp-btn" targetId="pp-section-04">
               프로그램 둘러보기
-            </button>
+            </ScrollToButton>
             <button className="pp-btn pp-btn--solid" type="button">
               프로그램 신청
             </button>
@@ -142,10 +143,10 @@ export default function PartnershipProgramsPage() {
         </div>
       </section>
 
-      <section className="pp-band" aria-labelledby="pp-section-04">
+      <section className="pp-band" id="pp-section-04" aria-labelledby="pp-section-04-title">
         <div className="pp-wrap">
           <p className="pp-kicker">Section 04 · 프로그램 소개</p>
-          <h2 id="pp-section-04">
+          <h2 id="pp-section-04-title">
             다양한 문화,
             <br />
             다채로운 경험.

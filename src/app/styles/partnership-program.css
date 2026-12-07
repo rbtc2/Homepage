@@ -102,7 +102,12 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  text-decoration: none;
   cursor: pointer;
+}
+
+#pp-section-04 {
+  scroll-margin-top: 24px;
 }
 
 .pp-btn:hover {
