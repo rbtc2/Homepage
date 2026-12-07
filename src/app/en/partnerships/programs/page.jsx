@@ -227,6 +227,45 @@ export default function EnPartnershipProgramsPage() {
           </div>
         </div>
       </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-05-title">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 05 · How to take part</p>
+          <h2 id="pp-section-05-title">
+            A special experience,
+            <br />
+            easy to begin.
+          </h2>
+          <p className="pp-lede pp-lede--spaced">
+            From company workshops to special activities for a small gathering. Choose a program
+            that fits how many people are coming and why you are meeting. World Rights stays with
+            you from preparation through the day itself.
+          </p>
+          <div className="pp-steps">
+            <article className="pp-step">
+              <p className="pp-step__num">Step 01</p>
+              <h3>Choose a program</h3>
+              <p>Choose the cultural program you want to experience together.</p>
+            </article>
+            <article className="pp-step">
+              <p className="pp-step__num">Step 02</p>
+              <h3>Request a tailored quote</h3>
+              <p>Enter how many people are coming and your preferred conditions, then receive an estimate.</p>
+            </article>
+            <article className="pp-step">
+              <p className="pp-step__num">Step 03</p>
+              <h3>Confirm the details</h3>
+              <p>Confirm the date, place, and program details with a World Rights coordinator.</p>
+            </article>
+            <article className="pp-step">
+              <p className="pp-step__num">Step 04</p>
+              <h3>A cultural experience set apart</h3>
+              <p>Experience enjoyment and social value with a professional instructor.</p>
+            </article>
+          </div>
+          <p className="pp-note">Requesting a quote does not confirm a booking or a payment.</p>
+        </div>
+      </section>
     </main>
   );
 }

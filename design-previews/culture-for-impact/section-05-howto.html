@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Section 05 · 프로그램 이용 안내</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #eef2f7;
+      --card: #f7f9fc;
+      --ink: #111111;
+      --muted: #5c6d82;
+      --line: #d8dee8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans KR", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .chrome {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      background: #111;
+      color: #eef2f7;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 10px 28px;
+    }
+    .chrome a { color: inherit; text-decoration: none; opacity: 0.72; }
+    .chrome a:hover { opacity: 1; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 56px 0 64px; }
+    .kicker {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    h2, h3 { font-weight: 700; letter-spacing: -0.045em; }
+    h2 {
+      margin: 14px 0 0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.32;
+    }
+    .lede {
+      max-width: 42em;
+      margin: 18px 0 0;
+      color: var(--muted);
+    }
+    .note {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .label {
+      margin: 0 0 28px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .band { border-top: 1px solid var(--line); }
+    .step-num {
+      margin: 0 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+    /* 안 A */
+    .row-a {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+    .step-a {
+      padding-top: 18px;
+      border-top: 1px solid var(--ink);
+    }
+
+    /* 안 B */
+    .split-b {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 48px;
+      align-items: start;
+      margin-top: 8px;
+    }
+    .grid-b {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .step-b {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 18px 18px 20px;
+    }
+
+    /* 안 C */
+    .line-c {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 40px;
+      position: relative;
+    }
+    .line-c::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: var(--ink);
+    }
+    .step-c { padding: 0 16px 0 0; }
+    .dot {
+      width: 11px;
+      height: 11px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 800px) {
+      .row-a, .split-b, .grid-b, .line-c { grid-template-columns: 1fr 1fr; }
+      .line-c::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <span>Section 05 · 세로로 길게 늘어지지 않는 구성 초안. 아직 페이지에 넣지 않았습니다.</span>
+    <nav>
+      <a href="#opt-a">안 A</a>
+      &nbsp;·&nbsp;
+      <a href="#opt-b">안 B</a>
+      &nbsp;·&nbsp;
+      <a href="#opt-c">안 C</a>
+    </nav>
+  </div>
+
+  <section class="wrap" id="opt-a">
+    <p class="label">안 A · 4단 가로 (추천) — 단계가 한 줄에 놓여 높이가 가장 짧습니다.</p>
+    <p class="kicker">Section 05 · 프로그램 이용 안내</p>
+    <h2>특별한 경험,<br />어렵지 않게 시작하세요.</h2>
+    <p class="lede">기업의 워크숍부터 작은 모임의 특별활동까지. 참여 인원과 목적에 맞는 프로그램을 선택해 주세요. 월드라이츠가 프로그램 준비부터 운영까지 함께합니다.</p>
+    <div class="row-a">
+      <article class="step step-a">
+        <p class="step-num">Step 01</p>
+        <h3>프로그램 선택</h3>
+        <p>함께 경험하고 싶은 문화 프로그램을 선택해 주세요.</p>
+      </article>
+      <article class="step step-a">
+        <p class="step-num">Step 02</p>
+        <h3>맞춤 견적 신청</h3>
+        <p>참여 인원과 희망 조건을 입력하고 예상 견적을 받아보세요.</p>
+      </article>
+      <article class="step step-a">
+        <p class="step-num">Step 03</p>
+        <h3>일정 및 세부사항 협의</h3>
+        <p>월드라이츠 담당자와 함께 일정, 장소, 세부 프로그램을 확정합니다.</p>
+      </article>
+      <article class="step step-a">
+        <p class="step-num">Step 04</p>
+        <h3>특별한 문화 경험</h3>
+        <p>전문 문화강사와 함께 즐거움과 사회적 가치를 경험해 보세요.</p>
+      </article>
+    </div>
+    <p class="note">견적 신청만으로 프로그램 예약이나 결제가 확정되지 않습니다.</p>
+  </section>
+
+  <section class="wrap band" id="opt-b">
+    <p class="label">안 B · 왼쪽 안내 + 오른쪽 2×2 — 소개와 단계가 나란히 있어 아래로 덜 내려갑니다.</p>
+    <div class="split-b">
+      <div>
+        <p class="kicker">Section 05 · 프로그램 이용 안내</p>
+        <h2>특별한 경험,<br />어렵지 않게 시작하세요.</h2>
+        <p class="lede">기업의 워크숍부터 작은 모임의 특별활동까지. 참여 인원과 목적에 맞는 프로그램을 선택해 주세요. 월드라이츠가 프로그램 준비부터 운영까지 함께합니다.</p>
+        <p class="note">견적 신청만으로 프로그램 예약이나 결제가 확정되지 않습니다.</p>
+      </div>
+      <div class="grid-b">
+        <article class="step step-b">
+          <p class="step-num">Step 01</p>
+          <h3>프로그램 선택</h3>
+          <p>함께 경험하고 싶은 문화 프로그램을 선택해 주세요.</p>
+        </article>
+        <article class="step step-b">
+          <p class="step-num">Step 02</p>
+          <h3>맞춤 견적 신청</h3>
+          <p>참여 인원과 희망 조건을 입력하고 예상 견적을 받아보세요.</p>
+        </article>
+        <article class="step step-b">
+          <p class="step-num">Step 03</p>
+          <h3>일정 및 세부사항 협의</h3>
+          <p>월드라이츠 담당자와 함께 일정, 장소, 세부 프로그램을 확정합니다.</p>
+        </article>
+        <article class="step step-b">
+          <p class="step-num">Step 04</p>
+          <h3>특별한 문화 경험</h3>
+          <p>전문 문화강사와 함께 즐거움과 사회적 가치를 경험해 보세요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" id="opt-c">
+    <p class="label">안 C · 한 줄 타임라인 — 진행 순서가 선으로 이어집니다. 높이도 짧게 유지됩니다.</p>
+    <p class="kicker">Section 05 · 프로그램 이용 안내</p>
+    <h2>특별한 경험,<br />어렵지 않게 시작하세요.</h2>
+    <p class="lede">기업의 워크숍부터 작은 모임의 특별활동까지. 참여 인원과 목적에 맞는 프로그램을 선택해 주세요. 월드라이츠가 프로그램 준비부터 운영까지 함께합니다.</p>
+    <div class="line-c">
+      <article class="step step-c">
+        <div class="dot"></div>
+        <p class="step-num">Step 01</p>
+        <h3>프로그램 선택</h3>
+        <p>함께 경험하고 싶은 문화 프로그램을 선택해 주세요.</p>
+      </article>
+      <article class="step step-c">
+        <div class="dot"></div>
+        <p class="step-num">Step 02</p>
+        <h3>맞춤 견적 신청</h3>
+        <p>참여 인원과 희망 조건을 입력하고 예상 견적을 받아보세요.</p>
+      </article>
+      <article class="step step-c">
+        <div class="dot"></div>
+        <p class="step-num">Step 03</p>
+        <h3>일정 및 세부사항 협의</h3>
+        <p>월드라이츠 담당자와 함께 일정, 장소, 세부 프로그램을 확정합니다.</p>
+      </article>
+      <article class="step step-c">
+        <div class="dot"></div>
+        <p class="step-num">Step 04</p>
+        <h3>특별한 문화 경험</h3>
+        <p>전문 문화강사와 함께 즐거움과 사회적 가치를 경험해 보세요.</p>
+      </article>
+    </div>
+    <p class="note">견적 신청만으로 프로그램 예약이나 결제가 확정되지 않습니다.</p>
+  </section>
+</body>
+</html>

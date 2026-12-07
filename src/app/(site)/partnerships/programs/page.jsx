@@ -213,6 +213,46 @@ export default function PartnershipProgramsPage() {
           </div>
         </div>
       </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-05-title">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 05 · 프로그램 이용 안내</p>
+          <h2 id="pp-section-05-title">
+            특별한 경험,
+            <br />
+            어렵지 않게 시작하세요.
+          </h2>
+          <p className="pp-lede pp-lede--spaced">
+            기업의 워크숍부터 작은 모임의 특별활동까지. 참여 인원과 목적에 맞는 프로그램을 선택해
+            주세요. 월드라이츠가 프로그램 준비부터 운영까지 함께합니다.
+          </p>
+          <div className="pp-steps">
+            <article className="pp-step">
+              <p className="pp-step__num">Step 01</p>
+              <h3>프로그램 선택</h3>
+              <p>함께 경험하고 싶은 문화 프로그램을 선택해 주세요.</p>
+            </article>
+            <article className="pp-step">
+              <p className="pp-step__num">Step 02</p>
+              <h3>맞춤 견적 신청</h3>
+              <p>참여 인원과 희망 조건을 입력하고 예상 견적을 받아보세요.</p>
+            </article>
+            <article className="pp-step">
+              <p className="pp-step__num">Step 03</p>
+              <h3>일정 및 세부사항 협의</h3>
+              <p>월드라이츠 담당자와 함께 일정, 장소, 세부 프로그램을 확정합니다.</p>
+            </article>
+            <article className="pp-step">
+              <p className="pp-step__num">Step 04</p>
+              <h3>특별한 문화 경험</h3>
+              <p>전문 문화강사와 함께 즐거움과 사회적 가치를 경험해 보세요.</p>
+            </article>
+          </div>
+          <p className="pp-note">
+            견적 신청만으로 프로그램 예약이나 결제가 확정되지 않습니다.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
