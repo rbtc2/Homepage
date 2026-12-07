@@ -307,6 +307,30 @@ export default function EnPartnershipProgramsPage() {
           <ProgramFaq items={FAQ_ITEMS} />
         </div>
       </section>
+
+      <section className="pp-cta" aria-labelledby="pp-cta-title">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Let&apos;s create an impact together</p>
+          <h2 id="pp-cta-title">
+            Time together,
+            <br />
+            made more meaningful.
+          </h2>
+          <p className="pp-lede">
+            From a company workshop to a special day for a small gathering.
+            <br />
+            Make a new cultural experience with World Rights.
+          </p>
+          <div className="pp-actions">
+            <button className="pp-btn pp-btn--solid" type="button">
+              Get a tailored quote
+            </button>
+            <button className="pp-btn" type="button">
+              Inquire about a program
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

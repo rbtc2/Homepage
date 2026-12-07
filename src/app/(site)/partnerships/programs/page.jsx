@@ -294,6 +294,30 @@ export default function PartnershipProgramsPage() {
           <ProgramFaq items={FAQ_ITEMS} />
         </div>
       </section>
+
+      <section className="pp-cta" aria-labelledby="pp-cta-title">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Let&apos;s create an impact together</p>
+          <h2 id="pp-cta-title">
+            함께하는 시간,
+            <br />
+            더 특별한 가치로.
+          </h2>
+          <p className="pp-lede">
+            기업의 워크숍부터 작은 모임의 특별한 하루까지.
+            <br />
+            월드라이츠와 함께 새로운 문화 경험을 만들어보세요.
+          </p>
+          <div className="pp-actions">
+            <button className="pp-btn pp-btn--solid" type="button">
+              맞춤 견적 받기
+            </button>
+            <button className="pp-btn" type="button">
+              프로그램 문의하기
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
