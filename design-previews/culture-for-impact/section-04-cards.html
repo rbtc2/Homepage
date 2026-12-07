@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Section 04 · 한눈에 보는 카드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #eef2f7;
+      --card: #f7f9fc;
+      --ink: #111111;
+      --muted: #5c6d82;
+      --line: #d8dee8;
+      --photo: #d4dde8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans KR", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .chrome {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #111;
+      color: #eef2f7;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 10px 28px;
+    }
+    .wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 40px 0 64px;
+    }
+    .kicker {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    h2, h3 { font-weight: 700; letter-spacing: -0.045em; }
+    h2 {
+      margin: 14px 0 0;
+      font-size: clamp(30px, 3.2vw, 44px);
+      line-height: 1.32;
+    }
+    .lede {
+      max-width: 40em;
+      margin: 20px 0 0;
+      color: var(--muted);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      min-height: 100%;
+    }
+    .photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      aspect-ratio: 16 / 9;
+      background: var(--photo);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .photo strong {
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+    }
+    .photo span {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    .body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px 16px 18px;
+    }
+    .cat {
+      margin: 0 0 8px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .status {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .status--open { color: var(--ink); }
+    .status--soon { color: var(--muted); }
+
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome">Section 04 · 2×2 카드 그리드. 네 프로그램이 한 화면에 보입니다. 아직 페이지에 넣지 않았습니다.</div>
+  <div class="wrap">
+    <p class="kicker">Section 04 · 프로그램 소개</p>
+    <h2>다양한 문화,<br />다채로운 경험.</h2>
+    <p class="lede">세계 곳곳의 문화를 전문 문화강사와 함께 경험해 보세요. 참여 대상과 연령, 모임의 목적에 따라 다양한 문화 프로그램을 만나보실 수 있습니다.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="photo" role="img" aria-label="사진 자리"><strong>사진</strong><span>마트료시카</span></div>
+        <div class="body">
+          <p class="cat">Russia · Art &amp; Craft</p>
+          <h3>나만의 마트료시카</h3>
+          <p>작은 인형에 담아보는 러시아의 문화와 나만의 이야기.</p>
+          <span class="status status--open">신청 가능</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="사진 자리"><strong>사진</strong><span>또띠야</span></div>
+        <div class="body">
+          <p class="cat">Food &amp; Cooking</p>
+          <h3>함께 만드는 또띠야</h3>
+          <p>함께 만들고 맛보며 경험하는 새로운 식문화.</p>
+          <span class="status status--soon">Coming soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="사진 자리"><strong>사진</strong><span>몽골 공예</span></div>
+        <div class="body">
+          <p class="cat">Mongolia · Culture &amp; Art</p>
+          <h3>초원에서 온 이야기</h3>
+          <p>몽골의 전통 공예와 음악으로 만나는 초원의 문화.</p>
+          <span class="status status--soon">Coming soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="사진 자리"><strong>사진</strong><span>수중 인형극</span></div>
+        <div class="body">
+          <p class="cat">Vietnam · Culture &amp; Art</p>
+          <h3>물 위에 펼쳐지는 이야기</h3>
+          <p>베트남 전통 수중 인형극으로 만나는 문화와 예술.</p>
+          <span class="status status--soon">Coming soon</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

@@ -148,6 +148,66 @@ export default function PartnershipProgramsPage() {
             <br />
             다채로운 경험.
           </h2>
+          <p className="pp-lede pp-lede--spaced">
+            세계 곳곳의 문화를 전문 문화강사와 함께 경험해 보세요. 참여 대상과 연령, 모임의
+            목적에 따라 다양한 문화 프로그램을 만나보실 수 있습니다.
+          </p>
+          <div className="pp-progs">
+            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
+                <strong>사진</strong>
+                <span>마트료시카</span>
+              </div>
+              <div className="pp-prog__body">
+                <p className="pp-prog__cat">Russia · Art &amp; Craft</p>
+                <h3>나만의 마트료시카</h3>
+                <p className="pp-prog__lede">
+                  작은 인형에 담아보는 러시아의 문화와 나만의 이야기.
+                </p>
+                <span className="pp-prog__status">신청 가능</span>
+              </div>
+            </a>
+            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
+                <strong>사진</strong>
+                <span>또띠야</span>
+              </div>
+              <div className="pp-prog__body">
+                <p className="pp-prog__cat">Food &amp; Cooking</p>
+                <h3>함께 만드는 또띠야</h3>
+                <p className="pp-prog__lede">함께 만들고 맛보며 경험하는 새로운 식문화.</p>
+                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
+              </div>
+            </a>
+            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
+                <strong>사진</strong>
+                <span>몽골 공예</span>
+              </div>
+              <div className="pp-prog__body">
+                <p className="pp-prog__cat">Mongolia · Culture &amp; Art</p>
+                <h3>초원에서 온 이야기</h3>
+                <p className="pp-prog__lede">
+                  몽골의 전통 공예와 음악으로 만나는 초원의 문화.
+                </p>
+                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
+              </div>
+            </a>
+            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
+                <strong>사진</strong>
+                <span>수중 인형극</span>
+              </div>
+              <div className="pp-prog__body">
+                <p className="pp-prog__cat">Vietnam · Culture &amp; Art</p>
+                <h3>물 위에 펼쳐지는 이야기</h3>
+                <p className="pp-prog__lede">
+                  베트남 전통 수중 인형극으로 만나는 문화와 예술.
+                </p>
+                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
     </main>
