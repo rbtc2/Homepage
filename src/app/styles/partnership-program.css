@@ -80,7 +80,7 @@
 }
 
 .pp-hero {
-  padding: 64px 0 80px;
+  padding: 64px 0 0;
 }
 
 .pp-lede--follow {
@@ -135,6 +135,10 @@
 .pp-band {
   padding: 72px 0;
   border-top: 1px solid var(--pp-line);
+}
+
+.pp-hero + .pp-band {
+  border-top: none;
 }
 
 .pp-split {
