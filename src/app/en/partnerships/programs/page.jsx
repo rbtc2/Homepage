@@ -18,8 +18,7 @@ export default function EnPartnershipProgramsPage() {
           <p className="pp-lede">
             A cultural experience set apart for the people who take part, and a new path as
             professional instructors for migrant women.
-          </p>
-          <p className="pp-lede pp-lede--follow">
+            <br />
             With World Rights, make time that adds both enjoyment and social value.
           </p>
           <div className="pp-actions">
@@ -110,7 +109,7 @@ export default function EnPartnershipProgramsPage() {
 
       <section className="pp-band" aria-labelledby="pp-section-03">
         <div className="pp-wrap">
-          <p className="pp-kicker">03 · Who it&apos;s for</p>
+          <p className="pp-kicker">Section 03 · Who it&apos;s for</p>
           <h2 id="pp-section-03">
             Wherever people gather,
             <br />
@@ -151,6 +150,17 @@ export default function EnPartnershipProgramsPage() {
               you are gathering.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-04">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 04 · Program overview</p>
+          <h2 id="pp-section-04">
+            Diverse cultures,
+            <br />
+            varied experiences.
+          </h2>
         </div>
       </section>
     </main>

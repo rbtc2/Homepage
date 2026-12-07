@@ -83,10 +83,6 @@
   padding: 64px 0 0;
 }
 
-.pp-lede--follow {
-  margin-top: 0.55em;
-}
-
 .pp-actions {
   display: flex;
   flex-wrap: wrap;

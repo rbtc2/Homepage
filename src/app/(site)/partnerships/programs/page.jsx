@@ -18,8 +18,7 @@ export default function PartnershipProgramsPage() {
           <p className="pp-lede">
             함께하는 사람들에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운
             가능성을.
-          </p>
-          <p className="pp-lede pp-lede--follow">
+            <br />
             월드라이츠와 함께 즐거움과 사회적 가치를 더하는 특별한 시간을 만들어보세요.
           </p>
           <div className="pp-actions">
@@ -104,7 +103,7 @@ export default function PartnershipProgramsPage() {
 
       <section className="pp-band" aria-labelledby="pp-section-03">
         <div className="pp-wrap">
-          <p className="pp-kicker">03 · 참여 대상 안내</p>
+          <p className="pp-kicker">Section 03 · 참여 대상 안내</p>
           <h2 id="pp-section-03">
             함께하는 곳이라면,
             <br />
@@ -138,6 +137,17 @@ export default function PartnershipProgramsPage() {
               참여 인원과 연령, 모임의 목적에 맞는 프로그램을 함께 기획해 드립니다.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-04">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 04 · 프로그램 소개</p>
+          <h2 id="pp-section-04">
+            다양한 문화,
+            <br />
+            다채로운 경험.
+          </h2>
         </div>
       </section>
     </main>
