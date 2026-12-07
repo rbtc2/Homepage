@@ -20,15 +20,23 @@ export default function EnPartnershipProgramsPage() {
             professional instructors for migrant women.
           </p>
         </div>
-        <div className="pp-photo pp-photo--wide" role="img" aria-label="Photo placeholder">
-          <strong>(Photo)</strong>
-          <span>16:9 · a group gathered around one table</span>
-        </div>
-        <div className="pp-wrap pp-hero__after">
+        <div className="pp-wrap pp-hero__cta">
           <p className="pp-lede">
             From company workshops to special programs at schools, and on to smaller gatherings.
             With World Rights, make time that adds both enjoyment and social value.
           </p>
+          <div className="pp-actions">
+            <button className="pp-btn" type="button">
+              Browse programs
+            </button>
+            <button className="pp-btn pp-btn--solid" type="button">
+              Apply for a program
+            </button>
+          </div>
+        </div>
+        <div className="pp-photo pp-photo--wide" role="img" aria-label="Photo placeholder">
+          <strong>(Photo)</strong>
+          <span>16:9 · a group gathered around one table</span>
         </div>
       </section>
 

@@ -20,15 +20,23 @@ export default function PartnershipProgramsPage() {
             가능성을.
           </p>
         </div>
-        <div className="pp-photo pp-photo--wide" role="img" aria-label="사진 자리">
-          <strong>(사진)</strong>
-          <span>16:9 · 여럿이 한 테이블에 모인 장면</span>
-        </div>
-        <div className="pp-wrap pp-hero__after">
+        <div className="pp-wrap pp-hero__cta">
           <p className="pp-lede">
             기업의 워크숍부터 교육기관의 특별활동, 소규모 모임까지. 월드라이츠와 함께 즐거움과
             사회적 가치를 더하는 특별한 시간을 만들어보세요.
           </p>
+          <div className="pp-actions">
+            <button className="pp-btn" type="button">
+              프로그램 둘러보기
+            </button>
+            <button className="pp-btn pp-btn--solid" type="button">
+              프로그램 신청
+            </button>
+          </div>
+        </div>
+        <div className="pp-photo pp-photo--wide" role="img" aria-label="사진 자리">
+          <strong>(사진)</strong>
+          <span>16:9 · 여럿이 한 테이블에 모인 장면</span>
         </div>
       </section>
 
