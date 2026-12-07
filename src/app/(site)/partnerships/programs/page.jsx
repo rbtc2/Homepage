@@ -182,13 +182,13 @@ export default function PartnershipProgramsPage() {
             <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
-                <span>몽골 공예</span>
+                <span>마두금</span>
               </div>
               <div className="pp-prog__body">
-                <p className="pp-prog__cat">Mongolia · Culture &amp; Art</p>
+                <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
                 <h3>초원에서 온 이야기</h3>
                 <p className="pp-prog__lede">
-                  몽골의 전통 공예와 음악으로 만나는 초원의 문화.
+                  몽골의 전통 악기 마두금으로 만나는 초원의 문화.
                 </p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>

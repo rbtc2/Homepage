@@ -195,13 +195,14 @@ export default function EnPartnershipProgramsPage() {
             <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
-                <span>Mongolian craft</span>
+                <span>Morin khuur</span>
               </div>
               <div className="pp-prog__body">
-                <p className="pp-prog__cat">Mongolia · Culture &amp; Art</p>
+                <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
                 <h3>A story from the steppe</h3>
                 <p className="pp-prog__lede">
-                  Steppe culture, met through Mongolian traditional craft and music.
+                  Steppe culture, met through the morin khuur, Mongolia&apos;s traditional horsehead
+                  fiddle.
                 </p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
