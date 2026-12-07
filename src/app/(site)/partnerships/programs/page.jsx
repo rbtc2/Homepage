@@ -1,5 +1,38 @@
 import ProgramCard from '@/components/partnerships/ProgramCard';
+import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
+
+const FAQ_ITEMS = [
+  {
+    question: '소규모 모임도 신청할 수 있나요?',
+    answer:
+      '네. 기업뿐만 아니라 학원, 태권도장, 동호회 등 다양한 모임에서 문의하실 수 있습니다. 최소 운영 인원 및 비용은 프로그램에 따라 달라질 수 있습니다.',
+  },
+  {
+    question: '강사님이 직접 방문하시나요?',
+    answer:
+      '방문형 프로그램을 기본으로 기획하고 있으며, 진행 가능 지역과 장소 조건은 담당자와 협의합니다.',
+  },
+  {
+    question: '참여자의 연령에 맞게 수업을 구성할 수 있나요?',
+    answer:
+      '프로그램별 운영 가능 범위 내에서 참여자의 연령과 활동 목적에 맞는 구성을 협의할 수 있습니다.',
+  },
+  {
+    question: '체험 재료는 별도로 준비해야 하나요?',
+    answer: '모든 체험 재료는 월드라이츠에서 준비됩니다.',
+  },
+  {
+    question: '견적을 신청하면 예약이 확정되나요?',
+    answer:
+      '아닙니다. 예상 견적 확인 후 최종 신청을 해주시면 담당자와 개별 연락을 통해 일정 및 세부사항을 협의하여 최종 확정합니다.',
+  },
+  {
+    question: '기업의 사회공헌 프로그램으로도 활용할 수 있나요?',
+    answer:
+      '기업의 임직원 워크숍, 다양성 교육 및 사회공헌 활동과 연계할 수 있으며, 필요한 결과보고 자료는 별도로 협의할 수 있습니다.',
+  },
+];
 
 export const metadata = {
   title: '프로그램 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
@@ -251,6 +284,14 @@ export default function PartnershipProgramsPage() {
           <p className="pp-note">
             견적 신청만으로 프로그램 예약이나 결제가 확정되지 않습니다.
           </p>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-06-title">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 06 · 자주 묻는 질문</p>
+          <h2 id="pp-section-06-title">궁금한 점이 있으신가요?</h2>
+          <ProgramFaq items={FAQ_ITEMS} />
         </div>
       </section>
     </main>

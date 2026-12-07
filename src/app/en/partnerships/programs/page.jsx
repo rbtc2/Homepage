@@ -1,5 +1,38 @@
 import ProgramCard from '@/components/partnerships/ProgramCard';
+import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
+
+const FAQ_ITEMS = [
+  {
+    question: 'Can a small gathering apply?',
+    answer:
+      'Yes. Inquiries are welcome from companies, academies, taekwondo studios, clubs, and other groups. Minimum group size and cost can vary by program.',
+  },
+  {
+    question: 'Does the instructor visit in person?',
+    answer:
+      'Programs are planned as in-person visits by default. Where we can go, and what the space needs, is agreed with a coordinator.',
+  },
+  {
+    question: "Can the session be shaped around participants' ages?",
+    answer:
+      'Within what each program can support, we can discuss a plan that fits participants’ ages and the purpose of the gathering.',
+  },
+  {
+    question: 'Do we need to prepare materials ourselves?',
+    answer: 'World Rights prepares all materials for the experience.',
+  },
+  {
+    question: 'Does requesting a quote confirm a booking?',
+    answer:
+      'No. After you review the estimate and make a final request, a coordinator will contact you to agree the date and details, and only then is it confirmed.',
+  },
+  {
+    question: 'Can this be used as a corporate social-contribution program?',
+    answer:
+      'It can sit alongside employee workshops, diversity education, and social-contribution work. Any reporting materials needed can be discussed separately.',
+  },
+];
 
 export const metadata = {
   title: 'Programs',
@@ -264,6 +297,14 @@ export default function EnPartnershipProgramsPage() {
             </article>
           </div>
           <p className="pp-note">Requesting a quote does not confirm a booking or a payment.</p>
+        </div>
+      </section>
+
+      <section className="pp-band" aria-labelledby="pp-section-06-title">
+        <div className="pp-wrap">
+          <p className="pp-kicker">Section 06 · Frequently asked questions</p>
+          <h2 id="pp-section-06-title">Have a question?</h2>
+          <ProgramFaq items={FAQ_ITEMS} />
         </div>
       </section>
     </main>
