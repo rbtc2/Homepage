@@ -19,11 +19,8 @@ export default function PartnershipProgramsPage() {
             함께하는 사람들에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운
             가능성을.
           </p>
-        </div>
-        <div className="pp-wrap pp-hero__cta">
-          <p className="pp-lede">
-            기업의 워크숍부터 교육기관의 특별활동, 소규모 모임까지. 월드라이츠와 함께 즐거움과
-            사회적 가치를 더하는 특별한 시간을 만들어보세요.
+          <p className="pp-lede pp-lede--follow">
+            월드라이츠와 함께 즐거움과 사회적 가치를 더하는 특별한 시간을 만들어보세요.
           </p>
           <div className="pp-actions">
             <button className="pp-btn" type="button">

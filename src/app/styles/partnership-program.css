@@ -83,15 +83,15 @@
   padding: 64px 0 80px;
 }
 
-.pp-hero__cta {
-  margin-top: 28px;
+.pp-lede--follow {
+  margin-top: 0.55em;
 }
 
 .pp-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .pp-btn {

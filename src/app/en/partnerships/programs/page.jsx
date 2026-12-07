@@ -19,10 +19,7 @@ export default function EnPartnershipProgramsPage() {
             A cultural experience set apart for the people who take part, and a new path as
             professional instructors for migrant women.
           </p>
-        </div>
-        <div className="pp-wrap pp-hero__cta">
-          <p className="pp-lede">
-            From company workshops to special programs at schools, and on to smaller gatherings.
+          <p className="pp-lede pp-lede--follow">
             With World Rights, make time that adds both enjoyment and social value.
           </p>
           <div className="pp-actions">
