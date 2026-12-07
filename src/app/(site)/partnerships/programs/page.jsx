@@ -1,3 +1,5 @@
+import ProgramCard from '@/components/partnerships/ProgramCard';
+
 export const metadata = {
   title: '프로그램 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
   description:
@@ -153,7 +155,7 @@ export default function PartnershipProgramsPage() {
             목적에 따라 다양한 문화 프로그램을 만나보실 수 있습니다.
           </p>
           <div className="pp-progs">
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
                 <span>마트료시카</span>
@@ -166,8 +168,8 @@ export default function PartnershipProgramsPage() {
                 </p>
                 <span className="pp-prog__status">신청 가능</span>
               </div>
-            </a>
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            </ProgramCard>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
                 <span>또띠야</span>
@@ -178,8 +180,8 @@ export default function PartnershipProgramsPage() {
                 <p className="pp-prog__lede">함께 만들고 맛보며 경험하는 새로운 식문화.</p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
-            </a>
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            </ProgramCard>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
                 <span>마두금</span>
@@ -192,8 +194,8 @@ export default function PartnershipProgramsPage() {
                 </p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
-            </a>
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            </ProgramCard>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
                 <span>수중 인형극</span>
@@ -206,7 +208,7 @@ export default function PartnershipProgramsPage() {
                 </p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
-            </a>
+            </ProgramCard>
           </div>
         </div>
       </section>

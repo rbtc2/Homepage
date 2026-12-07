@@ -1,3 +1,5 @@
+import ProgramCard from '@/components/partnerships/ProgramCard';
+
 export const metadata = {
   title: 'Programs',
   description:
@@ -166,7 +168,7 @@ export default function EnPartnershipProgramsPage() {
             by who is taking part, their ages, and the purpose of the gathering.
           </p>
           <div className="pp-progs">
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
                 <span>Matryoshka</span>
@@ -179,8 +181,8 @@ export default function EnPartnershipProgramsPage() {
                 </p>
                 <span className="pp-prog__status">Open to apply</span>
               </div>
-            </a>
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            </ProgramCard>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
                 <span>Tortilla</span>
@@ -191,8 +193,8 @@ export default function EnPartnershipProgramsPage() {
                 <p className="pp-prog__lede">A new food culture, cooked and tasted together.</p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
-            </a>
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            </ProgramCard>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
                 <span>Morin khuur</span>
@@ -206,8 +208,8 @@ export default function EnPartnershipProgramsPage() {
                 </p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
-            </a>
-            <a className="pp-prog" href="#" onClick={(event) => event.preventDefault()}>
+            </ProgramCard>
+            <ProgramCard>
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
                 <span>Water puppetry</span>
@@ -220,7 +222,7 @@ export default function EnPartnershipProgramsPage() {
                 </p>
                 <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
               </div>
-            </a>
+            </ProgramCard>
           </div>
         </div>
       </section>
