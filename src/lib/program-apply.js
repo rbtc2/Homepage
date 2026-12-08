@@ -1,0 +1,187 @@
+export const TOTAL_STEPS = 4;
+
+export const PROGRAM_OPTIONS = [
+  {
+    value: '나만의 마트료시카',
+    detail: '러시아 · 아트 및 공예',
+  },
+  {
+    value: '아직 결정하지 않았어요.',
+    detail: '',
+  },
+];
+
+export const GROUP_OPTIONS = [
+  '기업 및 단체',
+  '학교·학원·태권도장 등 교육기관',
+  '공공기관 및 지역사회',
+  '소규모 모임 및 커뮤니티',
+  '기타',
+];
+
+export const AGE_OPTIONS = [
+  '유아 (미취학 아동)',
+  '초등학생',
+  '중·고등학생',
+  '성인',
+  '어르신',
+];
+
+export const VENUE_OPTIONS = [
+  '자체 공간 보유 (사무실, 강의실 등)',
+  '외부 공간 대관 예정 (자체 예약 예정)',
+  '외부 공간 대관 요청 (월드라이츠 예약)',
+  '장소 관련 상담 희망',
+];
+
+export const EMPTY_APPLICATION = {
+  program: '',
+  groupType: '',
+  headcount: '',
+  ageGroups: [],
+  region: '',
+  venue: '',
+  preferredDate: '',
+  organization: '',
+  name: '',
+  phone: '',
+  email: '',
+  note: '',
+  privacy: false,
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const STEP_KEYS = {
+  1: ['program', 'groupType'],
+  2: ['headcount', 'ageGroups', 'region', 'venue', 'preferredDate'],
+  3: ['organization', 'name', 'phone', 'email', 'note', 'privacy'],
+};
+
+function cleanText(value, max) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, max);
+}
+
+export function programLabel(value) {
+  const found = PROGRAM_OPTIONS.find((item) => item.value === value);
+  if (!found) return '';
+  return found.detail ? `${found.value} · ${found.detail}` : found.value;
+}
+
+export function formatPreferredDate(iso) {
+  if (!iso) return '미정';
+  const [year, month, day] = iso.split('-');
+  if (!year || !month || !day) return '미정';
+  return `${year}년 ${Number(month)}월 ${Number(day)}일`;
+}
+
+export function validateApplication(input) {
+  const source = input && typeof input === 'object' ? input : {};
+  const errors = {};
+
+  const program = cleanText(source.program, 80);
+  if (!PROGRAM_OPTIONS.some((item) => item.value === program)) {
+    errors.program = '프로그램을 선택해 주세요.';
+  }
+
+  const groupType = cleanText(source.groupType, 80);
+  if (!GROUP_OPTIONS.includes(groupType)) {
+    errors.groupType = '모임을 선택해 주세요.';
+  }
+
+  const headcountRaw = cleanText(source.headcount, 4);
+  let headcount = null;
+  if (!/^\d+$/.test(headcountRaw)) {
+    errors.headcount = '참여 인원을 숫자로 입력해 주세요.';
+  } else {
+    headcount = Number(headcountRaw);
+    if (headcount > 9999) {
+      errors.headcount = '참여 인원은 9999명 이하로 입력해 주세요.';
+    }
+  }
+
+  const ageInput = Array.isArray(source.ageGroups) ? source.ageGroups : [];
+  const ageGroups = AGE_OPTIONS.filter((item) => ageInput.includes(item));
+  if (ageGroups.length === 0) {
+    errors.ageGroups = '참여자 연령대를 한 가지 이상 선택해 주세요.';
+  }
+
+  const region = cleanText(source.region, 80);
+  if (!region) {
+    errors.region = '희망 진행 지역을 입력해 주세요.';
+  }
+
+  const venue = cleanText(source.venue, 80);
+  if (!VENUE_OPTIONS.includes(venue)) {
+    errors.venue = '프로그램 진행 장소를 선택해 주세요.';
+  }
+
+  const preferredDateRaw = cleanText(source.preferredDate, 10);
+  let preferredDate = null;
+  if (preferredDateRaw) {
+    const parsed = new Date(`${preferredDateRaw}T00:00:00`);
+    if (!DATE_RE.test(preferredDateRaw) || Number.isNaN(parsed.getTime())) {
+      errors.preferredDate = '희망 진행일을 다시 선택해 주세요.';
+    } else {
+      preferredDate = preferredDateRaw;
+    }
+  }
+
+  const organization = cleanText(source.organization, 80);
+  const name = cleanText(source.name, 40);
+  if (!name) errors.name = '신청자 성함을 입력해 주세요.';
+
+  const phone = cleanText(source.phone, 20);
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (!/^0\d{8,10}$/.test(phoneDigits)) {
+    errors.phone = '연락처를 정확히 입력해 주세요.';
+  }
+
+  const email = cleanText(source.email, 120);
+  if (!EMAIL_RE.test(email)) {
+    errors.email = '이메일 주소를 정확히 입력해 주세요.';
+  }
+
+  const note = cleanText(source.note, 1000);
+  if (source.privacy !== true) {
+    errors.privacy = '개인정보 수집 및 이용에 동의해 주세요.';
+  }
+
+  return {
+    errors,
+    value: {
+      program: programLabel(program),
+      groupType,
+      headcount,
+      ageGroups,
+      region,
+      venue,
+      preferredDate,
+      organization,
+      name,
+      phone,
+      email,
+      note,
+    },
+  };
+}
+
+export function validateStep(step, input) {
+  const { errors } = validateApplication(input);
+  const stepErrors = {};
+  for (const key of STEP_KEYS[step] ?? []) {
+    if (errors[key]) stepErrors[key] = errors[key];
+  }
+  return stepErrors;
+}
+
+export function firstStepWithErrors(errors) {
+  for (const step of [1, 2, 3]) {
+    if ((STEP_KEYS[step] ?? []).some((key) => errors[key])) return step;
+  }
+  return 3;
+}

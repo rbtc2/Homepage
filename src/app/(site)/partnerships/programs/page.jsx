@@ -1,6 +1,7 @@
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
+import { ProgramApplyButton, ProgramApplyProvider } from '@/components/partnerships/ProgramApply';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
@@ -52,6 +53,7 @@ export const metadata = {
 
 export default function PartnershipProgramsPage() {
   return (
+    <ProgramApplyProvider>
     <main className="pp" role="main">
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="페이지 목차" />
       <section className="pp-hero">
@@ -72,9 +74,9 @@ export default function PartnershipProgramsPage() {
             <ScrollToButton className="pp-btn" targetId="pp-section-04">
               프로그램 둘러보기
             </ScrollToButton>
-            <button className="pp-btn pp-btn--solid" type="button">
+            <ProgramApplyButton className="pp-btn pp-btn--solid">
               프로그램 신청
-            </button>
+            </ProgramApplyButton>
           </div>
         </div>
         <div className="pp-photo pp-photo--wide" role="img" aria-label="사진 자리">
@@ -320,9 +322,9 @@ export default function PartnershipProgramsPage() {
             월드라이츠와 함께 새로운 문화 경험을 만들어보세요.
           </p>
           <div className="pp-actions">
-            <button className="pp-btn pp-btn--solid" type="button">
-              맞춤 견적 받기
-            </button>
+            <ProgramApplyButton className="pp-btn pp-btn--solid">
+              프로그램 신청
+            </ProgramApplyButton>
             <button className="pp-btn" type="button">
               프로그램 문의하기
             </button>
@@ -330,5 +332,6 @@ export default function PartnershipProgramsPage() {
         </div>
       </section>
     </main>
+    </ProgramApplyProvider>
   );
 }

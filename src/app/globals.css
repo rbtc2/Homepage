@@ -20,6 +20,7 @@
      projects      — 진행사업 (양성과정 본문)
      partnership-intro — 파트너십 소개 랜딩
      partnership-program — 파트너십 프로그램 (Culture for Impact)
+     program-apply — 프로그램 신청 단계 모달
 ────────────────────────────────────────────────────────────── */
 
 @import './styles/base.css';
@@ -45,6 +46,7 @@
 @import './styles/projects.css';
 @import './styles/partnership-intro.css';
 @import './styles/partnership-program.css';
+@import './styles/program-apply.css';
 @import './styles/gallery.css';
 @import './styles/wr-news.css';
 @import './styles/site-popup.css';
