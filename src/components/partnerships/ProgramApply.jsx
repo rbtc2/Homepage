@@ -19,6 +19,25 @@ import { buildJpegPdf, dataUrlToBytes } from '@/lib/quote-pdf';
 
 const ApplyContext = createContext(null);
 
+async function rasterCiLogo() {
+  const response = await fetch('/images/ci-logo.svg');
+  if (!response.ok) throw new Error('ci');
+  const sized = (await response.text())
+    .replace('<svg ', '<svg width="329" height="52" ')
+    .replaceAll('class="st0"', 'fill="#0071ce"')
+    .replaceAll('class="st1"', 'fill="#001c65"');
+  const image = new Image();
+  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sized)}`;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = 658;
+  canvas.height = 104;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('ci');
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/png');
+}
+
 export function ProgramApplyProvider({ children }) {
   const [open, setOpen] = useState(false);
   const openerRef = useRef(null);
@@ -178,6 +197,11 @@ function ProgramApplyModal({ onClose }) {
     setPdfPending(true);
     setPdfError('');
     try {
+      const brand = node.querySelector('.pa-quote__brand');
+      if (brand instanceof HTMLImageElement) {
+        brand.src = await rasterCiLogo();
+        await brand.decode();
+      }
       const { default: html2canvas } = await import('html2canvas/dist/html2canvas.esm.js');
       const canvas = await html2canvas(node, {
         scale: 2,
@@ -634,7 +658,13 @@ function StepQuote({ titleId, titleRef, quoteRef, form, issuedOn }) {
   return (
     <div className="pa-step">
       <article className="pa-quote" ref={quoteRef}>
-        <p className="pa-quote__brand">WORLD RIGHTS</p>
+        <img
+          className="pa-quote__brand"
+          src="/images/ci-logo.svg"
+          alt="국제인권연대 월드라이츠"
+          width={180}
+          height={28}
+        />
         <p className="pa-quote__org">{organization}</p>
         <h2 id={titleId} ref={titleRef} tabIndex={-1}>견적서</h2>
         <dl className="pa-quote__meta">
