@@ -72,6 +72,93 @@ export function programLabel(value) {
   return found.detail ? `${found.value} · ${found.detail}` : found.value;
 }
 
+export const MATRYOSHKA_UNIT_PRICE = 35000;
+
+const VENUE_BOOKING = '외부 공간 대관 요청 (월드라이츠 예약)';
+
+const VENUE_TIERS = [
+  { max: 10, amount: 150000, label: '10명까지' },
+  { max: 20, amount: 250000, label: '20명까지' },
+  { max: 30, amount: 350000, label: '30명까지' },
+];
+
+const krwFormatter = new Intl.NumberFormat('ko-KR');
+
+export function formatKrw(amount) {
+  return `${krwFormatter.format(amount)}원`;
+}
+
+export function formatIssuedDate(date) {
+  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일`;
+}
+
+export function quoteFileStamp(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}${month}${day}`;
+}
+
+export function buildQuote(form) {
+  const headcount = /^\d+$/.test(String(form.headcount ?? '')) ? Number(form.headcount) : null;
+  const lines = [];
+
+  if (form.program === '나만의 마트료시카' && headcount !== null) {
+    lines.push({
+      id: 'program',
+      title: '나만의 마트료시카',
+      detail: `${formatKrw(MATRYOSHKA_UNIT_PRICE)} × ${headcount}명`,
+      amount: MATRYOSHKA_UNIT_PRICE * headcount,
+    });
+  } else if (form.program) {
+    lines.push({
+      id: 'program',
+      title: '프로그램',
+      detail: '아직 결정하지 않았어요. 프로그램이 정해지면 금액이 반영됩니다.',
+      amount: null,
+    });
+  }
+
+  if (form.venue === VENUE_BOOKING) {
+    const tier = headcount !== null && headcount >= 1
+      ? VENUE_TIERS.find((item) => headcount <= item.max)
+      : undefined;
+    if (tier) {
+      lines.push({
+        id: 'venue',
+        title: '외부 공간 대관',
+        detail: tier.label,
+        amount: tier.amount,
+      });
+    } else if (headcount !== null && headcount > 30) {
+      lines.push({
+        id: 'venue',
+        title: '외부 공간 대관',
+        detail: '30명을 넘으면 대관 비용은 별도로 안내됩니다.',
+        amount: null,
+      });
+    } else {
+      lines.push({
+        id: 'venue',
+        title: '외부 공간 대관',
+        detail: '참여 인원을 입력하면 대관 비용이 계산됩니다.',
+        amount: null,
+      });
+    }
+  } else if (form.venue) {
+    lines.push({
+      id: 'venue',
+      title: '장소',
+      detail: `${form.venue} · 추가 비용 없음`,
+      amount: 0,
+    });
+  }
+
+  const total = lines.reduce((sum, line) => sum + (line.amount ?? 0), 0);
+  const partial = lines.some((line) => line.amount === null);
+
+  return { lines, total, partial };
+}
+
 export function formatPreferredDate(iso) {
   if (!iso) return '미정';
   const [year, month, day] = iso.split('-');

@@ -9,11 +9,13 @@ import {
   PROGRAM_OPTIONS,
   TOTAL_STEPS,
   VENUE_OPTIONS,
-  firstStepWithErrors,
-  formatPreferredDate,
-  programLabel,
+  buildQuote,
+  formatIssuedDate,
+  formatKrw,
+  quoteFileStamp,
   validateStep,
 } from '@/lib/program-apply';
+import { buildJpegPdf, dataUrlToBytes } from '@/lib/quote-pdf';
 
 const ApplyContext = createContext(null);
 
@@ -72,13 +74,18 @@ function ProgramApplyModal({ onClose }) {
   const panelRef = useRef(null);
   const titleRef = useRef(null);
   const bodyRef = useRef(null);
+  const quoteRef = useRef(null);
+  const draftRef = useRef(EMPTY_APPLICATION);
+  const honeypotRef = useRef('');
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(EMPTY_APPLICATION);
   const [errors, setErrors] = useState({});
   const [honeypot, setHoneypot] = useState('');
-  const [pending, setPending] = useState(false);
-  const [done, setDone] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const [issuedAt, setIssuedAt] = useState(null);
+  const [pdfPending, setPdfPending] = useState(false);
+  const [pdfError, setPdfError] = useState('');
+  draftRef.current = form;
+  honeypotRef.current = honeypot;
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -91,11 +98,11 @@ function ProgramApplyModal({ onClose }) {
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
     bodyRef.current?.scrollTo({ top: 0 });
-  }, [step, done]);
+  }, [step]);
 
   useEffect(() => {
     function onKeyDown(event) {
-      if (event.key === 'Escape' && !pending) {
+      if (event.key === 'Escape') {
         onClose();
         return;
       }
@@ -119,7 +126,7 @@ function ProgramApplyModal({ onClose }) {
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onClose, pending]);
+  }, [onClose]);
 
   function update(key, value) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -150,46 +157,56 @@ function ProgramApplyModal({ onClose }) {
   }
 
   function goBack() {
-    setSubmitError('');
+    setPdfError('');
     setErrors({});
     setStep((current) => Math.max(1, current - 1));
   }
 
-  function goTo(nextStep) {
-    setSubmitError('');
-    setErrors({});
-    setStep(nextStep);
-  }
+  useEffect(() => {
+    if (step !== TOTAL_STEPS) return;
+    const payload = { ...draftRef.current, website: honeypotRef.current };
+    void fetch('/api/partnerships/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  }, [step]);
 
-  async function send() {
-    setPending(true);
-    setSubmitError('');
+  async function downloadQuote() {
+    const node = quoteRef.current;
+    if (!node || pdfPending || !issuedAt) return;
+    setPdfPending(true);
+    setPdfError('');
     try {
-      const response = await fetch('/api/partnerships/apply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, website: honeypot }),
+      const { default: html2canvas } = await import('html2canvas/dist/html2canvas.esm.js');
+      const canvas = await html2canvas(node, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true,
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.ok) {
-        if (data.errors && typeof data.errors === 'object') {
-          setErrors(data.errors);
-          setStep(firstStepWithErrors(data.errors));
-        }
-        setSubmitError(data.message || '신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-        return;
-      }
-      setDone(true);
+      const jpeg = dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92));
+      const pdf = buildJpegPdf(jpeg, canvas.width, canvas.height);
+      const blob = new Blob([pdf], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `월드라이츠_견적서_${quoteFileStamp(issuedAt)}.pdf`;
+      link.click();
+      URL.revokeObjectURL(url);
     } catch {
-      setSubmitError('신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      setPdfError('PDF를 만들지 못했습니다. 다시 시도해 주세요.');
     } finally {
-      setPending(false);
+      setPdfPending(false);
     }
   }
 
   function handleSubmit(event) {
     event.preventDefault();
-    if (pending || done) return;
+    if (pdfPending) return;
+    if (step === TOTAL_STEPS) {
+      void downloadQuote();
+      return;
+    }
     const stepErrors = validateStep(step, form);
     const firstInvalid = Object.keys(stepErrors)[0];
     if (firstInvalid) {
@@ -198,19 +215,16 @@ function ProgramApplyModal({ onClose }) {
       return;
     }
     setErrors({});
-    if (step < TOTAL_STEPS) {
-      setStep((current) => current + 1);
-      return;
-    }
-    void send();
+    if (step === TOTAL_STEPS - 1) setIssuedAt(new Date());
+    setStep((current) => current + 1);
   }
 
-  const progress = done ? 1 : step / TOTAL_STEPS;
+  const progress = step / TOTAL_STEPS;
   const dialog = (
     <div className="pa">
       <div
         className="pa__backdrop"
-        onClick={pending ? undefined : onClose}
+        onClick={onClose}
       />
       <div
         className="pa__panel"
@@ -220,12 +234,11 @@ function ProgramApplyModal({ onClose }) {
         aria-labelledby={titleId}
       >
         <header className="pa__head">
-          <p className="pa__step">STEP {done ? TOTAL_STEPS : step} / {TOTAL_STEPS}</p>
+          <p className="pa__step">STEP {step} / {TOTAL_STEPS}</p>
           <button
             type="button"
             className="pa__close"
             onClick={onClose}
-            disabled={pending}
             aria-label="닫기"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -237,8 +250,8 @@ function ProgramApplyModal({ onClose }) {
             role="progressbar"
             aria-valuemin={1}
             aria-valuemax={TOTAL_STEPS}
-            aria-valuenow={done ? TOTAL_STEPS : step}
-            aria-label={`신청 ${done ? TOTAL_STEPS : step}단계, 총 ${TOTAL_STEPS}단계`}
+            aria-valuenow={step}
+            aria-label={`신청 ${step}단계, 총 ${TOTAL_STEPS}단계`}
           >
             <div className="pa__fill" style={{ transform: `scaleX(${progress})` }} />
           </div>
@@ -255,16 +268,7 @@ function ProgramApplyModal({ onClose }) {
                 onChange={(event) => setHoneypot(event.target.value)}
               />
             </label>
-            {done ? (
-              <div className="pa-done" key="done">
-                <h2 id={titleId} ref={titleRef} tabIndex={-1}>
-                  신청이 접수되었습니다
-                </h2>
-                <p>입력하신 연락처로 견적과 프로그램 운영 안내를 드립니다.</p>
-                <p>신청만으로 예약이나 결제가 확정되지 않습니다.</p>
-              </div>
-            ) : null}
-            {!done && step === 1 ? (
+            {step === 1 ? (
               <StepProgram
                 key="step-1"
                 titleId={titleId}
@@ -274,7 +278,7 @@ function ProgramApplyModal({ onClose }) {
                 onChange={update}
               />
             ) : null}
-            {!done && step === 2 ? (
+            {step === 2 ? (
               <StepConditions
                 key="step-2"
                 titleId={titleId}
@@ -286,7 +290,7 @@ function ProgramApplyModal({ onClose }) {
                 minDate={todayIso()}
               />
             ) : null}
-            {!done && step === 3 ? (
+            {step === 3 ? (
               <StepContact
                 key="step-3"
                 titleId={titleId}
@@ -296,38 +300,33 @@ function ProgramApplyModal({ onClose }) {
                 onChange={update}
               />
             ) : null}
-            {!done && step === 4 ? (
-              <StepReview
+            {step === 4 ? (
+              <StepQuote
                 key="step-4"
                 titleId={titleId}
                 titleRef={titleRef}
+                quoteRef={quoteRef}
                 form={form}
-                onEdit={goTo}
+                issuedOn={issuedAt ? formatIssuedDate(issuedAt) : ''}
               />
             ) : null}
           </div>
 
-          {submitError ? (
-            <p className="pa-submit-error" role="alert">{submitError}</p>
+          {pdfError ? (
+            <p className="pa-submit-error" role="alert">{pdfError}</p>
           ) : null}
 
           <footer className="pa__foot">
-            {!done && step > 1 ? (
-              <button type="button" className="pa-btn" onClick={goBack} disabled={pending}>
+            {step > 1 ? (
+              <button type="button" className="pa-btn" onClick={goBack} disabled={pdfPending}>
                 이전
               </button>
             ) : (
               <span />
             )}
-            {done ? (
-              <button type="button" className="pa-btn pa-btn--solid" onClick={onClose}>
-                닫기
-              </button>
-            ) : (
-              <button type="submit" className="pa-btn pa-btn--solid" disabled={pending}>
-                {step < TOTAL_STEPS ? '다음' : pending ? '신청하는 중' : '최종 신청하기'}
-              </button>
-            )}
+            <button type="submit" className="pa-btn pa-btn--solid" disabled={pdfPending}>
+              {step < TOTAL_STEPS ? '다음' : pdfPending ? 'PDF 만드는 중' : 'PDF 다운로드'}
+            </button>
           </footer>
         </form>
       </div>
@@ -519,9 +518,9 @@ function StepContact({ titleId, titleRef, form, errors, onChange }) {
   return (
     <div className="pa-step">
       <h2 id={titleId} ref={titleRef} tabIndex={-1}>
-        견적을 받으실 분의 정보를 알려주세요.
+        견적서에 들어갈 정보를 알려주세요.
       </h2>
-      <p className="pa-lede">입력하신 연락처로 견적 및 프로그램 운영에 관한 안내를 드립니다.</p>
+      <p className="pa-lede">기관·단체·모임명은 견적서 맨 위에, 성함은 담당자로 표시됩니다.</p>
 
       <div className="pa-field">
         <label className="pa-label" htmlFor="pa-field-organization">기관·단체·모임명 (선택)</label>
@@ -534,6 +533,7 @@ function StepContact({ titleId, titleRef, form, errors, onChange }) {
           value={form.organization}
           onChange={(event) => onChange('organization', event.target.value)}
         />
+        <p className="pa-help">없으면 비워 두셔도 됩니다. 견적서에는 미입력으로 표시됩니다.</p>
       </div>
 
       <div className="pa-field">
@@ -627,62 +627,62 @@ function StepContact({ titleId, titleRef, form, errors, onChange }) {
   );
 }
 
-function ReviewSection({ title, onEdit, rows }) {
-  return (
-    <section className="pa-review">
-      <div className="pa-review__hd">
-        <h3>{title}</h3>
-        <button type="button" onClick={onEdit}>수정</button>
-      </div>
-      <dl>
-        {rows.map((row) => (
-          <div key={row.label}>
-            <dt>{row.label}</dt>
-            <dd>{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
+function StepQuote({ titleId, titleRef, quoteRef, form, issuedOn }) {
+  const quote = buildQuote(form);
+  const organization = form.organization.trim() || '미입력';
 
-function StepReview({ titleId, titleRef, form, onEdit }) {
-  const ages = AGE_OPTIONS.filter((item) => form.ageGroups.includes(item));
   return (
     <div className="pa-step">
-      <h2 id={titleId} ref={titleRef} tabIndex={-1}>
-        입력 내용 확인
-      </h2>
-      <ReviewSection
-        title="프로그램"
-        onEdit={() => onEdit(1)}
-        rows={[
-          { label: '프로그램', value: programLabel(form.program) },
-          { label: '모임', value: form.groupType },
-        ]}
-      />
-      <ReviewSection
-        title="운영 조건"
-        onEdit={() => onEdit(2)}
-        rows={[
-          { label: '예상 참여 인원', value: `${form.headcount}명` },
-          { label: '참여자 연령대', value: ages.join(', ') },
-          { label: '희망 진행 지역', value: form.region },
-          { label: '프로그램 진행 장소', value: form.venue },
-          { label: '희망 진행일', value: formatPreferredDate(form.preferredDate) },
-        ]}
-      />
-      <ReviewSection
-        title="신청자 정보"
-        onEdit={() => onEdit(3)}
-        rows={[
-          { label: '기관·단체·모임명', value: form.organization.trim() || '입력하지 않음' },
-          { label: '신청자 성함', value: form.name },
-          { label: '연락처', value: form.phone },
-          { label: '이메일', value: form.email },
-          { label: '추가 요청사항', value: form.note.trim() || '입력하지 않음' },
-        ]}
-      />
+      <article className="pa-quote" ref={quoteRef}>
+        <p className="pa-quote__brand">WORLD RIGHTS</p>
+        <p className="pa-quote__org">{organization}</p>
+        <h2 id={titleId} ref={titleRef} tabIndex={-1}>견적서</h2>
+        <dl className="pa-quote__meta">
+          <div>
+            <dt>담당자</dt>
+            <dd>{form.name}</dd>
+          </div>
+          <div>
+            <dt>연락처</dt>
+            <dd>{form.phone}</dd>
+          </div>
+          <div>
+            <dt>견적일</dt>
+            <dd>{issuedOn}</dd>
+          </div>
+          <div>
+            <dt>이메일</dt>
+            <dd>{form.email}</dd>
+          </div>
+        </dl>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">내용</th>
+              <th scope="col">금액</th>
+            </tr>
+          </thead>
+          <tbody>
+            {quote.lines.map((line) => (
+              <tr key={line.id}>
+                <th scope="row">{line.title}</th>
+                <td>{line.detail}</td>
+                <td>{line.amount === null ? '별도 안내' : formatKrw(line.amount)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colSpan={2}>{quote.partial ? '현재 합계' : '합계'}</th>
+              <td>{formatKrw(quote.total)}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p className="pa-quote__note">
+          본 견적은 입력하신 조건으로 계산한 예상 금액이며, 예약이나 결제를 확정하지 않습니다.
+        </p>
+      </article>
     </div>
   );
 }
