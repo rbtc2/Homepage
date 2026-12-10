@@ -288,6 +288,26 @@
   padding: 16px 24px 20px;
 }
 
+.pa__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pa__actions .pa-btn {
+  min-width: 0;
+}
+
+.pa-status {
+  margin: 0;
+  padding: 0 24px 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .pa-btn {
   min-width: 112px;
   padding: 13px 18px;

@@ -94,8 +94,7 @@ function ProgramApplyModal({ onClose }) {
   const titleRef = useRef(null);
   const bodyRef = useRef(null);
   const quoteRef = useRef(null);
-  const draftRef = useRef(EMPTY_APPLICATION);
-  const honeypotRef = useRef('');
+  const submitLock = useRef(false);
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(EMPTY_APPLICATION);
   const [errors, setErrors] = useState({});
@@ -103,8 +102,8 @@ function ProgramApplyModal({ onClose }) {
   const [issuedAt, setIssuedAt] = useState(null);
   const [pdfPending, setPdfPending] = useState(false);
   const [pdfError, setPdfError] = useState('');
-  draftRef.current = form;
-  honeypotRef.current = honeypot;
+  const [submitState, setSubmitState] = useState('idle');
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -177,19 +176,43 @@ function ProgramApplyModal({ onClose }) {
 
   function goBack() {
     setPdfError('');
+    setSubmitError('');
+    setSubmitState('idle');
+    submitLock.current = false;
     setErrors({});
     setStep((current) => Math.max(1, current - 1));
   }
 
-  useEffect(() => {
-    if (step !== TOTAL_STEPS) return;
-    const payload = { ...draftRef.current, website: honeypotRef.current };
-    void fetch('/api/partnerships/apply', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }).catch(() => {});
-  }, [step]);
+  async function submitApplication() {
+    if (submitLock.current || submitState !== 'idle' || pdfPending) return;
+    submitLock.current = true;
+    setSubmitState('pending');
+    setSubmitError('');
+    setPdfError('');
+    try {
+      const response = await fetch('/api/partnerships/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          website: honeypot,
+          issuedOn: issuedAt ? formatIssuedDate(issuedAt) : '',
+        }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.ok) {
+        submitLock.current = false;
+        setSubmitError(data?.message || '신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        setSubmitState('idle');
+        return;
+      }
+      setSubmitState('done');
+    } catch {
+      submitLock.current = false;
+      setSubmitError('신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      setSubmitState('idle');
+    }
+  }
 
   async function downloadQuote() {
     const node = quoteRef.current;
@@ -226,9 +249,9 @@ function ProgramApplyModal({ onClose }) {
 
   function handleSubmit(event) {
     event.preventDefault();
-    if (pdfPending) return;
+    if (pdfPending || submitState === 'pending') return;
     if (step === TOTAL_STEPS) {
-      void downloadQuote();
+      void submitApplication();
       return;
     }
     const stepErrors = validateStep(step, form);
@@ -243,6 +266,8 @@ function ProgramApplyModal({ onClose }) {
     setStep((current) => current + 1);
   }
 
+  const applying = submitState === 'pending';
+  const submitted = submitState === 'done';
   const progress = step / TOTAL_STEPS;
   const dialog = (
     <div className="pa">
@@ -336,21 +361,51 @@ function ProgramApplyModal({ onClose }) {
             ) : null}
           </div>
 
-          {pdfError ? (
-            <p className="pa-submit-error" role="alert">{pdfError}</p>
+          {submitted ? (
+            <p className="pa-status" role="status">
+              신청이 접수되었습니다. 담당자가 확인한 뒤 입력하신 연락처로 안내드립니다.
+            </p>
+          ) : null}
+          {submitError || pdfError ? (
+            <p className="pa-submit-error" role="alert">{submitError || pdfError}</p>
           ) : null}
 
           <footer className="pa__foot">
             {step > 1 ? (
-              <button type="button" className="pa-btn" onClick={goBack} disabled={pdfPending}>
+              <button type="button" className="pa-btn" onClick={goBack} disabled={pdfPending || applying}>
                 이전
               </button>
             ) : (
               <span />
             )}
-            <button type="submit" className="pa-btn pa-btn--solid" disabled={pdfPending}>
-              {step < TOTAL_STEPS ? '다음' : pdfPending ? 'PDF 만드는 중' : 'PDF 다운로드'}
-            </button>
+            <div className="pa__actions">
+              {step === TOTAL_STEPS ? (
+                <button
+                  type="button"
+                  className="pa-btn"
+                  onClick={() => {
+                    setSubmitError('');
+                    void downloadQuote();
+                  }}
+                  disabled={pdfPending || applying}
+                >
+                  {pdfPending ? 'PDF 만드는 중' : 'PDF 다운로드'}
+                </button>
+              ) : null}
+              <button
+                type="submit"
+                className="pa-btn pa-btn--solid"
+                disabled={pdfPending || applying || submitted}
+              >
+                {step < TOTAL_STEPS
+                  ? '다음'
+                  : applying
+                    ? '신청하는 중'
+                    : submitted
+                      ? '신청 완료'
+                      : '최종 신청하기'}
+              </button>
+            </div>
           </footer>
         </form>
       </div>

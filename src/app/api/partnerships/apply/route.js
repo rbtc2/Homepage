@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
+import { deliverApplication } from '@/lib/program-apply-notify';
 import { validateApplication } from '@/lib/program-apply';
-import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
 export async function POST(request) {
   let body;
@@ -26,30 +26,11 @@ export async function POST(request) {
   }
 
   try {
-    const { error } = await getSupabaseAdmin().from('program_applications').insert({
-      program: value.program,
-      group_type: value.groupType,
-      headcount: value.headcount,
-      age_groups: value.ageGroups,
-      region: value.region,
-      venue: value.venue,
-      preferred_date: value.preferredDate,
-      organization: value.organization,
-      applicant_name: value.name,
-      phone: value.phone,
-      email: value.email,
-      note: value.note,
-    });
-
-    if (error) {
-      console.error('program application insert failed', error.code);
-      return NextResponse.json(
-        { ok: false, message: '신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.' },
-        { status: 500 }
-      );
-    }
-  } catch {
-    console.error('program application insert failed');
+    await deliverApplication(value, body?.issuedOn);
+  } catch (error) {
+    console.error(
+      error?.code === 'config' ? 'program apply is not configured' : 'program apply failed'
+    );
     return NextResponse.json(
       { ok: false, message: '신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.' },
       { status: 500 }

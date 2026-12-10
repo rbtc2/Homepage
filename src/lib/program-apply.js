@@ -98,6 +98,116 @@ export function quoteFileStamp(date) {
   return `${date.getFullYear()}${month}${day}`;
 }
 
+function seoulParts(date, options) {
+  return new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', ...options }).formatToParts(date);
+}
+
+function partValue(parts, type) {
+  return parts.find((part) => part.type === type)?.value ?? '';
+}
+
+export function formatSeoulStamp(date = new Date()) {
+  const parts = seoulParts(date, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+  return `${partValue(parts, 'year')}-${partValue(parts, 'month')}-${partValue(parts, 'day')} ${partValue(parts, 'hour')}:${partValue(parts, 'minute')}:${partValue(parts, 'second')}`;
+}
+
+export function resolveIssuedOn(input) {
+  const text = cleanText(input, 40);
+  if (/^\d{4}년 \d{1,2}월 \d{1,2}일$/.test(text)) return text;
+  const parts = seoulParts(new Date(), { year: 'numeric', month: 'numeric', day: 'numeric' });
+  return `${partValue(parts, 'year')}년 ${partValue(parts, 'month')}월 ${partValue(parts, 'day')}일`;
+}
+
+export const APPLICATION_SHEET_HEADERS = [
+  '접수시각',
+  '견적일',
+  '기관·단체·모임명',
+  '담당자',
+  '연락처',
+  '이메일',
+  '프로그램',
+  '모임',
+  '인원',
+  '연령대',
+  '지역',
+  '장소',
+  '희망 진행일',
+  '견적 내역',
+  '합계',
+  '추가 요청사항',
+];
+
+export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
+  const quote = buildQuote(value);
+  const organization = value.organization || '미입력';
+  const program = programLabel(value.program) || value.program;
+  const preferred = formatPreferredDate(value.preferredDate || '');
+  const ages = value.ageGroups.join(', ');
+  const note = value.note || '없음';
+  const quoteLines = quote.lines.map((line) => {
+    const amount = line.amount === null ? '별도 안내' : formatKrw(line.amount);
+    return `${line.title} · ${line.detail} · ${amount}`;
+  });
+  const totalLabel = quote.partial ? '현재 합계' : '합계';
+  const totalText = `${totalLabel} ${formatKrw(quote.total)}`;
+  const fields = [
+    ['접수시각', receivedAt],
+    ['견적일', issuedOn],
+    ['기관·단체·모임명', organization],
+    ['담당자', value.name],
+    ['연락처', value.phone],
+    ['이메일', value.email],
+    ['프로그램', program],
+    ['모임', value.groupType],
+    ['예상 참여 인원', `${value.headcount}명`],
+    ['참여자 연령대', ages],
+    ['희망 진행 지역', value.region],
+    ['진행 장소', value.venue],
+    ['희망 진행일', preferred],
+    ['추가 요청사항', note],
+  ];
+
+  return {
+    subject: `[프로그램 신청] ${organization} · ${value.name}`.slice(0, 120),
+    text: [
+      '파트너십 프로그램 신청이 접수되었습니다.',
+      '',
+      ...fields.map(([label, content]) => `${label}: ${content}`),
+      '',
+      '견적',
+      ...quoteLines,
+      totalText,
+    ].join('\n'),
+    headers: APPLICATION_SHEET_HEADERS,
+    row: [
+      receivedAt,
+      issuedOn,
+      organization,
+      value.name,
+      value.phone,
+      value.email,
+      program,
+      value.groupType,
+      value.headcount,
+      ages,
+      value.region,
+      value.venue,
+      preferred,
+      quoteLines.join('\n'),
+      totalText,
+      note,
+    ],
+  };
+}
+
 export function buildQuote(form) {
   const headcount = /^\d+$/.test(String(form.headcount ?? '')) ? Number(form.headcount) : null;
   const lines = [];
@@ -241,7 +351,7 @@ export function validateApplication(input) {
   return {
     errors,
     value: {
-      program: programLabel(program),
+      program,
       groupType,
       headcount,
       ageGroups,
