@@ -451,14 +451,31 @@
 }
 
 @media (min-width: 1320px) {
+  .pp {
+    --pp-rail-slot: 244px;
+    --pp-align: max(36px, calc((100% - 1180px) / 2));
+  }
+
+  .pp-wrap,
+  .pp-photo--wide {
+    width: min(1160px, calc(100% - var(--pp-align) - var(--pp-rail-slot)));
+    margin-left: var(--pp-align);
+    margin-right: var(--pp-rail-slot);
+  }
+
   .pp-spy {
     position: fixed;
     top: 50%;
-    right: 20px;
+    right: 16px;
     z-index: 20;
     display: block;
-    padding: 10px 12px 10px 16px;
-    background: rgba(238, 242, 247, 0.92);
+    width: 200px;
+    max-height: calc(100vh - 32px);
+    padding: 8px;
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.08);
     transform: translateY(-50%);
   }
 
@@ -477,42 +494,42 @@
     flex-direction: row-reverse;
     align-items: center;
     justify-content: flex-start;
-    gap: 12px;
-    padding: 7px 0;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 8px 6px 10px;
+    border-right: 2px solid transparent;
     color: var(--pp-muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.35;
     text-decoration: none;
-    text-transform: uppercase;
+    text-transform: none;
   }
 
   .pp-spy__num {
     flex-shrink: 0;
-    min-width: 1.5em;
+    width: 1.7em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-align: right;
   }
 
   .pp-spy__label {
+    min-width: 0;
     overflow: hidden;
-    max-width: 0;
-    opacity: 0;
-    white-space: nowrap;
+    letter-spacing: -0.02em;
     text-align: right;
-    transition:
-      max-width 0.2s ease,
-      opacity 0.2s ease;
-  }
-
-  .pp-spy:hover .pp-spy__label,
-  .pp-spy a.is-active .pp-spy__label,
-  .pp-spy a:focus-visible .pp-spy__label {
-    max-width: 14em;
-    opacity: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .pp-spy a.is-active {
+    border-right-color: var(--pp-ink);
+    background: rgba(17, 17, 17, 0.05);
     color: var(--pp-ink);
+    font-weight: 600;
   }
 
   .pp-spy a:hover,
@@ -522,7 +539,7 @@
 
   .pp-spy a:focus-visible {
     outline: 2px solid var(--pp-ink);
-    outline-offset: 4px;
+    outline-offset: 2px;
   }
 }
 
