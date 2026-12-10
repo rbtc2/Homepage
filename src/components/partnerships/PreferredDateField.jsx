@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { MonthBoard } from '@/components/calendar/MonthBoard';
 import {
+  isBeforeMonth,
   isBeyondOpenThrough,
   monthValue,
   preferredDateBlock,
@@ -19,17 +20,21 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
   });
   const ready = slotStatus === 'ready';
   const openThrough = ready ? slots?.openThrough : null;
+  const earliest = today.slice(0, 7);
   const cursorMonth = monthValue(cursor.year, cursor.month);
   const nextCursor = shiftYearMonth(cursor.year, cursor.month, 1);
+  const prevCursor = shiftYearMonth(cursor.year, cursor.month, -1);
+  const before = isBeforeMonth(cursorMonth, earliest);
   const beyond = isBeyondOpenThrough(cursorMonth, openThrough);
+  const prevDisabled = isBeforeMonth(monthValue(prevCursor.year, prevCursor.month), earliest);
   const nextDisabled = isBeyondOpenThrough(monthValue(nextCursor.year, nextCursor.month), openThrough);
 
   function go(delta) {
     setCursor((current) => {
       const next = shiftYearMonth(current.year, current.month, delta);
-      if (delta > 0 && isBeyondOpenThrough(monthValue(next.year, next.month), openThrough)) {
-        return current;
-      }
+      const nextMonth = monthValue(next.year, next.month);
+      if (delta < 0 && isBeforeMonth(nextMonth, earliest)) return current;
+      if (delta > 0 && isBeyondOpenThrough(nextMonth, openThrough)) return current;
       return next;
     });
   }
@@ -43,20 +48,24 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
       aria-invalid={invalid || undefined}
       aria-describedby={invalid ? 'pa-date-help pa-error-preferredDate' : 'pa-date-help'}
     >
-      {beyond ? (
+      {before || beyond ? (
         <div className="date-cal">
           <div className="date-cal__nav">
-            <button type="button" className="date-cal__nav-btn" onClick={() => go(-1)}>
+            <button type="button" className="date-cal__nav-btn" onClick={() => go(-1)} disabled={prevDisabled}>
               이전 달
             </button>
             <p className="date-cal__title" id={labelId}>
               {cursor.year}년 {cursor.month}월
             </p>
-            <button type="button" className="date-cal__nav-btn" disabled>
+            <button type="button" className="date-cal__nav-btn" onClick={() => go(1)} disabled={nextDisabled}>
               다음 달
             </button>
           </div>
-          <p className="pa-help">이 달부터는 신청 달력이 열리지 않습니다.</p>
+          <p className="pa-help">
+            {before
+              ? '이번 달보다 이전에는 신청 달력이 열리지 않습니다.'
+              : '이 달부터는 신청 달력이 열리지 않습니다.'}
+          </p>
         </div>
       ) : (
       <MonthBoard
@@ -65,6 +74,7 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
         labelId={labelId}
         onPrev={() => go(-1)}
         onNext={() => go(1)}
+        prevDisabled={prevDisabled}
         nextDisabled={nextDisabled}
         renderDay={(iso) => {
           const day = Number(iso.slice(8, 10));

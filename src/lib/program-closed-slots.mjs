@@ -48,6 +48,10 @@ export function isBeyondOpenThrough(month, openThrough) {
   return isRealMonth(openThrough) && month > openThrough;
 }
 
+export function isBeforeMonth(month, earliest) {
+  return isRealMonth(earliest) && isRealMonth(month) && month < earliest;
+}
+
 export function readCalendarRules(data) {
   return {
     dates: Array.isArray(data?.dates) ? data.dates.filter(isRealIsoDate) : [],

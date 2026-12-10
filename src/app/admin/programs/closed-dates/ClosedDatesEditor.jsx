@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { MonthBoard } from '@/components/calendar/MonthBoard';
-import { shiftYearMonth } from '@/lib/program-closed-slots.mjs';
+import { isBeforeMonth, monthValue, shiftYearMonth } from '@/lib/program-closed-slots.mjs';
 import { saveCalendarSettings } from '../actions';
 
 export default function ClosedDatesEditor({ initial, openThrough, today }) {
@@ -18,8 +18,11 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
 
   const dates = slots.dates ?? [];
   const months = slots.months ?? [];
-  const monthValue = `${cursor.year}-${String(cursor.month).padStart(2, '0')}`;
-  const monthClosed = months.includes(monthValue);
+  const shownMonth = monthValue(cursor.year, cursor.month);
+  const earliest = today.slice(0, 7);
+  const monthClosed = months.includes(shownMonth);
+  const previous = shiftYearMonth(cursor.year, cursor.month, -1);
+  const prevDisabled = isBeforeMonth(monthValue(previous.year, previous.month), earliest);
 
   function toggleDate(iso) {
     setNotice('');
@@ -112,8 +115,8 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
         />
         <p className="an-field__help">
           {windowDraft
-            ? `${windowDraft}까지 신청 달력이 보입니다. 그다음 달부터는 달력이 나오지 않습니다.`
-            : '비어 있으면 신청자가 미래 달로 계속 넘길 수 있습니다.'}
+            ? `${windowDraft}까지 신청 달력이 보입니다. 이번 달보다 이전과, 그다음 달부터는 달력이 나오지 않습니다.`
+            : '비어 있으면 신청자가 미래 달로 계속 넘길 수 있습니다. 이번 달보다 이전으로는 넘어가지 않습니다.'}
         </p>
       </div>
 
@@ -122,7 +125,14 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           year={cursor.year}
           month={cursor.month}
           labelId="closed-dates-month"
-          onPrev={() => setCursor((current) => shiftYearMonth(current.year, current.month, -1))}
+          prevDisabled={prevDisabled}
+          onPrev={() =>
+            setCursor((current) => {
+              const next = shiftYearMonth(current.year, current.month, -1);
+              if (isBeforeMonth(monthValue(next.year, next.month), earliest)) return current;
+              return next;
+            })
+          }
           onNext={() => setCursor((current) => shiftYearMonth(current.year, current.month, 1))}
           renderDay={(iso) => {
             const closed = monthClosed || dates.includes(iso);
@@ -144,7 +154,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           type="button"
           className="an-btn an-btn--secondary date-cal__month-btn"
           disabled={pending || !initial}
-          onClick={() => toggleMonth(monthValue)}
+          onClick={() => toggleMonth(shownMonth)}
         >
           {monthClosed ? '이 달 전체 열기' : '이 달 전체 막기'}
         </button>

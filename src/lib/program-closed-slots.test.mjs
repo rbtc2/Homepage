@@ -4,6 +4,7 @@ import {
   CLOSED_DATE_MESSAGE,
   isRealIsoDate,
   isRealMonth,
+  isBeforeMonth,
   isBeyondOpenThrough,
   preferredDateBlock,
   prepareClosedSelection,
@@ -34,6 +35,9 @@ test('dates after the open-through month are closed', () => {
   assert.equal(isBeyondOpenThrough('2027-03', '2027-03'), false);
   assert.equal(isBeyondOpenThrough('2027-04', '2027-03'), true);
   assert.equal(isBeyondOpenThrough('2028-01', null), false);
+  assert.equal(isBeforeMonth('2026-11', '2026-12'), true);
+  assert.equal(isBeforeMonth('2026-12', '2026-12'), false);
+  assert.equal(isBeforeMonth('2027-01', '2026-12'), false);
 });
 
 test('month navigation crosses the year boundary', () => {
