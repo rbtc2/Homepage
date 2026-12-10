@@ -46,7 +46,7 @@ const FAQ_ITEMS = [
 ];
 
 export const metadata = {
-  title: 'Programs',
+  title: 'Culture for Impact',
   description:
     'World Rights cultural programs are hands-on experiences led by migrant women who teach as professional instructors. From company workshops to small gatherings, enjoyment and social value meet in one place.',
 };
@@ -57,7 +57,10 @@ export default function EnPartnershipProgramsPage() {
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="Page sections" />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <p className="pp-kicker">Culture for Impact</p>
+          <div className="pp-nameplate">
+            <p className="pp-nameplate__place">Programs</p>
+            <p className="pp-nameplate__name">Culture for Impact</p>
+          </div>
           <h1>
             A joyful day for us,
             <br />

@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
 ];
 
 export const metadata = {
-  title: '프로그램 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
+  title: 'Culture for Impact | 국제인권연대 월드라이츠(WORLD RIGHTS)',
   description:
     '월드라이츠의 문화 프로그램은 이주여성 전문 문화강사와 함께하는 참여형 문화체험입니다. 기업의 워크숍부터 소규모 모임까지, 즐거움과 사회적 가치를 한 자리에서 만듭니다.',
 };
@@ -59,7 +59,10 @@ export default function PartnershipProgramsPage() {
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="페이지 목차" />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <p className="pp-kicker">Culture for Impact</p>
+          <div className="pp-nameplate">
+            <p className="pp-nameplate__place">프로그램</p>
+            <p className="pp-nameplate__name">Culture for Impact</p>
+          </div>
           <h1>
             우리의 즐거운 하루가,
             <br />
