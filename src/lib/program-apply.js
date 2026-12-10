@@ -1,4 +1,4 @@
-import { isRealIsoDate } from '@/lib/program-closed-slots.mjs';
+import { normalizePreferredDates } from '@/lib/program-closed-slots.mjs';
 
 export const TOTAL_STEPS = 4;
 
@@ -43,7 +43,7 @@ export const EMPTY_APPLICATION = {
   ageGroups: [],
   region: '',
   venue: '',
-  preferredDate: '',
+  preferredDate: [],
   organization: '',
   name: '',
   phone: '',
@@ -139,7 +139,7 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
   const quote = buildQuote(value);
   const organization = value.organization || '미입력';
   const program = programLabel(value.program) || value.program;
-  const preferred = formatPreferredDate(value.preferredDate || '');
+  const preferred = formatPreferredDates(value.preferredDate);
   const ages = value.ageGroups.join(', ');
   const note = value.note || '없음';
   const quoteLines = quote.lines.map((line) => {
@@ -247,6 +247,12 @@ export function formatPreferredDate(iso) {
   return `${year}년 ${Number(month)}월 ${Number(day)}일`;
 }
 
+export function formatPreferredDates(dates) {
+  const list = Array.isArray(dates) ? dates : dates ? [dates] : [];
+  if (list.length === 0) return '미정';
+  return list.map((iso) => formatPreferredDate(iso)).join(', ');
+}
+
 export function validateApplication(input) {
   const source = input && typeof input === 'object' ? input : {};
   const errors = {};
@@ -288,15 +294,9 @@ export function validateApplication(input) {
     errors.venue = '프로그램 진행 장소를 선택해 주세요.';
   }
 
-  const preferredDateRaw = cleanText(source.preferredDate, 10);
-  let preferredDate = null;
-  if (preferredDateRaw) {
-    if (!isRealIsoDate(preferredDateRaw)) {
-      errors.preferredDate = '희망 진행일을 다시 선택해 주세요.';
-    } else {
-      preferredDate = preferredDateRaw;
-    }
-  }
+  const preferred = normalizePreferredDates(source.preferredDate);
+  const preferredDate = preferred.ok ? preferred.dates : [];
+  if (!preferred.ok) errors.preferredDate = preferred.error;
 
   const organization = cleanText(source.organization, 80);
   const name = cleanText(source.name, 40);

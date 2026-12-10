@@ -3,7 +3,7 @@ import { deliverApplication, readQuotePdf } from '@/lib/program-apply-notify';
 import { validateApplication } from '@/lib/program-apply';
 import {
   CLOSED_DATE_MESSAGE,
-  preferredDateBlock,
+  preferredDatesBlock,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
 import { listCalendarRules } from '@/lib/program-closed-slots-store';
@@ -31,7 +31,7 @@ export async function POST(request) {
     );
   }
 
-  if (value.preferredDate) {
+  if (value.preferredDate.length > 0) {
     let slots;
     try {
       slots = await listCalendarRules();
@@ -42,7 +42,7 @@ export async function POST(request) {
         { status: 400 }
       );
     }
-    if (preferredDateBlock(value.preferredDate, slots, seoulTodayIso())) {
+    if (preferredDatesBlock(value.preferredDate, slots, seoulTodayIso())) {
       return NextResponse.json(
         {
           ok: false,

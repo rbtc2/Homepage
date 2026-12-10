@@ -2,7 +2,9 @@
 
 import { useId, useState } from 'react';
 import { MonthBoard } from '@/components/calendar/MonthBoard';
+import { formatPreferredDate } from '@/lib/program-apply';
 import {
+  MAX_PREFERRED_DATES,
   isBeforeMonth,
   isBeyondOpenThrough,
   monthValue,
@@ -18,6 +20,8 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
     const [year, month] = today.split('-').map(Number);
     return { year, month };
   });
+  const selected = Array.isArray(value) ? value : value ? [value] : [];
+  const full = selected.length >= MAX_PREFERRED_DATES;
   const ready = slotStatus === 'ready';
   const openThrough = ready ? slots?.openThrough : null;
   const earliest = today.slice(0, 7);
@@ -80,16 +84,23 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
           const day = Number(iso.slice(8, 10));
           const past = iso < today;
           const closed = ready && preferredDateBlock(iso, slots, today) === 'closed';
-          const selected = value === iso;
-          const disabled = !ready || past || closed;
+          const picked = selected.includes(iso);
+          const disabled = !ready || past || closed || (full && !picked);
           return (
             <button
               type="button"
-              className={`date-cal__day${closed || past ? ' date-cal__day--closed' : ''}${selected ? ' date-cal__day--selected' : ''}`}
-              aria-pressed={selected}
+              className={`date-cal__day${closed || past ? ' date-cal__day--closed' : ''}${picked ? ' date-cal__day--selected' : ''}`}
+              aria-pressed={picked}
               aria-disabled={disabled || undefined}
               disabled={disabled}
-              onClick={() => onChange(selected ? '' : iso)}
+              onClick={() => {
+                if (picked) {
+                  onChange(selected.filter((item) => item !== iso));
+                  return;
+                }
+                if (full) return;
+                onChange([...selected, iso].sort());
+              }}
             >
               {day}
             </button>
@@ -103,7 +114,11 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
           ? '일정을 불러오지 못했습니다. 날짜 없이 진행하거나 다시 시도해 주세요.'
           : null}
         {slotStatus === 'ready'
-          ? `일정이 미정인 경우 선택하지 않아도 됩니다.${value ? ` 선택한 날: ${value}` : ''}`
+          ? `일정이 미정인 경우 선택하지 않아도 됩니다. 최대 ${MAX_PREFERRED_DATES}개까지 고를 수 있습니다.${
+              selected.length > 0
+                ? ` 선택한 날 ${selected.length}개: ${selected.map((iso) => formatPreferredDate(iso)).join(', ')}.`
+                : ''
+            }${full ? ' 다른 날을 고르려면 선택한 날을 다시 눌러 해제해 주세요.' : ''}`
           : null}
       </p>
     </div>

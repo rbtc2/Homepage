@@ -130,11 +130,12 @@ function ProgramApplyModal({ onClose }) {
         setSlots(nextSlots);
         setSlotStatus('ready');
         setForm((prev) => {
-          if (!prev.preferredDate) return prev;
-          if (preferredDateBlock(prev.preferredDate, nextSlots, seoulTodayIso())) {
-            return { ...prev, preferredDate: '' };
-          }
-          return prev;
+          const dates = Array.isArray(prev.preferredDate) ? prev.preferredDate : [];
+          if (dates.length === 0) return prev;
+          const today = seoulTodayIso();
+          const kept = dates.filter((date) => !preferredDateBlock(date, nextSlots, today));
+          if (kept.length === dates.length) return prev;
+          return { ...prev, preferredDate: kept };
         });
       })
       .catch(() => {
@@ -211,9 +212,10 @@ function ProgramApplyModal({ onClose }) {
   }
 
   function blockedPreferredDate() {
-    if (!form.preferredDate) return '';
+    const dates = Array.isArray(form.preferredDate) ? form.preferredDate : [];
+    if (dates.length === 0) return '';
     if (slotStatus !== 'ready') return '일정을 확인하지 못했습니다. 날짜 없이 진행하거나 다시 시도해 주세요.';
-    if (preferredDateBlock(form.preferredDate, slots, seoulTodayIso())) return CLOSED_DATE_MESSAGE;
+    if (dates.some((date) => preferredDateBlock(date, slots, seoulTodayIso()))) return CLOSED_DATE_MESSAGE;
     return '';
   }
 
@@ -284,14 +286,21 @@ async function submitApplication() {
         setSubmitState('idle');
         if (data?.errors?.preferredDate) {
           setSubmitError('');
-          setForm((prev) => ({ ...prev, preferredDate: '' }));
           setStep(2);
           setErrors({ preferredDate: data.errors.preferredDate });
           fetch('/api/partnerships/closed-dates')
             .then((reload) => (reload.ok ? reload.json() : Promise.reject()))
             .then((reloaded) => {
-              setSlots(readCalendarRules(reloaded));
+              const nextSlots = readCalendarRules(reloaded);
+              const today = seoulTodayIso();
+              setSlots(nextSlots);
               setSlotStatus('ready');
+              setForm((prev) => ({
+                ...prev,
+                preferredDate: (Array.isArray(prev.preferredDate) ? prev.preferredDate : []).filter(
+                  (date) => !preferredDateBlock(date, nextSlots, today)
+                ),
+              }));
             })
             .catch(() => setSlotStatus('error'));
           return;
@@ -665,7 +674,7 @@ function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge
       </fieldset>
 
       <div className="pa-field">
-        <p className="pa-label" id="pa-date-label">희망 진행일 (선택)</p>
+        <p className="pa-label" id="pa-date-label">희망 진행일 (선택, 최대 10개)</p>
         <PreferredDateField
           value={form.preferredDate}
           onChange={(next) => onChange('preferredDate', next)}
