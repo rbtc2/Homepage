@@ -23,6 +23,7 @@ import {
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
 import { PreferredDateField } from '@/components/partnerships/PreferredDateField';
+import { RegionField } from '@/components/partnerships/RegionField';
 
 const ApplyContext = createContext(null);
 
@@ -646,18 +647,11 @@ function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge
         <label className="pa-label" htmlFor="pa-field-region">
           희망 진행 지역 <span className="pa-req">*</span>
         </label>
-        <input
-          id="pa-field-region"
-          className="pa-input"
-          type="text"
-          maxLength={80}
-          placeholder="예 : 서울특별시 동작구"
+        <RegionField
           value={form.region}
-          aria-invalid={errors.region ? true : undefined}
-          aria-describedby={errors.region ? 'pa-error-region' : undefined}
-          onChange={(event) => onChange('region', event.target.value)}
+          error={errors.region}
+          onChange={(next) => onChange('region', next)}
         />
-        <FieldError id="pa-error-region" message={errors.region} />
       </div>
 
       <fieldset className="pa-field" id="pa-field-venue">

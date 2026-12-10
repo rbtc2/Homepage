@@ -1,3 +1,4 @@
+import { isKnownRegion } from '@/lib/kr-regions.mjs';
 import { normalizePreferredDates } from '@/lib/program-closed-slots.mjs';
 
 export const TOTAL_STEPS = 4;
@@ -286,7 +287,9 @@ export function validateApplication(input) {
 
   const region = cleanText(source.region, 80);
   if (!region) {
-    errors.region = '희망 진행 지역을 입력해 주세요.';
+    errors.region = '희망 진행 지역을 선택해 주세요.';
+  } else if (!isKnownRegion(region)) {
+    errors.region = '목록에서 지역을 선택해 주세요.';
   }
 
   const venue = cleanText(source.venue, 80);

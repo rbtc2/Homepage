@@ -240,6 +240,48 @@
   color: #8b98a8;
 }
 
+.pa-region__list {
+  position: fixed;
+  z-index: 1300;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(12, 20, 36, 0.12);
+  color: var(--ink);
+  font-family: var(--font-noto), "Noto Sans KR", system-ui, sans-serif;
+}
+
+.pa-region__option,
+.pa-region__more {
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.pa-region__option {
+  cursor: pointer;
+}
+
+.pa-region__option.is-active {
+  background: var(--canvas);
+}
+
+.pa-region__more,
+.pa-region__empty {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pa-region__empty {
+  margin: 8px 0 0;
+}
+
 .pa-input--date {
   max-width: 240px;
 }
