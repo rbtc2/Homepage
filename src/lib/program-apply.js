@@ -126,25 +126,6 @@ export function resolveIssuedOn(input) {
   return `${partValue(parts, 'year')}년 ${partValue(parts, 'month')}월 ${partValue(parts, 'day')}일`;
 }
 
-export const APPLICATION_SHEET_HEADERS = [
-  '접수시각',
-  '견적일',
-  '기관·단체·모임명',
-  '담당자',
-  '연락처',
-  '이메일',
-  '프로그램',
-  '모임',
-  '인원',
-  '연령대',
-  '지역',
-  '장소',
-  '희망 진행일',
-  '견적 내역',
-  '합계',
-  '추가 요청사항',
-];
-
 export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
   const quote = buildQuote(value);
   const organization = value.organization || '미입력';
@@ -186,25 +167,6 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
       ...quoteLines,
       totalText,
     ].join('\n'),
-    headers: APPLICATION_SHEET_HEADERS,
-    row: [
-      receivedAt,
-      issuedOn,
-      organization,
-      value.name,
-      value.phone,
-      value.email,
-      program,
-      value.groupType,
-      value.headcount,
-      ages,
-      value.region,
-      value.venue,
-      preferred,
-      quoteLines.join('\n'),
-      totalText,
-      note,
-    ],
   };
 }
 
