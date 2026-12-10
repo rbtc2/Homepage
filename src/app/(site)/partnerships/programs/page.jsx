@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
@@ -203,9 +204,15 @@ export default function PartnershipProgramsPage() {
           </p>
           <div className="pp-progs">
             <ProgramCard>
-              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
-                <strong>사진</strong>
-                <span>마트료시카</span>
+              <div className="pp-photo pp-prog__photo">
+                <Image
+                  src="/images/programs/matryoshka.webp"
+                  alt="테이블 위 마트료시카"
+                  fill
+                  sizes="(max-width: 720px) 100vw, 570px"
+                  quality={85}
+                  className="pp-prog__img"
+                />
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Russia · Art &amp; Craft</p>

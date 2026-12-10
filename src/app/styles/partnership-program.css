@@ -248,9 +248,15 @@
 }
 
 .pp-prog__photo {
-  aspect-ratio: 2 / 1;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   border: 0;
   border-bottom: 1px solid var(--pp-line);
+}
+
+.pp-prog__img {
+  object-fit: cover;
 }
 
 .pp-prog__body {
