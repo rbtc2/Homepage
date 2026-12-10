@@ -1,47 +1,61 @@
-import Link from 'next/link';
+import { AdminHub } from '@/components/admin/AdminHub';
+import { getHistoryEvents } from '@/lib/history';
+import { getNavHiddenState, getSiteFooterSettings } from '@/lib/site-settings';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = { title: '개요 | 사이트 설정 | 관리자' };
 
-const HUB_LINKS = [
-  {
-    href: '/admin/settings/account',
-    title: '관리자 계정',
-    desc: '비밀번호·로그인 정책(연동 예정)',
-  },
-  {
-    href: '/admin/settings/site',
-    title: '사이트 기본 정보',
-    desc: '푸터 주소·연락처, 단체 후원(회원가입 신청 링크)',
-  },
-  {
-    href: '/admin/settings/menus',
-    title: '메뉴 노출',
-    desc: '헤더 대분류·소메뉴 숨김과 표시, 소메뉴 비밀번호',
-  },
-  {
-    href: '/admin/settings/history',
-    title: '연혁',
-    desc: '단체 소개 연혁 페이지 항목',
-  },
-];
+function menuStatus(nav) {
+  if (!nav?.ready) return '상태를 불러오지 못했습니다.';
+  const hidden = nav.keys.length;
+  const locked = nav.lockedKeys.length;
+  if (hidden === 0 && locked === 0) return '모든 메뉴가 보입니다.';
+  const parts = [];
+  if (hidden > 0) parts.push(`숨긴 메뉴 ${hidden}개`);
+  if (locked > 0) parts.push(`비밀번호 ${locked}개`);
+  return parts.join(' · ');
+}
 
-export default function AdminSettingsHubPage() {
+export default async function AdminSettingsHubPage() {
+  const [footer, nav, history] = await Promise.all([
+    getSiteFooterSettings(),
+    getNavHiddenState(),
+    getHistoryEvents().catch(() => null),
+  ]);
+
   return (
-    <>
-      <header className="adm-main__hd adm-settings-hub__hd">
-        <h1 className="adm-main__title">사이트 설정</h1>
-      </header>
-
-      <ul className="adm-settings-hub">
-        {HUB_LINKS.map(({ href, title, desc }) => (
-          <li key={href} className="adm-settings-hub__item">
-            <Link href={href} className="adm-settings-hub__card">
-              <span className="adm-settings-hub__title">{title}</span>
-              <span className="adm-settings-hub__desc">{desc}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </>
+    <AdminHub
+      title="사이트 설정"
+      subtitle="사이트에 보이는 정보와 메뉴를 여기서 바꿉니다."
+      links={[
+        {
+          href: '/admin/settings/account',
+          title: '관리자 계정',
+          status: '비밀번호 변경은 아직 열리지 않았습니다.',
+          desc: '로그인 비밀번호를 바꿉니다.',
+        },
+        {
+          href: '/admin/settings/site',
+          title: '사이트 기본 정보',
+          status: footer.signupApplicationUrl
+            ? '회원가입 신청 링크가 연결되어 있습니다.'
+            : '회원가입 신청 링크가 비어 있습니다.',
+          desc: '푸터 주소·연락처와 회원가입 신청 링크를 바꿉니다.',
+        },
+        {
+          href: '/admin/settings/menus',
+          title: '메뉴 노출',
+          status: menuStatus(nav),
+          desc: '헤더 메뉴를 숨기거나 비밀번호를 겁니다.',
+        },
+        {
+          href: '/admin/settings/history',
+          title: '연혁',
+          status: history ? `등록된 항목 ${history.length}개` : '항목을 불러오지 못했습니다.',
+          desc: '단체 소개 연혁 페이지의 항목을 바꿉니다.',
+        },
+      ]}
+    />
   );
 }

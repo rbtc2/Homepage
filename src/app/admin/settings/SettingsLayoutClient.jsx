@@ -13,6 +13,7 @@ const SETTINGS_NAV = [
 
 export default function SettingsLayoutClient({ children }) {
   const pathname = usePathname();
+  const onOverview = pathname === '/admin/settings';
 
   return (
     <main className="adm-main">
@@ -38,9 +39,11 @@ export default function SettingsLayoutClient({ children }) {
           </ul>
         </nav>
 
-        <p className="adm-settings__notice" role="status">
-          「사이트 기본 정보」, 「메뉴 노출」, 「연혁」은 저장 시 반영됩니다.
-        </p>
+        {onOverview ? null : (
+          <p className="adm-settings__notice" role="status">
+            「사이트 기본 정보」, 「메뉴 노출」, 「연혁」은 저장 시 반영됩니다.
+          </p>
+        )}
 
         {children}
       </div>
