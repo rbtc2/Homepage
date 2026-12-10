@@ -6,7 +6,7 @@ import { ADMIN_SESSION_COOKIE, verifyAdminSession } from '@/lib/admin-session';
 import { actionFail } from '@/lib/admin-action-result';
 import { isRealIsoDate, isRealMonth } from '@/lib/program-closed-slots.mjs';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
-import { listClosedSlots } from '@/lib/program-closed-slots-store';
+import { listClosedSlots, saveOpenThrough } from '@/lib/program-closed-slots-store';
 
 async function requireAdmin() {
   const raw = (await cookies()).get(ADMIN_SESSION_COOKIE)?.value;
@@ -85,4 +85,21 @@ export async function toggleClosedMonth(value) {
   }
 
   return saved(await listClosedSlots());
+}
+
+export async function setCalendarOpenThrough(value) {
+  if (!(await requireAdmin())) {
+    return actionFail('관리자로 로그인한 뒤 다시 시도해 주세요.');
+  }
+  const text = String(value ?? '').trim();
+  if (text && !isRealMonth(text)) {
+    return actionFail('마지막 달을 다시 선택해 주세요.');
+  }
+  try {
+    const openThrough = await saveOpenThrough(text);
+    revalidatePath('/admin/programs/closed-dates');
+    return { ok: true, openThrough };
+  } catch (error) {
+    return actionFail(error);
+  }
 }

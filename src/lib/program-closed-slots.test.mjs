@@ -4,6 +4,7 @@ import {
   CLOSED_DATE_MESSAGE,
   isRealIsoDate,
   isRealMonth,
+  isBeyondOpenThrough,
   preferredDateBlock,
   shiftYearMonth,
 } from './program-closed-slots.mjs';
@@ -23,6 +24,15 @@ test('blocks past dates, closed dates, and closed months', () => {
   assert.equal(preferredDateBlock('2026-12-25', slots, '2026-06-01'), 'closed');
   assert.equal(preferredDateBlock('2026-08-15', slots, '2026-06-01'), 'closed');
   assert.equal(preferredDateBlock('2026-09-01', slots, '2026-06-01'), null);
+});
+
+test('dates after the open-through month are closed', () => {
+  const slots = { dates: [], months: [], openThrough: '2027-03' };
+  assert.equal(preferredDateBlock('2027-03-31', slots, '2026-12-10'), null);
+  assert.equal(preferredDateBlock('2027-04-01', slots, '2026-12-10'), 'closed');
+  assert.equal(isBeyondOpenThrough('2027-03', '2027-03'), false);
+  assert.equal(isBeyondOpenThrough('2027-04', '2027-03'), true);
+  assert.equal(isBeyondOpenThrough('2028-01', null), false);
 });
 
 test('month navigation crosses the year boundary', () => {

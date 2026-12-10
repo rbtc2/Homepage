@@ -617,6 +617,24 @@
   align-self: flex-start;
 }
 
+.date-cal__window {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 420px;
+  margin-bottom: 28px;
+}
+
+.date-cal__month-input {
+  max-width: 220px;
+}
+
+.date-cal__nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .date-cal__alert {
   margin: 0 0 12px;
   color: #9b2c2c;

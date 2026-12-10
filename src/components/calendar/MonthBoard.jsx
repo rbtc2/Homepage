@@ -1,6 +1,6 @@
 import { WEEKDAY_LABELS, buildMonthCells } from '@/lib/program-closed-slots.mjs';
 
-export function MonthBoard({ year, month, onPrev, onNext, renderDay, labelId }) {
+export function MonthBoard({ year, month, onPrev, onNext, nextDisabled = false, renderDay, labelId }) {
   const cells = buildMonthCells(year, month);
 
   return (
@@ -12,7 +12,7 @@ export function MonthBoard({ year, month, onPrev, onNext, renderDay, labelId }) 
         <p className="date-cal__title" id={labelId}>
           {year}년 {month}월
         </p>
-        <button type="button" className="date-cal__nav-btn" onClick={onNext}>
+        <button type="button" className="date-cal__nav-btn" onClick={onNext} disabled={nextDisabled}>
           다음 달
         </button>
       </div>

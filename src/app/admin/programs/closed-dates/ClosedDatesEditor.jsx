@@ -3,10 +3,12 @@
 import { useState } from 'react';
 import { MonthBoard } from '@/components/calendar/MonthBoard';
 import { shiftYearMonth } from '@/lib/program-closed-slots.mjs';
-import { toggleClosedDate, toggleClosedMonth } from '../actions';
+import { setCalendarOpenThrough, toggleClosedDate, toggleClosedMonth } from '../actions';
 
-export default function ClosedDatesEditor({ initial, today }) {
+export default function ClosedDatesEditor({ initial, openThrough, today }) {
   const [slots, setSlots] = useState(initial ?? { dates: [], months: [] });
+  const [windowDraft, setWindowDraft] = useState(openThrough ?? '');
+  const [windowSaved, setWindowSaved] = useState(openThrough ?? '');
   const [cursor, setCursor] = useState(() => {
     const [year, month] = today.split('-').map(Number);
     return { year, month };
@@ -49,6 +51,37 @@ export default function ClosedDatesEditor({ initial, today }) {
           {error}
         </p>
       ) : null}
+
+      <form
+        className="date-cal__window"
+        onSubmit={(event) => {
+          event.preventDefault();
+          run(async () => {
+            const result = await setCalendarOpenThrough(windowDraft);
+            if (result?.ok) setWindowSaved(result.openThrough ?? '');
+            return result;
+          });
+        }}
+      >
+        <label className="an-field__label" htmlFor="calendar-open-through">
+          신청 달력을 열어 둘 마지막 달
+        </label>
+        <input
+          id="calendar-open-through"
+          className="an-field__input date-cal__month-input"
+          type="month"
+          value={windowDraft}
+          onChange={(event) => setWindowDraft(event.target.value)}
+        />
+        <p className="an-field__help">
+          {windowSaved
+            ? `${windowSaved}까지 신청 달력이 보입니다. 그다음 달부터는 달력이 나오지 않습니다.`
+            : '비어 있으면 신청자가 미래 달로 계속 넘길 수 있습니다.'}
+        </p>
+        <button type="submit" className="an-btn an-btn--primary date-cal__month-btn" disabled={pending || !initial}>
+          기간 저장
+        </button>
+      </form>
 
       <div className="date-cal__panel">
         <MonthBoard

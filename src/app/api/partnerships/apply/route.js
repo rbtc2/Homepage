@@ -6,7 +6,7 @@ import {
   preferredDateBlock,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
-import { listClosedSlots } from '@/lib/program-closed-slots-store';
+import { listCalendarRules } from '@/lib/program-closed-slots-store';
 
 export async function POST(request) {
   let body;
@@ -34,7 +34,7 @@ export async function POST(request) {
   if (value.preferredDate) {
     let slots;
     try {
-      slots = await listClosedSlots();
+      slots = await listCalendarRules();
     } catch (error) {
       console.error('closed dates check failed', error instanceof Error ? error.message : 'error');
       return NextResponse.json(

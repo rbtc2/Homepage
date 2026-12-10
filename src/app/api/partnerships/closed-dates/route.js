@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
-import { listClosedSlots } from '@/lib/program-closed-slots-store';
+import { listCalendarRules } from '@/lib/program-closed-slots-store';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const slots = await listClosedSlots();
+    const slots = await listCalendarRules();
     return NextResponse.json(slots, {
       headers: { 'Cache-Control': 'no-store' },
     });

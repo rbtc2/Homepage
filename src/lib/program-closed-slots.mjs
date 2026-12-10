@@ -40,6 +40,22 @@ export function isRealMonth(value) {
   return month >= 1 && month <= 12;
 }
 
+export function monthValue(year, month) {
+  return `${year}-${String(month).padStart(2, '0')}`;
+}
+
+export function isBeyondOpenThrough(month, openThrough) {
+  return isRealMonth(openThrough) && month > openThrough;
+}
+
+export function readCalendarRules(data) {
+  return {
+    dates: Array.isArray(data?.dates) ? data.dates.filter(isRealIsoDate) : [],
+    months: Array.isArray(data?.months) ? data.months.filter(isRealMonth) : [],
+    openThrough: isRealMonth(data?.openThrough) ? data.openThrough : null,
+  };
+}
+
 export function preferredDateBlock(value, slots, todayIso) {
   if (!value) return null;
   if (!isRealIsoDate(value)) return 'invalid';
@@ -47,6 +63,7 @@ export function preferredDateBlock(value, slots, todayIso) {
   const dates = slots?.dates ?? [];
   const months = slots?.months ?? [];
   if (dates.includes(value) || months.includes(value.slice(0, 7))) return 'closed';
+  if (isBeyondOpenThrough(value.slice(0, 7), slots?.openThrough)) return 'closed';
   return null;
 }
 

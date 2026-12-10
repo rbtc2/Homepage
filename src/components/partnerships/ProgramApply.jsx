@@ -19,6 +19,7 @@ import { buildJpegPdf, dataUrlToBytes } from '@/lib/quote-pdf';
 import {
   CLOSED_DATE_MESSAGE,
   preferredDateBlock,
+  readCalendarRules,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
 import { PreferredDateField } from '@/components/partnerships/PreferredDateField';
@@ -125,10 +126,7 @@ function ProgramApplyModal({ onClose }) {
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then((data) => {
         if (cancelled) return;
-        const nextSlots = {
-          dates: Array.isArray(data?.dates) ? data.dates : [],
-          months: Array.isArray(data?.months) ? data.months : [],
-        };
+        const nextSlots = readCalendarRules(data);
         setSlots(nextSlots);
         setSlotStatus('ready');
         setForm((prev) => {
@@ -255,10 +253,7 @@ function ProgramApplyModal({ onClose }) {
           fetch('/api/partnerships/closed-dates')
             .then((reload) => (reload.ok ? reload.json() : Promise.reject()))
             .then((reloaded) => {
-              setSlots({
-                dates: Array.isArray(reloaded?.dates) ? reloaded.dates : [],
-                months: Array.isArray(reloaded?.months) ? reloaded.months : [],
-              });
+              setSlots(readCalendarRules(reloaded));
               setSlotStatus('ready');
             })
             .catch(() => setSlotStatus('error'));
