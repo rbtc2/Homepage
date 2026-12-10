@@ -99,6 +99,14 @@ export function quoteFileStamp(date) {
   return `${date.getFullYear()}${month}${day}`;
 }
 
+export function quoteAttachmentName(issuedOn) {
+  const match = /^(\d{4})년 (\d{1,2})월 (\d{1,2})일$/.exec(String(issuedOn ?? ''));
+  if (!match) return '월드라이츠_견적서.pdf';
+  const month = match[2].padStart(2, '0');
+  const day = match[3].padStart(2, '0');
+  return `월드라이츠_견적서_${match[1]}${month}${day}.pdf`;
+}
+
 function seoulParts(date, options) {
   return new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', ...options }).formatToParts(date);
 }

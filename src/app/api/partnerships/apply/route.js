@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { deliverApplication } from '@/lib/program-apply-notify';
+import { deliverApplication, readQuotePdf } from '@/lib/program-apply-notify';
 import { validateApplication } from '@/lib/program-apply';
 import {
   CLOSED_DATE_MESSAGE,
@@ -54,8 +54,16 @@ export async function POST(request) {
     }
   }
 
+  const quotePdf = readQuotePdf(body?.quotePdf);
+  if (!quotePdf) {
+    return NextResponse.json(
+      { ok: false, message: '견적서를 첨부하지 못했습니다. 다시 시도해 주세요.' },
+      { status: 400 }
+    );
+  }
+
   try {
-    await deliverApplication(value, body?.issuedOn);
+    await deliverApplication(value, body?.issuedOn, quotePdf);
   } catch (error) {
     console.error(
       error?.code === 'config' ? 'program apply is not configured' : 'program apply failed'

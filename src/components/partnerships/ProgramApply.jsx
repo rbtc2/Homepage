@@ -217,7 +217,34 @@ function ProgramApplyModal({ onClose }) {
     return '';
   }
 
-  async function submitApplication() {
+  function bytesToBase64(bytes) {
+    const chunkSize = 0x8000;
+    let binary = '';
+    for (let index = 0; index < bytes.length; index += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
+    }
+    return btoa(binary);
+  }
+
+  async function captureQuotePdf() {
+    const node = quoteRef.current;
+    if (!node || !issuedAt) throw new Error('pdf');
+    const brand = node.querySelector('.pa-quote__brand');
+    if (brand instanceof HTMLImageElement) {
+      brand.src = await rasterCiLogo();
+      await brand.decode();
+    }
+    const { default: html2canvas } = await import('html2canvas/dist/html2canvas.esm.js');
+    const canvas = await html2canvas(node, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+    });
+    const jpeg = dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92));
+    return bytesToBase64(buildJpegPdf(jpeg, canvas.width, canvas.height));
+  }
+
+async function submitApplication() {
     if (submitLock.current || submitState !== 'idle' || pdfPending) return;
     const blocked = blockedPreferredDate();
     if (blocked) {
@@ -231,6 +258,15 @@ function ProgramApplyModal({ onClose }) {
     setSubmitState('pending');
     setSubmitError('');
     setPdfError('');
+    let quotePdf = '';
+    try {
+      quotePdf = await captureQuotePdf();
+    } catch {
+      submitLock.current = false;
+      setSubmitState('idle');
+      setPdfError('PDF를 만들지 못했습니다. 다시 시도해 주세요.');
+      return;
+    }
     try {
       const response = await fetch('/api/partnerships/apply', {
         method: 'POST',
@@ -239,6 +275,7 @@ function ProgramApplyModal({ onClose }) {
           ...form,
           website: honeypot,
           issuedOn: issuedAt ? formatIssuedDate(issuedAt) : '',
+          quotePdf,
         }),
       });
       const data = await response.json().catch(() => null);
@@ -271,24 +308,16 @@ function ProgramApplyModal({ onClose }) {
   }
 
   async function downloadQuote() {
-    const node = quoteRef.current;
-    if (!node || pdfPending || !issuedAt) return;
+    if (pdfPending || !issuedAt) return;
     setPdfPending(true);
     setPdfError('');
     try {
-      const brand = node.querySelector('.pa-quote__brand');
-      if (brand instanceof HTMLImageElement) {
-        brand.src = await rasterCiLogo();
-        await brand.decode();
+      const pdfBase64 = await captureQuotePdf();
+      const binary = atob(pdfBase64);
+      const pdf = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) {
+        pdf[index] = binary.charCodeAt(index);
       }
-      const { default: html2canvas } = await import('html2canvas/dist/html2canvas.esm.js');
-      const canvas = await html2canvas(node, {
-        scale: 2,
-        backgroundColor: '#ffffff',
-        useCORS: true,
-      });
-      const jpeg = dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92));
-      const pdf = buildJpegPdf(jpeg, canvas.width, canvas.height);
       const blob = new Blob([pdf], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -424,7 +453,7 @@ function ProgramApplyModal({ onClose }) {
 
           {submitted ? (
             <p className="pa-status" role="status">
-              신청이 접수되었습니다. 담당자가 확인한 뒤 입력하신 연락처로 안내드립니다.
+              신청이 접수되었습니다. 담당자가 업무일 기준 2일 이내 연락드릴 예정입니다.
             </p>
           ) : null}
           {submitError || pdfError ? (

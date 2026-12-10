@@ -1,5 +1,12 @@
 import nodemailer from 'nodemailer';
-import { buildApplicationRecord, formatSeoulStamp, resolveIssuedOn } from '@/lib/program-apply';
+import {
+  buildApplicationRecord,
+  formatSeoulStamp,
+  quoteAttachmentName,
+  resolveIssuedOn,
+} from '@/lib/program-apply';
+
+const MAX_QUOTE_PDF_BYTES = 3_500_000;
 
 const NOTIFY_EMAIL = 'official@worldrights.or.kr';
 
@@ -19,7 +26,18 @@ function readNotifyConfig() {
   return { smtpHost, smtpUser, smtpPassword, smtpPort, smtpFrom };
 }
 
-async function sendApplicationMail(config, record, replyTo) {
+export function readQuotePdf(input) {
+  if (typeof input !== 'string') return null;
+  const cleaned = input.replace(/\s/g, '');
+  if (!cleaned || cleaned.length > Math.ceil(MAX_QUOTE_PDF_BYTES * 4 / 3) + 4) return null;
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(cleaned)) return null;
+  const pdf = Buffer.from(cleaned, 'base64');
+  if (pdf.length < 8 || pdf.length > MAX_QUOTE_PDF_BYTES) return null;
+  if (pdf.subarray(0, 5).toString('ascii') !== '%PDF-') return null;
+  return pdf;
+}
+
+async function sendApplicationMail(config, record, replyTo, quotePdf, filename) {
   const transporter = nodemailer.createTransport({
     host: config.smtpHost,
     port: config.smtpPort,
@@ -38,19 +56,27 @@ async function sendApplicationMail(config, record, replyTo) {
     to: NOTIFY_EMAIL,
     replyTo,
     subject: record.subject,
-    text: record.text,
+    text: `${record.text}\n\n견적서 PDF를 첨부했습니다.`,
+    attachments: [
+      {
+        filename,
+        content: quotePdf,
+        contentType: 'application/pdf',
+      },
+    ],
   });
 }
 
-export async function deliverApplication(value, issuedOnInput) {
+export async function deliverApplication(value, issuedOnInput, quotePdf) {
   const config = readNotifyConfig();
+  const issuedOn = resolveIssuedOn(issuedOnInput);
   const record = buildApplicationRecord(value, {
-    issuedOn: resolveIssuedOn(issuedOnInput),
+    issuedOn,
     receivedAt: formatSeoulStamp(),
   });
 
   try {
-    await sendApplicationMail(config, record, value.email);
+    await sendApplicationMail(config, record, value.email, quotePdf, quoteAttachmentName(issuedOn));
   } catch (error) {
     console.error('program apply mail failed', error?.code || 'error');
     const deliveryError = new Error('delivery');
