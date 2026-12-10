@@ -190,26 +190,20 @@ export default function PartnershipProgramsPage() {
           <div className="pp-cols">
             <article className="pp-col">
               <h3>기업 및 단체</h3>
-              <p>임직원 워크숍, 팀빌딩, 사내 복지, ESG·CSR 프로그램</p>
+              <p>모이는 워크숍과 팀빌딩, 사내 복지 자리에 문화 경험을 더합니다.</p>
             </article>
             <article className="pp-col">
               <h3>학교 및 교육기관</h3>
-              <p>세계문화 교육, 방과후 활동, 학원·태권도장 특별수업, 방학 특강</p>
+              <p>수업과 방과 후, 방학 특강을 연령과 교육 목적에 맞게 구성합니다.</p>
             </article>
             <article className="pp-col">
               <h3>공공기관 및 지역사회</h3>
-              <p>복지관, 도서관, 주민센터, 문화센터, 지역 축제 및 문화행사</p>
+              <p>복지관과 도서관, 지역 행사에서 이웃이 함께하는 시간을 엽니다.</p>
             </article>
             <article className="pp-col">
               <h3>소규모 모임 및 커뮤니티</h3>
-              <p>동호회, 사내 소모임, 가족 모임, 친목 모임, 커뮤니티 특별활동</p>
+              <p>동호회와 가족처럼 작은 모임도 인원과 목적에 맞춰 함께 기획합니다.</p>
             </article>
-          </div>
-          <div className="pp-close">
-            <h2>작은 모임도 환영합니다.</h2>
-            <p className="pp-lede">
-              참여 인원과 연령, 모임의 목적에 맞는 프로그램을 함께 기획해 드립니다.
-            </p>
           </div>
         </div>
       </section>

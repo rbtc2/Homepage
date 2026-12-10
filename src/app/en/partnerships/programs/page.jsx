@@ -194,33 +194,20 @@ export default function EnPartnershipProgramsPage() {
           <div className="pp-cols">
             <article className="pp-col">
               <h3>Companies and organizations</h3>
-              <p>Employee workshops, team-building, workplace welfare, ESG and CSR programs</p>
+              <p>Workshops, team days, and workplace welfare can hold a cultural experience.</p>
             </article>
             <article className="pp-col">
               <h3>Schools and education</h3>
-              <p>
-                World-culture education, after-school activities, special classes at academies and
-                taekwondo studios, vacation courses
-              </p>
+              <p>Classes, after-school time, and vacation courses follow age and purpose.</p>
             </article>
             <article className="pp-col">
-              <h3>Public institutions and communities</h3>
-              <p>
-                Welfare centers, libraries, community centers, culture centers, local festivals and
-                cultural events
-              </p>
+              <h3>Public institutions</h3>
+              <p>Libraries, welfare centers, and local events open the same day to neighbors.</p>
             </article>
             <article className="pp-col">
               <h3>Small groups and communities</h3>
-              <p>Clubs, workplace groups, family gatherings, friendly meetups, community activities</p>
+              <p>Clubs and families are planned around headcount, age, and purpose.</p>
             </article>
-          </div>
-          <div className="pp-close">
-            <h2>Small gatherings are welcome.</h2>
-            <p className="pp-lede">
-              We plan the program with you, around how many people are coming, their ages, and why
-              you are gathering.
-            </p>
           </div>
         </div>
       </section>

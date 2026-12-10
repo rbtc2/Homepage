@@ -272,16 +272,7 @@
   margin: 0;
   color: var(--pp-muted);
   font-size: 15px;
-}
-
-.pp-close {
-  margin-top: 72px;
-  padding-top: 36px;
-  border-top: 1px solid var(--pp-line);
-}
-
-.pp-close .pp-lede {
-  margin-top: 14px;
+  line-height: 1.55;
 }
 
 .pp-progs {
