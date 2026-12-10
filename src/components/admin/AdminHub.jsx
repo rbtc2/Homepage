@@ -23,14 +23,13 @@ export function AdminHub({ title, subtitle, links }) {
         <p className="adm-main__sub">{subtitle}</p>
       </header>
       <ul className="adm-settings-hub">
-        {links.map(({ href, title: cardTitle, desc, status }) => (
+        {links.map(({ href, title: cardTitle, desc }) => (
           <li key={href} className="adm-settings-hub__item">
             <Link href={href} className="adm-settings-hub__card">
               <span className="adm-settings-hub__top">
                 <span className="adm-settings-hub__title">{cardTitle}</span>
                 <HubArrow />
               </span>
-              <span className="adm-settings-hub__status">{status}</span>
               <span className="adm-settings-hub__desc">{desc}</span>
             </Link>
           </li>

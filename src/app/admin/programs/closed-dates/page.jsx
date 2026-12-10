@@ -3,7 +3,7 @@ import { seoulTodayIso } from '@/lib/program-closed-slots.mjs';
 import { getOpenThrough, listClosedSlots } from '@/lib/program-closed-slots-store';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: '불가 일정 | 프로그램 설정 | 관리자' };
+export const metadata = { title: '일정 설정 | 프로그램 설정 | 관리자' };
 
 export default async function ClosedDatesPage() {
   let slots = null;

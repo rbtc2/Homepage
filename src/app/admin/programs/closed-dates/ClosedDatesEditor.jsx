@@ -103,7 +103,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
     return { year, month };
   });
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState(initial ? '' : '불가 일정을 불러오지 못했습니다.');
+  const [error, setError] = useState(initial ? '' : '일정을 불러오지 못했습니다.');
   const [notice, setNotice] = useState('');
 
   const dates = slots.dates ?? [];
@@ -180,7 +180,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
   return (
     <form className="closed-board" onSubmit={save}>
       <header className="adm-main__hd">
-        <h1 className="adm-main__title">불가 일정</h1>
+        <h1 className="adm-main__title">일정 설정</h1>
         <p className="adm-main__sub">
           신청자가 고를 수 있는 기간과, 그 안에서 빼 둘 날을 정합니다.
         </p>
@@ -344,7 +344,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
       </section>
 
       <div className="closed-board__bar">
-        <p>{dirty ? '저장하지 않은 변경이 있습니다.' : '마지막 달과 불가 일정이 함께 저장됩니다.'}</p>
+        <p>{dirty ? '저장하지 않은 변경이 있습니다.' : '마지막 달과 막아 둔 날이 함께 저장됩니다.'}</p>
         <button type="submit" className="an-btn an-btn--primary" disabled={locked}>
           {pending ? '저장 중' : '저장'}
         </button>

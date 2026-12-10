@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 const PROGRAMS_NAV = [
   { href: '/admin/programs', label: '개요', exact: true },
-  { href: '/admin/programs/closed-dates', label: '불가 일정' },
+  { href: '/admin/programs/closed-dates', label: '일정 설정' },
 ];
 
 export default function ProgramsLayoutClient({ children }) {

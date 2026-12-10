@@ -50,7 +50,7 @@ export default function AdminBreadcrumb() {
             <>
               <Link href="/admin/programs" className="adm-breadcrumb__item">프로그램 설정</Link>
               <span className="adm-breadcrumb__sep" aria-hidden="true">/</span>
-              <span className="adm-breadcrumb__current">불가 일정</span>
+              <span className="adm-breadcrumb__current">일정 설정</span>
             </>
           ) : (
             <span className="adm-breadcrumb__current">프로그램 설정</span>
