@@ -78,9 +78,16 @@ export default function EnPartnershipProgramsPage() {
             </button>
           </div>
         </div>
-        <div className="pp-photo pp-photo--wide" role="img" aria-label="Photo placeholder">
-          <strong>(Photo)</strong>
-          <span>16:9 · a group gathered around one table</span>
+        <div className="pp-photo pp-photo--wide">
+          <Image
+            src="/images/programs/hero.webp"
+            alt="Prospective instructors at World Rights"
+            fill
+            priority
+            sizes="(max-width: 1319px) 100vw, 1160px"
+            quality={90}
+            className="pp-photo__img"
+          />
         </div>
       </section>
 

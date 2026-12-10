@@ -129,8 +129,14 @@
 }
 
 .pp-photo--wide {
+  position: relative;
   aspect-ratio: 16 / 9;
   margin-top: 36px;
+  overflow: hidden;
+}
+
+.pp-photo__img {
+  object-fit: cover;
 }
 
 .pp-band {

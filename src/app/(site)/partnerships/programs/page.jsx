@@ -80,9 +80,16 @@ export default function PartnershipProgramsPage() {
             </ProgramApplyButton>
           </div>
         </div>
-        <div className="pp-photo pp-photo--wide" role="img" aria-label="사진 자리">
-          <strong>(사진)</strong>
-          <span>16:9 · 여럿이 한 테이블에 모인 장면</span>
+        <div className="pp-photo pp-photo--wide">
+          <Image
+            src="/images/programs/hero.webp"
+            alt="월드라이츠 예비 강사진"
+            fill
+            priority
+            sizes="(max-width: 1319px) 100vw, 1160px"
+            quality={90}
+            className="pp-photo__img"
+          />
         </div>
       </section>
 
