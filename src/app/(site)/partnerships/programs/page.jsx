@@ -6,7 +6,7 @@ import { ProgramApplyButton, ProgramApplyProvider } from '@/components/partnersh
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
-  { id: 'pp-section-01', label: 'Culture for Impact' },
+  { id: 'pp-section-01', label: 'Our Story' },
   { id: 'pp-section-02', label: '프로그램의 차별성' },
   { id: 'pp-section-03', label: '참여 대상' },
   { id: 'pp-section-04', label: '프로그램 소개' },
@@ -99,20 +99,34 @@ export default function PartnershipProgramsPage() {
       <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">
           <div>
-            <p className="pp-kicker">Section 01 · Culture for Impact</p>
+            <p className="pp-kicker">Section 01 · Our Story</p>
             <h2 id="pp-section-01-title">
-              우리의 즐거운 하루가,
+              문화를 전하는 사람,
               <br />
-              누군가의 새로운 기회로.
+              새로운 가능성을 만드는 사람.
             </h2>
-            <p className="pp-lede pp-lede--spaced">
-              임직원에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운 가능성을.
-              월드라이츠와 함께 의미 있는 워크숍을 만들어보세요.
-            </p>
+            <div className="pp-story">
+              <p>
+                월드라이츠는 이주여성이 자신이 가진 문화적 경험과 역량을 바탕으로 전문 문화강사로
+                성장할 수 있도록 지원합니다.
+              </p>
+              <p>
+                전문 교수법부터 콘텐츠 기획, 강의 실습까지. 체계적인 교육과정을 통해 준비된
+                문화강사들이 자신만의 문화와 이야기를 전합니다.
+              </p>
+              <p>
+                월드라이츠의 문화 프로그램은 이러한 전문성과 다양한 문화적 경험을 더 많은 사람과
+                나누기 위해 시작되었습니다.
+              </p>
+            </div>
+            <a className="pp-textlink" href="/projects">
+              문화강사 양성과정 알아보기
+              <span aria-hidden="true"> &gt;</span>
+            </a>
           </div>
           <div className="pp-photo pp-photo--portrait" role="img" aria-label="사진 자리">
             <strong>(사진)</strong>
-            <span>4:5 · 강사와 참가자</span>
+            <span>4:5 · 문화강사</span>
           </div>
         </div>
       </section>

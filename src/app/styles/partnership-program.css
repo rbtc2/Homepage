@@ -180,7 +180,41 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.7fr);
   gap: 64px;
-  align-items: end;
+  align-items: start;
+}
+
+.pp-story {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 40em;
+  margin-top: 20px;
+}
+
+.pp-story p {
+  margin: 0;
+  color: var(--pp-muted);
+}
+
+.pp-textlink {
+  display: inline-block;
+  margin-top: 28px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--pp-ink);
+  color: var(--pp-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.pp-textlink:hover {
+  opacity: 0.62;
+}
+
+.pp-textlink:focus-visible {
+  outline: 2px solid var(--pp-ink);
+  outline-offset: 3px;
 }
 
 .pp-photo--portrait {

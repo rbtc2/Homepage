@@ -5,7 +5,7 @@ import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
-  { id: 'pp-section-01', label: 'Culture for Impact' },
+  { id: 'pp-section-01', label: 'Our Story' },
   { id: 'pp-section-02', label: 'What sets it apart' },
   { id: 'pp-section-03', label: "Who it's for" },
   { id: 'pp-section-04', label: 'Programs' },
@@ -97,20 +97,34 @@ export default function EnPartnershipProgramsPage() {
       <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">
           <div>
-            <p className="pp-kicker">Section 01 · Culture for Impact</p>
+            <p className="pp-kicker">Section 01 · Our Story</p>
             <h2 id="pp-section-01-title">
-              A joyful day for us,
+              People who pass a culture on,
               <br />
-              a new chance for someone.
+              people who open a new possibility.
             </h2>
-            <p className="pp-lede pp-lede--spaced">
-              A cultural experience set apart for employees, and a new path as professional
-              instructors for migrant women. Build a meaningful workshop with World Rights.
-            </p>
+            <div className="pp-story">
+              <p>
+                World Rights supports migrant women so they can grow into professional cultural
+                instructors, drawing on the cultural experience and ability they already have.
+              </p>
+              <p>
+                From teaching methods to content planning and practice in the classroom. Instructors
+                prepared through a structured course pass on a culture and a story of their own.
+              </p>
+              <p>
+                World Rights cultural programs began so this expertise, and a range of cultural
+                experience, could be shared with more people.
+              </p>
+            </div>
+            <a className="pp-textlink" href="/en/projects">
+              Learn about the instructor course
+              <span aria-hidden="true"> &gt;</span>
+            </a>
           </div>
           <div className="pp-photo pp-photo--portrait" role="img" aria-label="Photo placeholder">
             <strong>(Photo)</strong>
-            <span>4:5 · an instructor and participants</span>
+            <span>4:5 · a cultural instructor</span>
           </div>
         </div>
       </section>
