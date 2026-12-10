@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { deliverApplication } from '@/lib/program-apply-notify';
 import { validateApplication } from '@/lib/program-apply';
+import {
+  CLOSED_DATE_MESSAGE,
+  preferredDateBlock,
+  seoulTodayIso,
+} from '@/lib/program-closed-slots.mjs';
+import { listClosedSlots } from '@/lib/program-closed-slots-store';
 
 export async function POST(request) {
   let body;
@@ -23,6 +29,29 @@ export async function POST(request) {
       { ok: false, message: '입력 내용을 다시 확인해 주세요.', errors },
       { status: 400 }
     );
+  }
+
+  if (value.preferredDate) {
+    let slots;
+    try {
+      slots = await listClosedSlots();
+    } catch (error) {
+      console.error('closed dates check failed', error instanceof Error ? error.message : 'error');
+      return NextResponse.json(
+        { ok: false, message: '일정을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.' },
+        { status: 400 }
+      );
+    }
+    if (preferredDateBlock(value.preferredDate, slots, seoulTodayIso())) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message: '입력 내용을 다시 확인해 주세요.',
+          errors: { preferredDate: CLOSED_DATE_MESSAGE },
+        },
+        { status: 400 }
+      );
+    }
   }
 
   try {

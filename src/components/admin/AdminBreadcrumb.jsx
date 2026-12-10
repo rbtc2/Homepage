@@ -38,6 +38,28 @@ const SETTINGS_SUBPAGE_LABELS = {
 export default function AdminBreadcrumb() {
   const pathname = usePathname();
 
+  if (pathname === '/admin/programs' || pathname.startsWith('/admin/programs/')) {
+    const onClosedDates = pathname === '/admin/programs/closed-dates'
+      || pathname.startsWith('/admin/programs/closed-dates/');
+    return (
+      <nav className="adm-breadcrumb" aria-label="경로">
+        <div className="adm-breadcrumb__inner">
+          <Link href="/admin" className="adm-breadcrumb__item">관리자</Link>
+          <span className="adm-breadcrumb__sep" aria-hidden="true">/</span>
+          {onClosedDates ? (
+            <>
+              <Link href="/admin/programs" className="adm-breadcrumb__item">프로그램 설정</Link>
+              <span className="adm-breadcrumb__sep" aria-hidden="true">/</span>
+              <span className="adm-breadcrumb__current">불가 일정</span>
+            </>
+          ) : (
+            <span className="adm-breadcrumb__current">프로그램 설정</span>
+          )}
+        </div>
+      </nav>
+    );
+  }
+
   if (pathname === '/admin') {
     return (
       <nav className="adm-breadcrumb" aria-label="경로">

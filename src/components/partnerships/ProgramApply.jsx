@@ -16,6 +16,12 @@ import {
   validateStep,
 } from '@/lib/program-apply';
 import { buildJpegPdf, dataUrlToBytes } from '@/lib/quote-pdf';
+import {
+  CLOSED_DATE_MESSAGE,
+  preferredDateBlock,
+  seoulTodayIso,
+} from '@/lib/program-closed-slots.mjs';
+import { PreferredDateField } from '@/components/partnerships/PreferredDateField';
 
 const ApplyContext = createContext(null);
 
@@ -72,19 +78,12 @@ export function ProgramApplyButton({ className, children }) {
   );
 }
 
-function todayIso() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 function focusField(key) {
   const node = document.getElementById(`pa-field-${key}`);
   if (!node) return;
   const target = node.matches('input, textarea, select')
     ? node
-    : node.querySelector('input, textarea, select');
+    : node.querySelector('input, textarea, select') || node;
   target?.focus();
 }
 
@@ -104,6 +103,8 @@ function ProgramApplyModal({ onClose }) {
   const [pdfError, setPdfError] = useState('');
   const [submitState, setSubmitState] = useState('idle');
   const [submitError, setSubmitError] = useState('');
+  const [slotStatus, setSlotStatus] = useState('loading');
+  const [slots, setSlots] = useState({ dates: [], months: [] });
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -117,6 +118,34 @@ function ProgramApplyModal({ onClose }) {
     titleRef.current?.focus({ preventScroll: true });
     bodyRef.current?.scrollTo({ top: 0 });
   }, [step]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/partnerships/closed-dates')
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((data) => {
+        if (cancelled) return;
+        const nextSlots = {
+          dates: Array.isArray(data?.dates) ? data.dates : [],
+          months: Array.isArray(data?.months) ? data.months : [],
+        };
+        setSlots(nextSlots);
+        setSlotStatus('ready');
+        setForm((prev) => {
+          if (!prev.preferredDate) return prev;
+          if (preferredDateBlock(prev.preferredDate, nextSlots, seoulTodayIso())) {
+            return { ...prev, preferredDate: '' };
+          }
+          return prev;
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setSlotStatus('error');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     function onKeyDown(event) {
@@ -183,8 +212,23 @@ function ProgramApplyModal({ onClose }) {
     setStep((current) => Math.max(1, current - 1));
   }
 
+  function blockedPreferredDate() {
+    if (!form.preferredDate) return '';
+    if (slotStatus !== 'ready') return '일정을 확인하지 못했습니다. 날짜 없이 진행하거나 다시 시도해 주세요.';
+    if (preferredDateBlock(form.preferredDate, slots, seoulTodayIso())) return CLOSED_DATE_MESSAGE;
+    return '';
+  }
+
   async function submitApplication() {
     if (submitLock.current || submitState !== 'idle' || pdfPending) return;
+    const blocked = blockedPreferredDate();
+    if (blocked) {
+      setSubmitState('idle');
+      setSubmitError('');
+      setStep(2);
+      setErrors({ preferredDate: blocked });
+      return;
+    }
     submitLock.current = true;
     setSubmitState('pending');
     setSubmitError('');
@@ -202,8 +246,25 @@ function ProgramApplyModal({ onClose }) {
       const data = await response.json().catch(() => null);
       if (!response.ok || !data?.ok) {
         submitLock.current = false;
-        setSubmitError(data?.message || '신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
         setSubmitState('idle');
+        if (data?.errors?.preferredDate) {
+          setSubmitError('');
+          setForm((prev) => ({ ...prev, preferredDate: '' }));
+          setStep(2);
+          setErrors({ preferredDate: data.errors.preferredDate });
+          fetch('/api/partnerships/closed-dates')
+            .then((reload) => (reload.ok ? reload.json() : Promise.reject()))
+            .then((reloaded) => {
+              setSlots({
+                dates: Array.isArray(reloaded?.dates) ? reloaded.dates : [],
+                months: Array.isArray(reloaded?.months) ? reloaded.months : [],
+              });
+              setSlotStatus('ready');
+            })
+            .catch(() => setSlotStatus('error'));
+          return;
+        }
+        setSubmitError(data?.message || '신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
         return;
       }
       setSubmitState('done');
@@ -255,6 +316,10 @@ function ProgramApplyModal({ onClose }) {
       return;
     }
     const stepErrors = validateStep(step, form);
+    if (step === 2) {
+      const blocked = blockedPreferredDate();
+      if (blocked) stepErrors.preferredDate = blocked;
+    }
     const firstInvalid = Object.keys(stepErrors)[0];
     if (firstInvalid) {
       setErrors(stepErrors);
@@ -336,7 +401,8 @@ function ProgramApplyModal({ onClose }) {
                 errors={errors}
                 onChange={update}
                 onToggleAge={toggleAge}
-                minDate={todayIso()}
+                slotStatus={slotStatus}
+                slots={slots}
               />
             ) : null}
             {step === 3 ? (
@@ -491,7 +557,7 @@ function StepProgram({ titleId, titleRef, form, errors, onChange }) {
   );
 }
 
-function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge, minDate }) {
+function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge, slotStatus, slots }) {
   const ageLabelId = useId();
   const venueLabelId = useId();
   return (
@@ -575,18 +641,14 @@ function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge
       </fieldset>
 
       <div className="pa-field">
-        <label className="pa-label" htmlFor="pa-field-preferredDate">희망 진행일 (선택)</label>
-        <input
-          id="pa-field-preferredDate"
-          className="pa-input pa-input--date"
-          type="date"
-          min={minDate}
+        <p className="pa-label" id="pa-date-label">희망 진행일 (선택)</p>
+        <PreferredDateField
           value={form.preferredDate}
-          aria-invalid={errors.preferredDate ? true : undefined}
-          aria-describedby="pa-date-help"
-          onChange={(event) => onChange('preferredDate', event.target.value)}
+          onChange={(next) => onChange('preferredDate', next)}
+          slotStatus={slotStatus}
+          slots={slots}
+          invalid={Boolean(errors.preferredDate)}
         />
-        <p className="pa-help" id="pa-date-help">일정이 미정인 경우 선택하지 않아도 됩니다.</p>
         <FieldError id="pa-error-preferredDate" message={errors.preferredDate} />
       </div>
     </div>

@@ -1,0 +1,81 @@
+export const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+
+export const CLOSED_DATE_MESSAGE = '선택할 수 없는 희망 진행일입니다.';
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MONTH_RE = /^\d{4}-\d{2}$/;
+
+function seoulParts(date) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+}
+
+function partValue(parts, type) {
+  return parts.find((part) => part.type === type)?.value ?? '';
+}
+
+export function seoulTodayIso(date = new Date()) {
+  const parts = seoulParts(date);
+  return `${partValue(parts, 'year')}-${partValue(parts, 'month')}-${partValue(parts, 'day')}`;
+}
+
+export function isRealIsoDate(value) {
+  if (!DATE_RE.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day
+  );
+}
+
+export function isRealMonth(value) {
+  if (!MONTH_RE.test(value)) return false;
+  const month = Number(value.slice(5, 7));
+  return month >= 1 && month <= 12;
+}
+
+export function preferredDateBlock(value, slots, todayIso) {
+  if (!value) return null;
+  if (!isRealIsoDate(value)) return 'invalid';
+  if (value < todayIso) return 'past';
+  const dates = slots?.dates ?? [];
+  const months = slots?.months ?? [];
+  if (dates.includes(value) || months.includes(value.slice(0, 7))) return 'closed';
+  return null;
+}
+
+export function buildMonthCells(year, month) {
+  const first = new Date(Date.UTC(year, month - 1, 1));
+  const blanks = first.getUTCDay();
+  const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const cells = Array.from({ length: blanks }, () => null);
+  for (let day = 1; day <= count; day += 1) {
+    const monthText = String(month).padStart(2, '0');
+    const dayText = String(day).padStart(2, '0');
+    cells.push(`${year}-${monthText}-${dayText}`);
+  }
+  return cells;
+}
+
+export function shiftYearMonth(year, month, delta) {
+  const next = new Date(Date.UTC(year, month - 1 + delta, 1));
+  return { year: next.getUTCFullYear(), month: next.getUTCMonth() + 1 };
+}
+
+export function normalizeClosedSlots(rows) {
+  const dates = [];
+  const months = [];
+  for (const row of rows ?? []) {
+    if (row?.kind === 'date' && isRealIsoDate(row.value)) dates.push(row.value);
+    if (row?.kind === 'month' && isRealMonth(row.value)) months.push(row.value);
+  }
+  dates.sort();
+  months.sort();
+  return { dates, months };
+}

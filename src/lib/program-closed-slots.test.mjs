@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  CLOSED_DATE_MESSAGE,
+  isRealIsoDate,
+  isRealMonth,
+  preferredDateBlock,
+  shiftYearMonth,
+} from './program-closed-slots.mjs';
+
+test('rejects calendar dates that do not exist', () => {
+  assert.equal(isRealIsoDate('2026-02-31'), false);
+  assert.equal(isRealIsoDate('2026-02-28'), true);
+  assert.equal(isRealMonth('2026-00'), false);
+  assert.equal(isRealMonth('2026-08'), true);
+});
+
+test('blocks past dates, closed dates, and closed months', () => {
+  const slots = { dates: ['2026-12-25'], months: ['2026-08'] };
+  assert.equal(preferredDateBlock('', slots, '2026-06-01'), null);
+  assert.equal(preferredDateBlock('2026-02-31', slots, '2026-06-01'), 'invalid');
+  assert.equal(preferredDateBlock('2026-05-01', slots, '2026-06-01'), 'past');
+  assert.equal(preferredDateBlock('2026-12-25', slots, '2026-06-01'), 'closed');
+  assert.equal(preferredDateBlock('2026-08-15', slots, '2026-06-01'), 'closed');
+  assert.equal(preferredDateBlock('2026-09-01', slots, '2026-06-01'), null);
+});
+
+test('month navigation crosses the year boundary', () => {
+  assert.deepEqual(shiftYearMonth(2026, 12, 1), { year: 2027, month: 1 });
+  assert.deepEqual(shiftYearMonth(2026, 1, -1), { year: 2025, month: 12 });
+});
+
+test('closed date message is the submit rejection', () => {
+  assert.equal(CLOSED_DATE_MESSAGE, '선택할 수 없는 희망 진행일입니다.');
+});

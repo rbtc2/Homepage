@@ -1,3 +1,5 @@
+import { isRealIsoDate } from '@/lib/program-closed-slots.mjs';
+
 export const TOTAL_STEPS = 4;
 
 export const PROGRAM_OPTIONS = [
@@ -51,7 +53,6 @@ export const EMPTY_APPLICATION = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const STEP_KEYS = {
   1: ['program', 'groupType'],
@@ -282,8 +283,7 @@ export function validateApplication(input) {
   const preferredDateRaw = cleanText(source.preferredDate, 10);
   let preferredDate = null;
   if (preferredDateRaw) {
-    const parsed = new Date(`${preferredDateRaw}T00:00:00`);
-    if (!DATE_RE.test(preferredDateRaw) || Number.isNaN(parsed.getTime())) {
+    if (!isRealIsoDate(preferredDateRaw)) {
       errors.preferredDate = '희망 진행일을 다시 선택해 주세요.';
     } else {
       preferredDate = preferredDateRaw;

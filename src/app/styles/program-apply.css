@@ -529,6 +529,100 @@
   }
 }
 
+.date-cal,
+.date-cal__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.date-cal__panel {
+  max-width: 420px;
+}
+
+.date-cal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.date-cal__title,
+.date-cal__summary {
+  margin: 0;
+}
+
+.date-cal__title {
+  font-weight: 600;
+}
+
+.date-cal__summary,
+.date-cal__dow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.date-cal__nav-btn,
+.date-cal__day {
+  font: inherit;
+  cursor: pointer;
+}
+
+.date-cal__nav-btn,
+.date-cal__day {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.date-cal__nav-btn {
+  padding: 6px 10px;
+}
+
+.date-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.date-cal__dow,
+.date-cal__day {
+  text-align: center;
+}
+
+.date-cal__day {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.date-cal__day:disabled {
+  cursor: default;
+}
+
+.date-cal__day--closed {
+  background: #f4f6f8;
+  color: #98a2b3;
+  text-decoration: line-through;
+}
+
+.date-cal__day--selected {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  text-decoration: none;
+}
+
+.date-cal__month-btn {
+  align-self: flex-start;
+}
+
+.date-cal__alert {
+  margin: 0 0 12px;
+  color: #9b2c2c;
+  font-size: 14px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pa__fill,
   .pa-step {
