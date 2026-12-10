@@ -826,3 +826,336 @@
   line-height: 1.45;
   color: var(--muted);
 }
+
+.closed-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.closed-board__card {
+  margin: 0;
+}
+
+.closed-board__range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+  gap: 0.75rem 1rem;
+  align-items: stretch;
+}
+
+.closed-board__bound {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  background: var(--canvas);
+  border-radius: 8px;
+}
+
+.closed-board__bound strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+}
+
+.closed-board__bound span:last-child,
+.closed-board__kicker {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.closed-board__kicker {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.closed-board__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.closed-board__pick .an-field__select {
+  width: auto;
+  min-width: 6.5rem;
+}
+
+.closed-board__arrow {
+  align-self: center;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.closed-board__split {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.closed-board__cal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.closed-board .date-cal__nav {
+  margin-bottom: 0.15rem;
+}
+
+.closed-board .date-cal__title {
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.closed-board .date-cal__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.closed-board .date-cal__nav-btn:hover:not(:disabled) {
+  background: var(--canvas);
+}
+
+.closed-board .date-cal__dow {
+  padding-bottom: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.closed-board .date-cal__grid {
+  gap: 0.3rem;
+}
+
+.closed-board .date-cal__day {
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.closed-board .date-cal__day:hover:not(:disabled) {
+  background: var(--canvas);
+}
+
+.closed-board .date-cal__day:focus-visible {
+  outline: 2px solid rgba(18, 79, 166, 0.45);
+  outline-offset: 1px;
+}
+
+.closed-board .date-cal__day:disabled {
+  opacity: 1;
+}
+
+.closed-board .date-cal__day--closed,
+.closed-board .date-cal__day--closed:disabled {
+  background: rgba(18, 79, 166, 0.12);
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.closed-board .date-cal__day--today {
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}
+
+.closed-board__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.closed-board__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.closed-board__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.closed-board__swatch--closed {
+  background: rgba(18, 79, 166, 0.12);
+  box-shadow: none;
+}
+
+.closed-board__swatch--today {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}
+
+.closed-board__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  background: var(--canvas);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.closed-board__month strong,
+.closed-board__month small {
+  display: block;
+}
+
+.closed-board__month strong {
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+}
+
+.closed-board__month small {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.closed-board__month--on {
+  background: rgba(18, 79, 166, 0.08);
+  border-color: rgba(18, 79, 166, 0.18);
+}
+
+.closed-board__switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: #c5ced8;
+}
+
+.closed-board__switch::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.closed-board__month--on .closed-board__switch {
+  background: var(--brand);
+}
+
+.closed-board__month--on .closed-board__switch::after {
+  left: 1.05rem;
+}
+
+.closed-board__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--canvas);
+  border-radius: 8px;
+}
+
+.closed-board__side-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.closed-board__empty,
+.closed-board__count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.closed-board__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closed-board__chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem 0.4rem 0.7rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.closed-board__chips button:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.closed-board__chips span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.closed-board__count {
+  padding-top: 0.85rem;
+}
+
+.closed-board__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.closed-board__bar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 800px) {
+  .closed-board__range,
+  .closed-board__split {
+    grid-template-columns: 1fr;
+  }
+
+  .closed-board__arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
