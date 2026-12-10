@@ -96,3 +96,16 @@ export function normalizeClosedSlots(rows) {
   months.sort();
   return { dates, months };
 }
+
+export function prepareClosedSelection(dates, months) {
+  if (!Array.isArray(dates) || !Array.isArray(months)) {
+    return { ok: false, error: '일정을 다시 선택해 주세요.' };
+  }
+  if (dates.some((value) => !isRealIsoDate(value)) || months.some((value) => !isRealMonth(value))) {
+    return { ok: false, error: '날짜를 다시 선택해 주세요.' };
+  }
+  const nextMonths = [...new Set(months)].sort();
+  const closedMonths = new Set(nextMonths);
+  const nextDates = [...new Set(dates.filter((value) => !closedMonths.has(value.slice(0, 7))))].sort();
+  return { ok: true, dates: nextDates, months: nextMonths };
+}

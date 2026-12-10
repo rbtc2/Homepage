@@ -635,10 +635,22 @@
   cursor: default;
 }
 
-.date-cal__alert {
+.date-cal__alert,
+.date-cal__notice {
   margin: 0 0 12px;
-  color: #9b2c2c;
   font-size: 14px;
+}
+
+.date-cal__alert {
+  color: #9b2c2c;
+}
+
+.date-cal__notice {
+  color: var(--muted);
+}
+
+.date-cal__save {
+  margin-top: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {

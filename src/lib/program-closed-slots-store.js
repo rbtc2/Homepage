@@ -54,3 +54,47 @@ export async function saveOpenThrough(value) {
   }
   return openThrough;
 }
+
+export async function replaceClosedSlots({ dates, months }) {
+  const admin = getSupabaseAdmin();
+  const current = await listClosedSlots();
+  const nextDates = new Set(dates);
+  const nextMonths = new Set(months);
+  const currentDates = new Set(current.dates);
+  const currentMonths = new Set(current.months);
+  const removeDates = current.dates.filter((value) => !nextDates.has(value));
+  const removeMonths = current.months.filter((value) => !nextMonths.has(value));
+  const addDates = dates.filter((value) => !currentDates.has(value));
+  const addMonths = months.filter((value) => !currentMonths.has(value));
+
+  if (removeDates.length > 0) {
+    const { error } = await admin
+      .from('program_closed_slots')
+      .delete()
+      .eq('kind', 'date')
+      .in('value', removeDates);
+    if (error) throw new Error(error.message);
+  }
+  if (removeMonths.length > 0) {
+    const { error } = await admin
+      .from('program_closed_slots')
+      .delete()
+      .eq('kind', 'month')
+      .in('value', removeMonths);
+    if (error) throw new Error(error.message);
+  }
+  if (addMonths.length > 0) {
+    const { error } = await admin
+      .from('program_closed_slots')
+      .insert(addMonths.map((value) => ({ kind: 'month', value })));
+    if (error) throw new Error(error.message);
+  }
+  if (addDates.length > 0) {
+    const { error } = await admin
+      .from('program_closed_slots')
+      .insert(addDates.map((value) => ({ kind: 'date', value })));
+    if (error) throw new Error(error.message);
+  }
+
+  return listClosedSlots();
+}

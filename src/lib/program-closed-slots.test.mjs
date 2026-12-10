@@ -6,6 +6,7 @@ import {
   isRealMonth,
   isBeyondOpenThrough,
   preferredDateBlock,
+  prepareClosedSelection,
   shiftYearMonth,
 } from './program-closed-slots.mjs';
 
@@ -38,6 +39,17 @@ test('dates after the open-through month are closed', () => {
 test('month navigation crosses the year boundary', () => {
   assert.deepEqual(shiftYearMonth(2026, 12, 1), { year: 2027, month: 1 });
   assert.deepEqual(shiftYearMonth(2026, 1, -1), { year: 2025, month: 12 });
+});
+
+test('a closed month drops individual dates in that month', () => {
+  const selection = prepareClosedSelection(
+    ['2026-12-24', '2026-12-25', '2027-01-02'],
+    ['2026-12']
+  );
+  assert.equal(selection.ok, true);
+  assert.deepEqual(selection.dates, ['2027-01-02']);
+  assert.deepEqual(selection.months, ['2026-12']);
+  assert.equal(prepareClosedSelection(['2026-02-31'], []).ok, false);
 });
 
 test('closed date message is the submit rejection', () => {

@@ -3,37 +3,71 @@
 import { useState } from 'react';
 import { MonthBoard } from '@/components/calendar/MonthBoard';
 import { shiftYearMonth } from '@/lib/program-closed-slots.mjs';
-import { setCalendarOpenThrough, toggleClosedDate, toggleClosedMonth } from '../actions';
+import { saveCalendarSettings } from '../actions';
 
 export default function ClosedDatesEditor({ initial, openThrough, today }) {
   const [slots, setSlots] = useState(initial ?? { dates: [], months: [] });
   const [windowDraft, setWindowDraft] = useState(openThrough ?? '');
-  const [windowSaved, setWindowSaved] = useState(openThrough ?? '');
   const [cursor, setCursor] = useState(() => {
     const [year, month] = today.split('-').map(Number);
     return { year, month };
   });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(initial ? '' : '불가 일정을 불러오지 못했습니다.');
+  const [notice, setNotice] = useState('');
 
   const dates = slots.dates ?? [];
   const months = slots.months ?? [];
   const monthValue = `${cursor.year}-${String(cursor.month).padStart(2, '0')}`;
   const monthClosed = months.includes(monthValue);
 
-  async function run(action) {
-    if (pending) return;
+  function toggleDate(iso) {
+    setNotice('');
+    setSlots((current) => {
+      const currentDates = current.dates ?? [];
+      const currentMonths = current.months ?? [];
+      if (currentMonths.includes(iso.slice(0, 7))) return current;
+      const nextDates = currentDates.includes(iso)
+        ? currentDates.filter((value) => value !== iso)
+        : [...currentDates, iso].sort();
+      return { dates: nextDates, months: currentMonths };
+    });
+  }
+
+  function toggleMonth(value) {
+    setNotice('');
+    setSlots((current) => {
+      const currentDates = current.dates ?? [];
+      const currentMonths = current.months ?? [];
+      if (currentMonths.includes(value)) {
+        return { dates: currentDates, months: currentMonths.filter((item) => item !== value) };
+      }
+      return {
+        dates: currentDates.filter((item) => item.slice(0, 7) !== value),
+        months: [...currentMonths, value].sort(),
+      };
+    });
+  }
+
+  async function save(event) {
+    event.preventDefault();
+    if (pending || !initial) return;
     setPending(true);
     setError('');
+    setNotice('');
     try {
-      const result = await action();
+      const result = await saveCalendarSettings({
+        openThrough: windowDraft,
+        dates,
+        months,
+      });
       if (!result?.ok) {
         setError(result?.error || '저장하지 못했습니다.');
         return;
       }
-      if (Array.isArray(result.dates) && Array.isArray(result.months)) {
-        setSlots({ dates: result.dates, months: result.months });
-      }
+      setSlots({ dates: result.dates, months: result.months });
+      setWindowDraft(result.openThrough ?? '');
+      setNotice('저장했습니다.');
     } catch {
       setError('저장하지 못했습니다.');
     } finally {
@@ -42,11 +76,11 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
   }
 
   return (
-    <>
+    <form onSubmit={save}>
       <header className="adm-main__hd">
         <h1 className="adm-main__title">불가 일정</h1>
         <p className="adm-main__sub">
-          막은 날짜와 월은 프로그램 신청의 희망 진행일에서 고를 수 없습니다.
+          막을 날짜와 월, 신청 달력을 열어 둘 마지막 달을 고른 뒤 저장해 주세요.
         </p>
       </header>
 
@@ -55,18 +89,13 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           {error}
         </p>
       ) : null}
+      {notice ? (
+        <p className="date-cal__notice" role="status">
+          {notice}
+        </p>
+      ) : null}
 
-      <form
-        className="date-cal__window"
-        onSubmit={(event) => {
-          event.preventDefault();
-          run(async () => {
-            const result = await setCalendarOpenThrough(windowDraft);
-            if (result?.ok) setWindowSaved(result.openThrough ?? '');
-            return result;
-          });
-        }}
-      >
+      <div className="date-cal__window">
         <label className="an-field__label" htmlFor="calendar-open-through">
           신청 달력을 열어 둘 마지막 달
         </label>
@@ -75,17 +104,18 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           className="an-field__input date-cal__month-input"
           type="month"
           value={windowDraft}
-          onChange={(event) => setWindowDraft(event.target.value)}
+          disabled={pending || !initial}
+          onChange={(event) => {
+            setNotice('');
+            setWindowDraft(event.target.value);
+          }}
         />
         <p className="an-field__help">
-          {windowSaved
-            ? `${windowSaved}까지 신청 달력이 보입니다. 그다음 달부터는 달력이 나오지 않습니다.`
+          {windowDraft
+            ? `${windowDraft}까지 신청 달력이 보입니다. 그다음 달부터는 달력이 나오지 않습니다.`
             : '비어 있으면 신청자가 미래 달로 계속 넘길 수 있습니다.'}
         </p>
-        <button type="submit" className="an-btn an-btn--primary date-cal__month-btn" disabled={pending || !initial}>
-          기간 저장
-        </button>
-      </form>
+      </div>
 
       <div className="date-cal__panel">
         <MonthBoard
@@ -103,7 +133,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
                 className={`date-cal__day${closed ? ' date-cal__day--closed' : ''}`}
                 aria-pressed={closed}
                 disabled={pending || !initial || monthClosed}
-                onClick={() => run(() => toggleClosedDate(iso))}
+                onClick={() => toggleDate(iso)}
               >
                 {day}
               </button>
@@ -114,7 +144,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           type="button"
           className="an-btn an-btn--secondary date-cal__month-btn"
           disabled={pending || !initial}
-          onClick={() => run(() => toggleClosedMonth(monthValue))}
+          onClick={() => toggleMonth(monthValue)}
         >
           {monthClosed ? '이 달 전체 열기' : '이 달 전체 막기'}
         </button>
@@ -122,6 +152,10 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           막힌 월 {months.length}개 · 막힌 날짜 {dates.length}개
         </p>
       </div>
-    </>
+
+      <button type="submit" className="an-btn an-btn--primary date-cal__save" disabled={pending || !initial}>
+        {pending ? '저장 중' : '저장'}
+      </button>
+    </form>
   );
 }
