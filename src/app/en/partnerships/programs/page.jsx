@@ -224,7 +224,7 @@ export default function EnPartnershipProgramsPage() {
                 <p className="pp-prog__lede">
                   Russian culture, and a story of your own, held in a small doll.
                 </p>
-                <span className="pp-prog__status">Open to apply</span>
+                <span className="pp-prog__status pp-prog__status--open">Open to apply</span>
               </div>
             </ProgramCard>
             <ProgramCard>

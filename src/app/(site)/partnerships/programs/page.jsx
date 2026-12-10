@@ -213,7 +213,7 @@ export default function PartnershipProgramsPage() {
                 <p className="pp-prog__lede">
                   작은 인형에 담아보는 러시아의 문화와 나만의 이야기.
                 </p>
-                <span className="pp-prog__status">신청 가능</span>
+                <span className="pp-prog__status pp-prog__status--open">신청 가능</span>
               </div>
             </ProgramCard>
             <ProgramCard>
@@ -225,7 +225,7 @@ export default function PartnershipProgramsPage() {
                 <p className="pp-prog__cat">Food &amp; Cooking</p>
                 <h3>함께 만드는 또띠야</h3>
                 <p className="pp-prog__lede">함께 만들고 맛보며 경험하는 새로운 식문화.</p>
-                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
+                <span className="pp-prog__status pp-prog__status--soon">준비 중</span>
               </div>
             </ProgramCard>
             <ProgramCard>
@@ -239,7 +239,7 @@ export default function PartnershipProgramsPage() {
                 <p className="pp-prog__lede">
                   몽골의 전통 악기 마두금으로 만나는 초원의 문화.
                 </p>
-                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
+                <span className="pp-prog__status pp-prog__status--soon">준비 중</span>
               </div>
             </ProgramCard>
             <ProgramCard>
@@ -253,7 +253,7 @@ export default function PartnershipProgramsPage() {
                 <p className="pp-prog__lede">
                   베트남 전통 수중 인형극으로 만나는 문화와 예술.
                 </p>
-                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
+                <span className="pp-prog__status pp-prog__status--soon">준비 중</span>
               </div>
             </ProgramCard>
           </div>
