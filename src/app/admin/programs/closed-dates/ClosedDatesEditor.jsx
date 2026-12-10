@@ -16,8 +16,10 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(initial ? '' : '불가 일정을 불러오지 못했습니다.');
 
+  const dates = slots.dates ?? [];
+  const months = slots.months ?? [];
   const monthValue = `${cursor.year}-${String(cursor.month).padStart(2, '0')}`;
-  const monthClosed = slots.months.includes(monthValue);
+  const monthClosed = months.includes(monthValue);
 
   async function run(action) {
     if (pending) return;
@@ -29,7 +31,9 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
         setError(result?.error || '저장하지 못했습니다.');
         return;
       }
-      setSlots({ dates: result.dates, months: result.months });
+      if (Array.isArray(result.dates) && Array.isArray(result.months)) {
+        setSlots({ dates: result.dates, months: result.months });
+      }
     } catch {
       setError('저장하지 못했습니다.');
     } finally {
@@ -91,7 +95,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           onPrev={() => setCursor((current) => shiftYearMonth(current.year, current.month, -1))}
           onNext={() => setCursor((current) => shiftYearMonth(current.year, current.month, 1))}
           renderDay={(iso) => {
-            const closed = monthClosed || slots.dates.includes(iso);
+            const closed = monthClosed || dates.includes(iso);
             const day = Number(iso.slice(8, 10));
             return (
               <button
@@ -115,7 +119,7 @@ export default function ClosedDatesEditor({ initial, openThrough, today }) {
           {monthClosed ? '이 달 전체 열기' : '이 달 전체 막기'}
         </button>
         <p className="date-cal__summary">
-          막힌 월 {slots.months.length}개 · 막힌 날짜 {slots.dates.length}개
+          막힌 월 {months.length}개 · 막힌 날짜 {dates.length}개
         </p>
       </div>
     </>

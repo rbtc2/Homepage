@@ -264,7 +264,7 @@ async function submitApplication() {
     } catch {
       submitLock.current = false;
       setSubmitState('idle');
-      setPdfError('PDF를 만들지 못했습니다. 다시 시도해 주세요.');
+      setPdfError('잠시 오류가 발생했습니다, 다시 시도해주세요.');
       return;
     }
     try {
@@ -296,13 +296,13 @@ async function submitApplication() {
             .catch(() => setSlotStatus('error'));
           return;
         }
-        setSubmitError(data?.message || '신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        setSubmitError(data?.message || '잠시 오류가 발생했습니다, 다시 시도해주세요.');
         return;
       }
       setSubmitState('done');
     } catch {
       submitLock.current = false;
-      setSubmitError('신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      setSubmitError('잠시 오류가 발생했습니다, 다시 시도해주세요.');
       setSubmitState('idle');
     }
   }

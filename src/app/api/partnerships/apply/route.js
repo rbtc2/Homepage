@@ -57,7 +57,7 @@ export async function POST(request) {
   const quotePdf = readQuotePdf(body?.quotePdf);
   if (!quotePdf) {
     return NextResponse.json(
-      { ok: false, message: '견적서를 첨부하지 못했습니다. 다시 시도해 주세요.' },
+      { ok: false, message: '잠시 오류가 발생했습니다, 다시 시도해주세요.' },
       { status: 400 }
     );
   }
@@ -69,7 +69,7 @@ export async function POST(request) {
       error?.code === 'config' ? 'program apply is not configured' : 'program apply failed'
     );
     return NextResponse.json(
-      { ok: false, message: '신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.' },
+      { ok: false, message: '잠시 오류가 발생했습니다, 다시 시도해주세요.' },
       { status: 500 }
     );
   }
