@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import {
   buildApplicationRecord,
+  buildReplyChannelRecord,
   formatSeoulStamp,
   quoteAttachmentName,
   resolveIssuedOn,
@@ -37,8 +38,8 @@ export function readQuotePdf(input) {
   return pdf;
 }
 
-async function sendApplicationMail(config, record, replyTo, quotePdf, filename) {
-  const transporter = nodemailer.createTransport({
+function createTransport(config) {
+  return nodemailer.createTransport({
     host: config.smtpHost,
     port: config.smtpPort,
     secure: config.smtpPort === 465,
@@ -50,6 +51,10 @@ async function sendApplicationMail(config, record, replyTo, quotePdf, filename) 
     greetingTimeout: 15000,
     socketTimeout: 15000,
   });
+}
+
+async function sendApplicationMail(config, record, replyTo, quotePdf, filename) {
+  const transporter = createTransport(config);
 
   await transporter.sendMail({
     from: { name: '월드라이츠', address: config.smtpFrom },
@@ -80,6 +85,26 @@ export async function deliverApplication(value, issuedOnInput, quotePdf, rules) 
     await sendApplicationMail(config, record, value.email, quotePdf, quoteAttachmentName(issuedOn));
   } catch (error) {
     console.error('program apply mail failed', error?.code || 'error');
+    const deliveryError = new Error('delivery');
+    deliveryError.code = 'delivery';
+    throw deliveryError;
+  }
+}
+
+export async function deliverReplyChannel(value) {
+  const config = readNotifyConfig();
+  const record = buildReplyChannelRecord(value);
+
+  try {
+    await createTransport(config).sendMail({
+      from: { name: '월드라이츠', address: config.smtpFrom },
+      to: NOTIFY_EMAIL,
+      replyTo: value.email,
+      subject: record.subject,
+      text: record.text,
+    });
+  } catch (error) {
+    console.error('program reply channel mail failed', error?.code || 'error');
     const deliveryError = new Error('delivery');
     deliveryError.code = 'delivery';
     throw deliveryError;
