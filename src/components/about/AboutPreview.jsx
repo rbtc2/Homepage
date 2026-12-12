@@ -18,8 +18,7 @@ export function AboutMark({
 
 export function AboutColors({ label = '브랜드 컬러', colors = BRAND_COLORS }) {
   return (
-    <section className="ao-swatches" aria-labelledby="ao-swatches-heading">
-      <h2 id="ao-swatches-heading">{label}</h2>
+    <section className="ao-swatches" aria-label={label}>
       <ul>
         {colors.map((color) => (
           <li key={color.id}>

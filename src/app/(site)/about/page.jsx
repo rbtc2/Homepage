@@ -8,14 +8,20 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="ao ao-b" role="main">
+      <div className="page-header">
+        <div className="page-header__inner">
+          <p className="page-header__label">단체 소개</p>
+          <h1 className="page-header__title">소개</h1>
+        </div>
+      </div>
       <div className="ao-b-stage">
         <section className="ao-b-panel" aria-labelledby="ao-b-slogan">
           <div className="ao-b-sticky">
-            <h1 id="ao-b-slogan" lang="en" translate="no">
+            <p className="ao-b-slogan" id="ao-b-slogan" lang="en" translate="no">
               Beyond
               <br />
               Labels
-            </h1>
+            </p>
             <p className="ao-b-mission">
               월드라이츠는
               <br />

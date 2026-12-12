@@ -21,27 +21,24 @@ export function ProgramDetail({ locale }) {
           </div>
         </header>
 
-        <div className="pd-grid">
-          <div className="pd-main">
-            <section className="pd-block" aria-labelledby="pd-intro-title">
-              <h2 id="pd-intro-title">{copy.introTitle}</h2>
-              <p>{copy.intro}</p>
-            </section>
-            <ActivitySet title={copy.includesTitle} items={copy.activities} />
-            <div className="pd-files">
-              <button type="button" className="pd-file" aria-disabled="true">
-                <span>{copy.leaflet}</span>
-                <small>{copy.leafletMeta}</small>
-                <em>{copy.filePending}</em>
-              </button>
-              <button type="button" className="pd-file" aria-disabled="true">
-                <span>{copy.plan}</span>
-                <small>{copy.planMeta}</small>
-                <em>{copy.filePending}</em>
-              </button>
-            </div>
+        <div className="pd-body">
+          <section className="pd-block" aria-labelledby="pd-intro-title">
+            <h2 id="pd-intro-title">{copy.introTitle}</h2>
+            <p>{copy.intro}</p>
+          </section>
+          <ActivitySet title={copy.includesTitle} items={copy.activities} />
+          <div className="pd-files">
+            <button type="button" className="pd-file" aria-disabled="true">
+              <span>{copy.leaflet}</span>
+              <small>{copy.leafletMeta}</small>
+              <em>{copy.filePending}</em>
+            </button>
+            <button type="button" className="pd-file" aria-disabled="true">
+              <span>{copy.plan}</span>
+              <small>{copy.planMeta}</small>
+              <em>{copy.filePending}</em>
+            </button>
           </div>
-
           <aside className="pd-side" aria-labelledby="pd-instructor-title">
             <div className="pd-portrait" role="img" aria-label={copy.photoLabel}>
               <span>{copy.photoLabel}</span>

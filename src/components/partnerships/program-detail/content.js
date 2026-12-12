@@ -13,7 +13,7 @@ const KO = {
     { id: '120', label: '120분' },
     { id: '180', label: '180분' },
   ],
-  includesTitle: '수업에 있는 것',
+  includesTitle: '수업 구성',
   activities: [
     { id: 'sand', label: '사포질' },
     { id: 'paint', label: '칠하기' },
@@ -44,7 +44,7 @@ const EN = {
     { id: '120', label: '120 min' },
     { id: '180', label: '180 min' },
   ],
-  includesTitle: 'What the session includes',
+  includesTitle: 'In the session',
   activities: [
     { id: 'sand', label: 'Sanding' },
     { id: 'paint', label: 'Painting' },

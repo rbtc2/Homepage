@@ -74,14 +74,20 @@ const BRAND_COLORS = [
 export default function EnAboutPage() {
   return (
     <main className="ao ao-b ao-en" role="main">
+      <div className="page-header">
+        <div className="page-header__inner">
+          <p className="page-header__label">About</p>
+          <h1 className="page-header__title">About</h1>
+        </div>
+      </div>
       <div className="ao-b-stage">
         <section className="ao-b-panel" aria-labelledby="ao-b-slogan">
           <div className="ao-b-sticky">
-            <h1 id="ao-b-slogan" lang="en" translate="no">
+            <p className="ao-b-slogan" id="ao-b-slogan" lang="en" translate="no">
               Beyond
               <br />
               Labels
-            </h1>
+            </p>
             <p className="ao-b-mission">
               World Rights goes first
               <br />

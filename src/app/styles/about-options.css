@@ -68,24 +68,19 @@
 }
 
 .ao-swatches {
-  grid-column: 2;
-  margin-top: 28px;
+  grid-column: 1 / -1;
+  margin-top: 36px;
   padding-top: 28px;
   border-top: 1px solid var(--ao-line);
-}
-
-.ao-swatches h2 {
-  margin: 0 0 4px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ao-muted);
 }
 
 .ao-swatches ul {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
 }
 
 .ao-swatches li {
@@ -93,12 +88,7 @@
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
-  padding: 20px 0;
-  border-top: 1px solid var(--ao-line);
-}
-
-.ao-swatches li:first-child {
-  border-top: 0;
+  min-width: 0;
 }
 
 .ao-swatches__chip {
@@ -166,9 +156,10 @@
   padding: 56px 48px 64px;
 }
 
-.ao-b-panel h1 {
+.ao-b-slogan {
   margin: 0;
   font-size: clamp(64px, 6vw, 96px);
+  font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.06em;
 }
@@ -300,8 +291,14 @@
     grid-template-columns: 1fr;
   }
 
-  .ao-swatches {
+  .ao-swatches,
+  .ao-swatches ul {
     grid-column: 1;
+    grid-template-columns: 1fr;
+  }
+
+  .ao-swatches ul {
+    gap: 28px;
   }
 
   .ao-b-mark {
