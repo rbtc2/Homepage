@@ -9,9 +9,10 @@ export function ProgramDetail({ locale }) {
     <main className="pd">
       <div className="pd-sheet">
         <header className="pd-top">
-          <div>
+          <div className="pd-heading">
             <p className="pd-kicker">{copy.kicker}</p>
             <h1 id="pd-title">{copy.pageTitle}</h1>
+            <p className="pd-lede">{copy.intro}</p>
           </div>
           <div className="pd-tools">
             <DurationToggle options={copy.durations} label={copy.durationTitle} />
@@ -22,23 +23,22 @@ export function ProgramDetail({ locale }) {
         </header>
 
         <div className="pd-body">
-          <section className="pd-block" aria-labelledby="pd-intro-title">
-            <h2 id="pd-intro-title">{copy.introTitle}</h2>
-            <p>{copy.intro}</p>
-          </section>
-          <ActivitySet title={copy.includesTitle} items={copy.activities} />
-          <div className="pd-files">
-            <button type="button" className="pd-file" aria-disabled="true">
-              <span>{copy.leaflet}</span>
-              <small>{copy.leafletMeta}</small>
-              <em>{copy.filePending}</em>
-            </button>
-            <button type="button" className="pd-file" aria-disabled="true">
-              <span>{copy.plan}</span>
-              <small>{copy.planMeta}</small>
-              <em>{copy.filePending}</em>
-            </button>
+          <div className="pd-main">
+            <ActivitySet title={copy.includesTitle} items={copy.activities} />
+            <div className="pd-files">
+              <button type="button" className="pd-file" aria-disabled="true">
+                <span>{copy.leaflet}</span>
+                <small>{copy.leafletMeta}</small>
+                <em>{copy.filePending}</em>
+              </button>
+              <button type="button" className="pd-file" aria-disabled="true">
+                <span>{copy.plan}</span>
+                <small>{copy.planMeta}</small>
+                <em>{copy.filePending}</em>
+              </button>
+            </div>
           </div>
+
           <aside className="pd-side" aria-labelledby="pd-instructor-title">
             <div className="pd-portrait" role="img" aria-label={copy.photoLabel}>
               <span>{copy.photoLabel}</span>

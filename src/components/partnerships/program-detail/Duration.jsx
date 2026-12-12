@@ -51,8 +51,11 @@ export function ActivitySet({ title, items }) {
       <ul className="pd-acts">
         {visible.map((item) => (
           <li key={item.id}>
-            {item.label}
-            {item.note ? <small>{item.note}</small> : null}
+            <p className="pd-act__name">
+              <strong>{item.label}</strong>
+              {item.note ? <small>{item.note}</small> : null}
+            </p>
+            <span>{item.detail}</span>
           </li>
         ))}
       </ul>

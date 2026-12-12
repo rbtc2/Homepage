@@ -318,6 +318,14 @@
   object-fit: cover;
 }
 
+.pp-prog:has(.pp-prog__status--soon) .pp-prog__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(92, 109, 130, 0.32);
+  pointer-events: none;
+}
+
 .pp-prog__body {
   display: flex;
   flex-direction: column;
