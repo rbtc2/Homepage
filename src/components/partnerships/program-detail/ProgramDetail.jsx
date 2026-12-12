@@ -115,8 +115,15 @@ export function ProgramDetail({ locale }) {
           <p className="pd-kicker">{copy.instructorEyebrow}</p>
           <Lines lines={copy.instructorTitle} id="pd-instructor-title" />
           <div className="pd-teacher">
-            <div className="pd-portrait" role="img" aria-label={copy.photoLabel}>
-              <span>{copy.photoLabel}</span>
+            <div className="pd-portrait">
+              <Image
+                src="/images/programs/matryoshka-instructor.webp"
+                alt={copy.photoLabel}
+                fill
+                sizes="(max-width: 900px) 280px, 38vw"
+                quality={85}
+                className="pd-portrait__img"
+              />
             </div>
             <div>
               <p className="pd-kicker">{copy.instructorKicker}</p>
@@ -179,7 +186,6 @@ export function ProgramDetail({ locale }) {
               <article className="pd-resource" key={item.meta}>
                 <span className="pd-filemark">{item.meta}</span>
                 <div>
-                  <p className="pd-kicker">{item.kicker}</p>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   <button type="button" className="pd-textlink" aria-disabled="true">

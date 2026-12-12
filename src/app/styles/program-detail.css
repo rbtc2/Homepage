@@ -21,6 +21,11 @@
   margin: 0 auto;
 }
 
+/* 보도자료 .pd-wrap 의 padding-bottom: 3rem 이 이 페이지까지 먹지 않게 */
+.pd .pd-wrap {
+  padding-bottom: 0;
+}
+
 .pd-crumb {
   margin: 0;
   padding: 22px 0 20px;
@@ -288,17 +293,16 @@
 }
 
 .pd-portrait {
-  display: flex;
-  align-items: flex-end;
+  position: relative;
   aspect-ratio: 4 / 5;
-  padding: 18px;
-  background: #dfe6f0;
+  overflow: hidden;
+  background: #1c1c1c;
   border: 1px solid var(--pd-line);
 }
 
-.pd-portrait span {
-  color: var(--pd-muted);
-  font-size: 13px;
+.pd-portrait__img {
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .pd-teacher__name {

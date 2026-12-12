@@ -124,7 +124,6 @@ const KO = {
   resources: [
     {
       meta: 'PDF',
-      kicker: '홍보 · 프로그램 검토용',
       title: '프로그램 소개서',
       text: '프로그램의 매력, 체험 내용, 강사 소개, 사진 중심의 브로슈어',
       action: '소개서 다운로드',
@@ -132,7 +131,6 @@ const KO = {
     },
     {
       meta: 'HWP',
-      kicker: '기관 내부 검토 · 행정업무용',
       title: '프로그램 운영계획서',
       text: '교육 목적, 세부 일정, 기대효과 및 준비사항을 담은 공식 문서',
       action: '운영계획서 다운로드',
@@ -286,7 +284,6 @@ const EN = {
   resources: [
     {
       meta: 'PDF',
-      kicker: 'Promotion and review',
       title: 'Program leaflet',
       text: 'A brochure of the session, what you make, the instructor, and photographs',
       action: 'Download the leaflet',
@@ -294,7 +291,6 @@ const EN = {
     },
     {
       meta: 'HWP',
-      kicker: 'Internal review',
       title: 'Session plan',
       text: 'Purpose, a sample schedule, what to expect, and what to prepare',
       action: 'Download the plan',
