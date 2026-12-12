@@ -132,6 +132,17 @@
   letter-spacing: -0.03em;
 }
 
+.pa-branch {
+  margin: 16px 0 0;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--line);
+}
+
+.pa-branch h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
 .pa-lede,
 .pa-help,
 .pa-done p {

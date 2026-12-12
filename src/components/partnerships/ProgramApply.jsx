@@ -6,6 +6,8 @@ import {
   AGE_OPTIONS,
   EMPTY_APPLICATION,
   GROUP_OPTIONS,
+  LESSON_OPTIONS,
+  MATRYOSHKA_PROGRAM,
   PROGRAM_OPTIONS,
   TOTAL_STEPS,
   VENUE_OPTIONS,
@@ -182,6 +184,21 @@ function ProgramApplyModal({ onClose }) {
       if (!prev[key]) return prev;
       const next = { ...prev };
       delete next[key];
+      return next;
+    });
+  }
+
+  function updateProgram(value) {
+    setForm((prev) => ({
+      ...prev,
+      program: value,
+      lesson: value === MATRYOSHKA_PROGRAM ? prev.lesson : '',
+    }));
+    setErrors((prev) => {
+      if (!prev.program && !prev.lesson) return prev;
+      const next = { ...prev };
+      delete next.program;
+      if (value !== MATRYOSHKA_PROGRAM) delete next.lesson;
       return next;
     });
   }
@@ -425,6 +442,7 @@ async function submitApplication() {
                 form={form}
                 errors={errors}
                 onChange={update}
+                onProgramChange={updateProgram}
               />
             ) : null}
             {step === 2 ? (
@@ -542,6 +560,7 @@ function ChoiceList({ name, fieldId, options, value, onChange, labelId, errorId 
     >
       {options.map((option) => {
         const optionValue = typeof option === 'string' ? option : option.value;
+        const title = typeof option === 'string' ? option : option.label || option.value;
         const detail = typeof option === 'string' ? '' : option.detail;
         const selected = value === optionValue;
         return (
@@ -554,7 +573,7 @@ function ChoiceList({ name, fieldId, options, value, onChange, labelId, errorId 
               onChange={() => onChange(optionValue)}
             />
             <span className="pa-choice__text">
-              <span className="pa-choice__title">{optionValue}</span>
+              <span className="pa-choice__title">{title}</span>
               {detail ? <span className="pa-choice__detail">{detail}</span> : null}
             </span>
           </label>
@@ -564,8 +583,10 @@ function ChoiceList({ name, fieldId, options, value, onChange, labelId, errorId 
   );
 }
 
-function StepProgram({ titleId, titleRef, form, errors, onChange }) {
+function StepProgram({ titleId, titleRef, form, errors, onChange, onProgramChange }) {
   const groupLabelId = useId();
+  const lessonLabelId = useId();
+  const matryoshka = form.program === MATRYOSHKA_PROGRAM;
   return (
     <div className="pa-step">
       <h2 id={titleId} ref={titleRef} tabIndex={-1}>
@@ -576,11 +597,27 @@ function StepProgram({ titleId, titleRef, form, errors, onChange }) {
         fieldId="pa-field-program"
         options={PROGRAM_OPTIONS}
         value={form.program}
-        onChange={(value) => onChange('program', value)}
+        onChange={onProgramChange}
         labelId={titleId}
         errorId={errors.program ? 'pa-error-program' : undefined}
       />
       <FieldError id="pa-error-program" message={errors.program} />
+
+      {matryoshka ? (
+        <div className="pa-branch">
+          <h3 id={lessonLabelId}>수업 시간을 골라 주세요.</h3>
+          <ChoiceList
+            name="lesson"
+            fieldId="pa-field-lesson"
+            options={LESSON_OPTIONS}
+            value={form.lesson}
+            onChange={(value) => onChange('lesson', value)}
+            labelId={lessonLabelId}
+            errorId={errors.lesson ? 'pa-error-lesson' : undefined}
+          />
+          <FieldError id="pa-error-lesson" message={errors.lesson} />
+        </div>
+      ) : null}
 
       <h3 id={groupLabelId}>어떤 모임에서 진행하시나요?</h3>
       <ChoiceList

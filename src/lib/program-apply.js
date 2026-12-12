@@ -3,9 +3,16 @@ import { PREFERRED_PERIODS, normalizePreferredDates } from '@/lib/program-closed
 
 export const TOTAL_STEPS = 4;
 
+export const MATRYOSHKA_PROGRAM = '나만의 마트료시카';
+
+export const LESSON_OPTIONS = [
+  { value: '120', label: '120분 수업' },
+  { value: '180', label: '180분 수업' },
+];
+
 export const PROGRAM_OPTIONS = [
   {
-    value: '나만의 마트료시카',
+    value: MATRYOSHKA_PROGRAM,
     detail: '러시아 · 아트 및 공예',
   },
   {
@@ -39,6 +46,7 @@ export const VENUE_OPTIONS = [
 
 export const EMPTY_APPLICATION = {
   program: '',
+  lesson: '',
   groupType: '',
   headcount: '',
   ageGroups: [],
@@ -56,7 +64,7 @@ export const EMPTY_APPLICATION = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const STEP_KEYS = {
-  1: ['program', 'groupType'],
+  1: ['program', 'lesson', 'groupType'],
   2: ['headcount', 'ageGroups', 'region', 'venue', 'preferredDate'],
   3: ['organization', 'name', 'phone', 'email', 'note', 'privacy'],
 };
@@ -68,10 +76,16 @@ function cleanText(value, max) {
     .slice(0, max);
 }
 
-export function programLabel(value) {
+export function lessonLabel(value) {
+  return LESSON_OPTIONS.find((item) => item.value === value)?.label ?? '';
+}
+
+export function programLabel(value, lesson) {
   const found = PROGRAM_OPTIONS.find((item) => item.value === value);
   if (!found) return '';
-  return found.detail ? `${found.value} · ${found.detail}` : found.value;
+  const base = found.detail ? `${found.value} · ${found.detail}` : found.value;
+  const length = value === MATRYOSHKA_PROGRAM ? lessonLabel(lesson) : '';
+  return length ? `${base} · ${length}` : base;
 }
 
 export const MATRYOSHKA_UNIT_PRICE = 35000;
@@ -139,7 +153,7 @@ export function resolveIssuedOn(input) {
 export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
   const quote = buildQuote(value);
   const organization = value.organization || '미입력';
-  const program = programLabel(value.program) || value.program;
+  const program = programLabel(value.program, value.lesson) || value.program;
   const preferred = formatPreferredDates(value.preferredDate);
   const ages = value.ageGroups.join(', ');
   const note = value.note || '없음';
@@ -184,10 +198,11 @@ export function buildQuote(form) {
   const headcount = /^\d+$/.test(String(form.headcount ?? '')) ? Number(form.headcount) : null;
   const lines = [];
 
-  if (form.program === '나만의 마트료시카' && headcount !== null) {
+  if (form.program === MATRYOSHKA_PROGRAM && headcount !== null) {
+    const length = lessonLabel(form.lesson);
     lines.push({
       id: 'program',
-      title: '나만의 마트료시카',
+      title: length ? `${MATRYOSHKA_PROGRAM} · ${length}` : MATRYOSHKA_PROGRAM,
       detail: `${formatKrw(MATRYOSHKA_UNIT_PRICE)} × ${headcount}명`,
       amount: MATRYOSHKA_UNIT_PRICE * headcount,
     });
@@ -273,6 +288,14 @@ export function validateApplication(input) {
     errors.program = '프로그램을 선택해 주세요.';
   }
 
+  let lesson = '';
+  if (program === MATRYOSHKA_PROGRAM) {
+    lesson = cleanText(source.lesson, 8);
+    if (!LESSON_OPTIONS.some((item) => item.value === lesson)) {
+      errors.lesson = '수업 시간을 선택해 주세요.';
+    }
+  }
+
   const groupType = cleanText(source.groupType, 80);
   if (!GROUP_OPTIONS.includes(groupType)) {
     errors.groupType = '모임을 선택해 주세요.';
@@ -335,6 +358,7 @@ export function validateApplication(input) {
     errors,
     value: {
       program,
+      lesson,
       groupType,
       headcount,
       ageGroups,
