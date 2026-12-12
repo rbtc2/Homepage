@@ -472,6 +472,10 @@ async function submitApplication() {
           ) : null}
 
           <footer className="pa__foot">
+            {step === TOTAL_STEPS && !submitted ? (
+              <p className="pa-reassure">이 단계에서는 견적과 가능 일정만 안내드립니다.</p>
+            ) : null}
+            <div className="pa__foot-row">
             {step > 1 ? (
               <button type="button" className="pa-btn" onClick={goBack} disabled={pdfPending || applying}>
                 이전
@@ -504,8 +508,9 @@ async function submitApplication() {
                     ? '신청하는 중'
                     : submitted
                       ? '신청 완료'
-                      : '최종 신청하기'}
+                      : '견적 안내 받기'}
               </button>
+            </div>
             </div>
           </footer>
         </form>
@@ -788,7 +793,7 @@ function StepContact({ titleId, titleRef, form, errors, onChange }) {
           <span>[필수] 개인정보 수집 및 이용에 동의합니다</span>
         </label>
         <p className="pa-help">
-          성함, 연락처, 이메일과 신청 내용은 견적 안내와 일정 협의를 위해 사용합니다.
+          성함, 연락처, 이메일과 신청 내용은 견적 안내와 일정 협의를 위해 사용합니다. 예약과 결제는 안내를 받으신 뒤 진행을 정하시면 이루어집니다.
         </p>
         <FieldError id="pa-error-privacy" message={errors.privacy} />
       </div>
