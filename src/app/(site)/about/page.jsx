@@ -11,7 +11,6 @@ export default function AboutPage() {
       <div className="ao-b-stage">
         <section className="ao-b-panel" aria-labelledby="ao-b-slogan">
           <div className="ao-b-sticky">
-            <p className="ao-b-org">국제인권연대 월드라이츠</p>
             <h1 id="ao-b-slogan" lang="en" translate="no">
               Beyond
               <br />
