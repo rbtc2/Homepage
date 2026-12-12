@@ -655,6 +655,55 @@
   text-decoration: none;
 }
 
+.date-cal__picks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.date-cal__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.date-cal__pick-date {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.date-cal__periods {
+  display: flex;
+  gap: 4px;
+}
+
+.date-cal__period {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.date-cal__period--on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
 .date-cal__month-btn {
   align-self: flex-start;
 }

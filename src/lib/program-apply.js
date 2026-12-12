@@ -1,5 +1,5 @@
 import { isKnownRegion } from '@/lib/kr-regions.mjs';
-import { normalizePreferredDates } from '@/lib/program-closed-slots.mjs';
+import { PREFERRED_PERIODS, normalizePreferredDates } from '@/lib/program-closed-slots.mjs';
 
 export const TOTAL_STEPS = 4;
 
@@ -251,7 +251,17 @@ export function formatPreferredDate(iso) {
 export function formatPreferredDates(dates) {
   const list = Array.isArray(dates) ? dates : dates ? [dates] : [];
   if (list.length === 0) return '미정';
-  return list.map((iso) => formatPreferredDate(iso)).join(', ');
+  return list
+    .map((item) => {
+      const iso = typeof item === 'string' ? item : item?.date;
+      const periods = typeof item === 'string' ? [] : item?.periods;
+      const labels = PREFERRED_PERIODS.filter((period) => periods?.includes(period.id)).map(
+        (period) => period.label
+      );
+      const day = formatPreferredDate(iso);
+      return labels.length > 0 ? `${day} ${labels.join('·')}` : day;
+    })
+    .join(', ');
 }
 
 export function validateApplication(input) {

@@ -19,6 +19,7 @@ import { buildJpegPdf, dataUrlToBytes } from '@/lib/quote-pdf';
 import {
   CLOSED_DATE_MESSAGE,
   preferredDateBlock,
+  preferredDateIso,
   readCalendarRules,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
@@ -134,7 +135,7 @@ function ProgramApplyModal({ onClose }) {
           const dates = Array.isArray(prev.preferredDate) ? prev.preferredDate : [];
           if (dates.length === 0) return prev;
           const today = seoulTodayIso();
-          const kept = dates.filter((date) => !preferredDateBlock(date, nextSlots, today));
+          const kept = dates.filter((entry) => !preferredDateBlock(preferredDateIso(entry), nextSlots, today));
           if (kept.length === dates.length) return prev;
           return { ...prev, preferredDate: kept };
         });
@@ -216,7 +217,7 @@ function ProgramApplyModal({ onClose }) {
     const dates = Array.isArray(form.preferredDate) ? form.preferredDate : [];
     if (dates.length === 0) return '';
     if (slotStatus !== 'ready') return '일정을 확인하지 못했습니다. 날짜 없이 진행하거나 다시 시도해 주세요.';
-    if (dates.some((date) => preferredDateBlock(date, slots, seoulTodayIso()))) return CLOSED_DATE_MESSAGE;
+    if (dates.some((entry) => preferredDateBlock(preferredDateIso(entry), slots, seoulTodayIso()))) return CLOSED_DATE_MESSAGE;
     return '';
   }
 
@@ -299,7 +300,7 @@ async function submitApplication() {
               setForm((prev) => ({
                 ...prev,
                 preferredDate: (Array.isArray(prev.preferredDate) ? prev.preferredDate : []).filter(
-                  (date) => !preferredDateBlock(date, nextSlots, today)
+                  (entry) => !preferredDateBlock(preferredDateIso(entry), nextSlots, today)
                 ),
               }));
             })

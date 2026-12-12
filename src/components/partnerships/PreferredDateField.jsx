@@ -5,13 +5,25 @@ import { MonthBoard } from '@/components/calendar/MonthBoard';
 import { formatPreferredDate } from '@/lib/program-apply';
 import {
   MAX_PREFERRED_DATES,
+  PREFERRED_PERIODS,
   isBeforeMonth,
   isBeyondOpenThrough,
   monthValue,
   preferredDateBlock,
+  preferredDateIso,
   seoulTodayIso,
   shiftYearMonth,
 } from '@/lib/program-closed-slots.mjs';
+
+function asEntries(value) {
+  const list = Array.isArray(value) ? value : value ? [value] : [];
+  return list.flatMap((item) => {
+    const date = preferredDateIso(item);
+    if (!date) return [];
+    const periods = PREFERRED_PERIODS.map((period) => period.id).filter((id) => item?.periods?.includes(id));
+    return [{ date, periods }];
+  });
+}
 
 export function PreferredDateField({ value, onChange, slotStatus, slots, invalid }) {
   const labelId = useId();
@@ -20,7 +32,7 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
     const [year, month] = today.split('-').map(Number);
     return { year, month };
   });
-  const selected = Array.isArray(value) ? value : value ? [value] : [];
+  const selected = asEntries(value);
   const full = selected.length >= MAX_PREFERRED_DATES;
   const ready = slotStatus === 'ready';
   const openThrough = ready ? slots?.openThrough : null;
@@ -84,7 +96,7 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
           const day = Number(iso.slice(8, 10));
           const past = iso < today;
           const closed = ready && preferredDateBlock(iso, slots, today) === 'closed';
-          const picked = selected.includes(iso);
+          const picked = selected.some((item) => item.date === iso);
           const disabled = !ready || past || closed || (full && !picked);
           return (
             <button
@@ -95,11 +107,11 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
               disabled={disabled}
               onClick={() => {
                 if (picked) {
-                  onChange(selected.filter((item) => item !== iso));
+                  onChange(selected.filter((item) => item.date !== iso));
                   return;
                 }
                 if (full) return;
-                onChange([...selected, iso].sort());
+                onChange([...selected, { date: iso, periods: [] }].sort((left, right) => left.date.localeCompare(right.date)));
               }}
             >
               {day}
@@ -115,12 +127,44 @@ export function PreferredDateField({ value, onChange, slotStatus, slots, invalid
           : null}
         {slotStatus === 'ready'
           ? `일정이 미정인 경우 선택하지 않아도 됩니다. 최대 ${MAX_PREFERRED_DATES}개까지 고를 수 있습니다.${
-              selected.length > 0
-                ? ` 선택한 날 ${selected.length}개: ${selected.map((iso) => formatPreferredDate(iso)).join(', ')}.`
-                : ''
-            }${full ? ' 다른 날을 고르려면 선택한 날을 다시 눌러 해제해 주세요.' : ''}`
+              full ? ' 다른 날을 고르려면 선택한 날을 다시 눌러 해제해 주세요.' : ''
+            }`
           : null}
       </p>
+      {selected.length > 0 ? (
+        <ul className="date-cal__picks">
+          {selected.map((item) => (
+            <li key={item.date} className="date-cal__pick">
+              <span className="date-cal__pick-date">{formatPreferredDate(item.date)}</span>
+              <div className="date-cal__periods" role="group" aria-label={`${formatPreferredDate(item.date)} 시간대`}>
+                {PREFERRED_PERIODS.map((period) => {
+                  const pressed = item.periods.includes(period.id);
+                  return (
+                    <button
+                      key={period.id}
+                      type="button"
+                      className={`date-cal__period${pressed ? ' date-cal__period--on' : ''}`}
+                      aria-pressed={pressed}
+                      onClick={() => {
+                        const periods = pressed
+                          ? item.periods.filter((id) => id !== period.id)
+                          : PREFERRED_PERIODS.map((entry) => entry.id).filter(
+                              (id) => id === period.id || item.periods.includes(id)
+                            );
+                        onChange(
+                          selected.map((entry) => (entry.date === item.date ? { ...entry, periods } : entry))
+                        );
+                      }}
+                    >
+                      {period.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

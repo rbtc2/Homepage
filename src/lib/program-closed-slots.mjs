@@ -4,6 +4,12 @@ export const CLOSED_DATE_MESSAGE = '선택할 수 없는 희망 진행일입니�
 
 export const MAX_PREFERRED_DATES = 10;
 
+export const PREFERRED_PERIODS = [
+  { id: 'morning', label: '오전' },
+  { id: 'afternoon', label: '오후' },
+  { id: 'evening', label: '저녁' },
+];
+
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_RE = /^\d{4}-\d{2}$/;
 
@@ -73,6 +79,17 @@ export function preferredDateBlock(value, slots, todayIso) {
   return null;
 }
 
+export function preferredDateIso(entry) {
+  if (typeof entry === 'string') return entry;
+  if (entry && typeof entry.date === 'string') return entry.date;
+  return '';
+}
+
+function normalizePeriods(periods) {
+  if (!Array.isArray(periods)) return [];
+  return PREFERRED_PERIODS.map((item) => item.id).filter((id) => periods.includes(id));
+}
+
 export function normalizePreferredDates(input) {
   if (input == null || input === '') return { ok: true, dates: [] };
   const raw = Array.isArray(input) ? input : typeof input === 'string' ? [input] : null;
@@ -80,20 +97,26 @@ export function normalizePreferredDates(input) {
   if (raw.length > MAX_PREFERRED_DATES) {
     return { ok: false, error: '희망 진행일은 10개까지 선택할 수 있습니다.' };
   }
-  const dates = [];
+  const byDate = new Map();
   for (const item of raw) {
-    if (typeof item !== 'string' || !isRealIsoDate(item)) {
+    const date = preferredDateIso(item);
+    if (!isRealIsoDate(date)) {
       return { ok: false, error: '희망 진행일을 다시 선택해 주세요.' };
     }
-    if (!dates.includes(item)) dates.push(item);
+    const periods = normalizePeriods(typeof item === 'string' ? [] : item.periods);
+    const current = byDate.get(date) ?? [];
+    byDate.set(date, normalizePeriods([...current, ...periods]));
   }
-  dates.sort();
+  const dates = [...byDate.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([date, periods]) => ({ date, periods }));
   return { ok: true, dates };
 }
 
-export function preferredDatesBlock(dates, slots, todayIso) {
-  for (const date of dates) {
-    const block = preferredDateBlock(date, slots, todayIso);
+export function preferredDatesBlock(entries, slots, todayIso) {
+  const list = Array.isArray(entries) ? entries : [];
+  for (const entry of list) {
+    const block = preferredDateBlock(preferredDateIso(entry), slots, todayIso);
     if (block) return block;
   }
   return null;

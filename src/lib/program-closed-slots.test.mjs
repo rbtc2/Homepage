@@ -6,6 +6,7 @@ import {
   isRealMonth,
   isBeforeMonth,
   isBeyondOpenThrough,
+  PREFERRED_PERIODS,
   normalizePreferredDates,
   preferredDateBlock,
   preferredDatesBlock,
@@ -44,13 +45,38 @@ test('dates after the open-through month are closed', () => {
 
 test('preferred dates allow up to ten unique days', () => {
   const ten = Array.from({ length: 10 }, (_, index) => `2027-01-${String(index + 1).padStart(2, '0')}`);
-  assert.deepEqual(normalizePreferredDates(ten).dates, ten);
+  const asEntries = (dates) => dates.map((date) => ({ date, periods: [] }));
+  assert.deepEqual(normalizePreferredDates(ten).dates, asEntries(ten));
   assert.equal(normalizePreferredDates([...ten, '2027-01-11']).ok, false);
-  assert.deepEqual(normalizePreferredDates(['2027-01-02', '2027-01-02']).dates, ['2027-01-02']);
-  assert.equal(normalizePreferredDates('2027-01-03').dates[0], '2027-01-03');
+  assert.deepEqual(normalizePreferredDates(['2027-01-02', '2027-01-02']).dates, asEntries(['2027-01-02']));
+  assert.deepEqual(normalizePreferredDates('2027-01-03').dates[0], { date: '2027-01-03', periods: [] });
   assert.equal(normalizePreferredDates(['2027-02-31']).ok, false);
   assert.equal(preferredDatesBlock(['2027-03-31', '2027-04-01'], { dates: [], months: [], openThrough: '2027-03' }, '2026-12-10'), 'closed');
   assert.equal(preferredDatesBlock(['2027-03-31'], { dates: [], months: [], openThrough: '2027-03' }, '2026-12-10'), null);
+});
+
+test('each preferred date keeps morning, afternoon, and evening in that order', () => {
+  const result = normalizePreferredDates([
+    { date: '2027-01-03', periods: ['evening', 'morning', 'night'] },
+    { date: '2027-01-03', periods: ['afternoon'] },
+    { date: '2027-01-01', periods: [] },
+  ]);
+  assert.deepEqual(result.dates, [
+    { date: '2027-01-01', periods: [] },
+    { date: '2027-01-03', periods: ['morning', 'afternoon', 'evening'] },
+  ]);
+  assert.deepEqual(
+    PREFERRED_PERIODS.map((item) => item.label),
+    ['오전', '오후', '저녁']
+  );
+  assert.equal(
+    preferredDatesBlock(
+      [{ date: '2027-04-01', periods: ['morning'] }],
+      { dates: [], months: [], openThrough: '2027-03' },
+      '2026-12-10'
+    ),
+    'closed'
+  );
 });
 
 test('month navigation crosses the year boundary', () => {
