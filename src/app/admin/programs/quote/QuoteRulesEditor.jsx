@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { regionSidos } from '@/lib/kr-regions.mjs';
 import {
   LESSON_PRICE_OPTIONS,
@@ -36,6 +36,39 @@ function lessonPreview(tier) {
   const price = moneyText(tier.unitPrice);
   if (!price) return '단가를 입력해 주세요.';
   return `참여 인원 × ${price}`;
+}
+
+function lessonSummary(tiers) {
+  if (!tiers?.length) return '구간을 입력해 주세요.';
+  const preview = lessonPreview(tiers[0]);
+  if (tiers.length === 1) return preview;
+  return `${tiers.length}개 구간 · ${preview}`;
+}
+
+function lessonNeedsInput(tiers) {
+  return tiers.some((tier) => !tier.min || !tier.unitPrice || (tier.noteOn && !String(tier.note ?? '').trim()));
+}
+
+function transportSummary(transport) {
+  const ready = transport.areas.filter((area) => area.sido && area.amount).length;
+  const fallback = moneyText(transport.fallbackAmount);
+  if (!ready && !fallback) return '금액을 입력해 주세요.';
+  return `지역 ${ready}곳 · 이외 ${fallback || '금액 없음'}`;
+}
+
+function venueSummary(venue) {
+  const ceiling = venueCeiling(venue.tiers);
+  if (!ceiling) return '인원을 입력해 주세요.';
+  const next = venue.beyond?.mode === 'rate' ? '단가 적용' : '입력 제한';
+  return `${krw.format(ceiling)}명까지 · 그 다음은 ${next}`;
+}
+
+function stepForError(message) {
+  if (message.includes('180')) return '180';
+  if (message.includes('120')) return '120';
+  if (message.includes('교통') || message.includes('이외 지역')) return 'transport';
+  if (message.includes('대관') || message.includes('넘는 인원')) return 'venue';
+  return null;
 }
 
 function nextBandHint(tiers) {
@@ -309,17 +342,40 @@ function VenueBeyond({ tiers, beyond, disabled, onChange }) {
   );
 }
 
+function FlowNode({ kicker, title, detail, pressed, warn, changed, onClick }) {
+  return (
+    <button
+      type="button"
+      className={`quote-flow__node${pressed ? ' is-on' : ''}${warn ? ' is-warn' : ''}`}
+      aria-pressed={pressed}
+      onClick={onClick}
+    >
+      <span>{kicker}</span>
+      <strong>{title}</strong>
+      <small>{detail}</small>
+      {changed ? <em>수정됨</em> : null}
+    </button>
+  );
+}
+
 export default function QuoteRulesEditor({ initial }) {
   const starting = initial ? quoteRulesDraft(initial.editorRules ?? initial.rules) : null;
   const [draft, setDraft] = useState(starting);
   const [baseline, setBaseline] = useState(starting);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [step, setStep] = useState(null);
+  const panelRef = useRef(null);
   const [notice, setNotice] = useState(() => (
     initial?.editorRules
       ? '단가가 비어 있는 구간은 저장하기 전까지 기본 금액으로 계산됩니다.'
       : ''
   ));
+
+  useEffect(() => {
+    if (!step) return;
+    panelRef.current?.querySelector('h2')?.focus();
+  }, [step]);
 
   if (!draft) {
     return (
@@ -390,6 +446,8 @@ export default function QuoteRulesEditor({ initial }) {
     if (!prepared.ok) {
       setNotice('');
       setError(prepared.error);
+      const nextStep = stepForError(prepared.error);
+      if (nextStep) setStep(nextStep);
       return;
     }
     setPending(true);
@@ -417,7 +475,7 @@ export default function QuoteRulesEditor({ initial }) {
       <header className="adm-main__hd">
         <h1 className="adm-main__title">견적 규칙</h1>
         <p className="adm-main__sub">
-          신청자가 고르는 수업, 지역, 장소에 따라 견적에 더해지는 금액을 정합니다.
+          단계를 누르면 그 금액만 열립니다. 저장은 아래에서 한 번에 됩니다.
         </p>
       </header>
 
@@ -433,31 +491,84 @@ export default function QuoteRulesEditor({ initial }) {
         <p className="adm-settings__feedback adm-settings__feedback--ok" role="status">{notice}</p>
       ) : null}
 
-      <section className="adm-settings__card">
-        <div className="adm-settings__card-hd">
-          <h2 className="adm-settings__card-title">수업 단가</h2>
-          <p className="adm-settings__card-desc">
-            120분과 180분 단가를 각각 확인합니다. 끝 인원은 포함되고, 비우면 그 수부터 끝까지입니다.
-          </p>
+      <div className="quote-flow" role="group" aria-label="견적 단계">
+        <p className="quote-flow__stem">수업 시간에 따라 갈라진 뒤, 교통비와 대관이 견적에 더해집니다.</p>
+        <div className="quote-flow__split">
+          <FlowNode
+            kicker="1"
+            title="120분 수업"
+            detail={lessonSummary(draft.lessons['120'])}
+            warn={lessonNeedsInput(draft.lessons['120'])}
+            changed={JSON.stringify(draft.lessons['120']) !== JSON.stringify(baseline.lessons['120'])}
+            pressed={step === '120'}
+            onClick={() => setStep((current) => (current === '120' ? null : '120'))}
+          />
+          <FlowNode
+            kicker="1"
+            title="180분 수업"
+            detail={lessonSummary(draft.lessons['180'])}
+            warn={lessonNeedsInput(draft.lessons['180'])}
+            changed={JSON.stringify(draft.lessons['180']) !== JSON.stringify(baseline.lessons['180'])}
+            pressed={step === '180'}
+            onClick={() => setStep((current) => (current === '180' ? null : '180'))}
+          />
         </div>
-        <div className="adm-settings__card-bd">
-          <div className="quote-rules__lessons">
-            {LESSON_PRICE_OPTIONS.map((lesson) => (
-              <LessonBands
-                key={lesson.id}
-                lesson={lesson}
-                tiers={draft.lessons[lesson.id]}
-                disabled={pending}
-                onChange={(tiers) => updateLesson(lesson.id, tiers)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        <div className="quote-flow__line" aria-hidden="true" />
+        <FlowNode
+          kicker="2"
+          title="지역 교통비"
+          detail={transportSummary(draft.transport)}
+          warn={draft.transport.areas.some((area) => !area.sido || !area.amount) || !draft.transport.fallbackAmount}
+          changed={JSON.stringify(draft.transport) !== JSON.stringify(baseline.transport)}
+          pressed={step === 'transport'}
+          onClick={() => setStep((current) => (current === 'transport' ? null : 'transport'))}
+        />
+        <div className="quote-flow__line" aria-hidden="true" />
+        <FlowNode
+          kicker="3"
+          title="장소 대관"
+          detail={venueSummary(draft.venueBooking)}
+          warn={
+            draft.venueBooking.tiers.some((tier) => !tier.max || !tier.unitPrice || (tier.noteOn && !String(tier.note ?? '').trim()))
+            || (draft.venueBooking.beyond?.mode === 'rate' && (!draft.venueBooking.beyond.unitPrice || (draft.venueBooking.beyond.noteOn && !String(draft.venueBooking.beyond.note ?? '').trim())))
+          }
+          changed={JSON.stringify(draft.venueBooking) !== JSON.stringify(baseline.venueBooking)}
+          pressed={step === 'venue'}
+          onClick={() => setStep((current) => (current === 'venue' ? null : 'venue'))}
+        />
+        <div className="quote-flow__line" aria-hidden="true" />
+        <p className="quote-flow__sum">견적 합계</p>
+      </div>
 
-      <section className="adm-settings__card">
+      {step ? null : (
+        <p className="quote-flow__hint">단계를 누르면 수정 칸이 열립니다.</p>
+      )}
+
+      {step === '120' || step === '180' ? (
+        <section className="adm-settings__card" ref={panelRef} aria-labelledby="quote-step-title">
+          <div className="adm-settings__card-hd">
+            <h2 className="adm-settings__card-title" id="quote-step-title" tabIndex={-1}>
+              {step === '120' ? '120분 수업' : '180분 수업'}
+            </h2>
+            <p className="adm-settings__card-desc">
+              끝 인원은 포함되고, 비우면 그 수부터 끝까지입니다.
+            </p>
+          </div>
+          <div className="adm-settings__card-bd">
+            <LessonBands
+              lesson={LESSON_PRICE_OPTIONS.find((lesson) => lesson.id === step)}
+              tiers={draft.lessons[step]}
+              disabled={pending}
+              onChange={(tiers) => updateLesson(step, tiers)}
+            />
+          </div>
+        </section>
+      ) : null}
+
+      {step === 'transport' ? (
+      <section className="adm-settings__card" ref={panelRef} aria-labelledby="quote-step-title">
         <div className="adm-settings__card-hd">
-          <h2 className="adm-settings__card-title">지역 교통비</h2>
+          <h2 className="adm-settings__card-title" id="quote-step-title" tabIndex={-1}>지역 교통비</h2>
           <p className="adm-settings__card-desc">
             고른 시·도의 교통비가 견적에 한 번 더해집니다. 인원수와는 따로입니다.
           </p>
@@ -567,10 +678,12 @@ export default function QuoteRulesEditor({ initial }) {
           </RuleCard>
         </div>
       </section>
+      ) : null}
 
-      <section className="adm-settings__card">
+      {step === 'venue' ? (
+      <section className="adm-settings__card" ref={panelRef} aria-labelledby="quote-step-title">
         <div className="adm-settings__card-hd">
-          <h2 className="adm-settings__card-title">장소 대관</h2>
+          <h2 className="adm-settings__card-title" id="quote-step-title" tabIndex={-1}>장소 대관</h2>
           <p className="adm-settings__card-desc">
             월드라이츠가 장소를 예약할 때의 단가입니다. 견적 내용은 참여 인원 × 단가입니다. 그 외 장소는 추가 비용이 없습니다.
           </p>
@@ -677,6 +790,7 @@ export default function QuoteRulesEditor({ initial }) {
           />
         </div>
       </section>
+      ) : null}
 
       <div className="closed-board__bar">
         <p>{dirty ? '저장하지 않은 변경이 있습니다.' : '저장하면 다음 신청 견적에 반영됩니다.'}</p>
