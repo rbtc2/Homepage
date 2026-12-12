@@ -1179,115 +1179,265 @@
 .quote-rules {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
+}
+
+.quote-rules__lessons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .quote-rules__lesson {
-  margin: 0;
-  padding: 0;
-  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   min-width: 0;
 }
 
-.quote-rules__lesson legend {
-  margin-bottom: 10px;
-  font-size: 0.9375rem;
+.quote-rules__lesson h3 {
+  margin: 0;
+  font-size: 0.875rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.quote-rules ul {
+.quote-rules__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.quote-rules__band,
-.quote-rules__areas li,
-.quote-rules__venues li {
+.quote-rules__rule {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin: 0 0 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--canvas);
   border-radius: 8px;
-  background: #fff;
 }
 
-.quote-rules label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.quote-rules__rule--warn {
+  box-shadow: inset 0 0 0 1px rgba(180, 35, 24, 0.35);
+}
+
+.quote-rules__rule-hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.quote-rules__rule-hd strong,
+.quote-rules__rule-hd small,
+.quote-rules__rule-hd em {
+  display: block;
+}
+
+.quote-rules__rule-hd strong {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+}
+
+.quote-rules__rule-hd small,
+.quote-rules__rule-hd em {
+  margin-top: 0.15rem;
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 1.45;
   color: var(--muted);
-  font-size: 0.8125rem;
+}
+
+.quote-rules__rule-hd em {
+  color: var(--ink);
+}
+
+.quote-rules__rule-hd .is-warn,
+.quote-rules__note--missing {
+  color: #b42318;
+}
+
+.quote-rules__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.quote-rules__fields--area {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.quote-rules__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.quote-rules__field > span:first-child {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.quote-rules__control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.quote-rules__control span {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .quote-rules input,
 .quote-rules select {
-  width: 6.5rem;
-  padding: 8px 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 8px;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 0.875rem;
 }
 
-.quote-rules select {
-  width: 12.5rem;
+.quote-rules__field--missing input,
+.quote-rules__field--missing select,
+.quote-rules__note--missing {
+  box-shadow: inset 0 0 0 1.5px #b42318;
 }
 
-.quote-rules__manual {
-  color: var(--ink);
-}
-
-.quote-rules__manual input {
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-}
-
-.quote-rules__note {
-  width: min(18rem, 100%);
-}
-
-.quote-rules__fallback {
-  margin-top: 4px;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.quote-rules__add,
-.quote-rules__band button,
-.quote-rules__areas button,
-.quote-rules__venues button {
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink);
+.quote-rules__toggle,
+.quote-rules__add {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  color: inherit;
   font: inherit;
-  font-size: 0.8125rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .quote-rules__add {
-  align-self: flex-start;
+  background: var(--canvas);
   border-color: transparent;
-  background: transparent;
-  color: #124fa6;
-  font-weight: 700;
 }
 
-.quote-rules__band button,
-.quote-rules__areas button,
-.quote-rules__venues button {
-  margin-left: auto;
+.quote-rules__toggle strong,
+.quote-rules__toggle small,
+.quote-rules__add strong,
+.quote-rules__add small {
+  display: block;
 }
 
-.quote-rules button:disabled {
+.quote-rules__toggle strong,
+.quote-rules__add strong {
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+}
+
+.quote-rules__toggle small,
+.quote-rules__add small {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.quote-rules__toggle--on {
+  background: rgba(18, 79, 166, 0.08);
+  border-color: rgba(18, 79, 166, 0.18);
+}
+
+.quote-rules__switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: #c5ced8;
+}
+
+.quote-rules__switch::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.quote-rules__toggle--on .quote-rules__switch {
+  background: var(--brand);
+}
+
+.quote-rules__toggle--on .quote-rules__switch::after {
+  left: 1.05rem;
+}
+
+.quote-rules__note {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.quote-rules__remove {
+  flex: none;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.quote-rules__remove:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.quote-rules__aside {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.quote-rules button:disabled,
+.quote-rules input:disabled,
+.quote-rules select:disabled {
   cursor: default;
-  opacity: 0.45;
+  opacity: 0.6;
+}
+
+@media (max-width: 960px) {
+  .quote-rules__lessons,
+  .quote-rules__fields,
+  .quote-rules__fields--area {
+    grid-template-columns: 1fr;
+  }
 }
