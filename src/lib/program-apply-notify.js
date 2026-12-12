@@ -1,7 +1,6 @@
 import nodemailer from 'nodemailer';
 import {
   buildApplicationRecord,
-  buildReplyChannelRecord,
   formatSeoulStamp,
   quoteAttachmentName,
   resolveIssuedOn,
@@ -10,6 +9,10 @@ import {
 const MAX_QUOTE_PDF_BYTES = 3_500_000;
 
 const NOTIFY_EMAIL = 'official@worldrights.or.kr';
+
+export function ensureNotifyConfig() {
+  return readNotifyConfig();
+}
 
 function readNotifyConfig() {
   const smtpHost = process.env.SMTP_HOST?.trim() ?? '';
@@ -85,26 +88,6 @@ export async function deliverApplication(value, issuedOnInput, quotePdf, rules) 
     await sendApplicationMail(config, record, value.email, quotePdf, quoteAttachmentName(issuedOn));
   } catch (error) {
     console.error('program apply mail failed', error?.code || 'error');
-    const deliveryError = new Error('delivery');
-    deliveryError.code = 'delivery';
-    throw deliveryError;
-  }
-}
-
-export async function deliverReplyChannel(value) {
-  const config = readNotifyConfig();
-  const record = buildReplyChannelRecord(value);
-
-  try {
-    await createTransport(config).sendMail({
-      from: { name: '월드라이츠', address: config.smtpFrom },
-      to: NOTIFY_EMAIL,
-      replyTo: value.email,
-      subject: record.subject,
-      text: record.text,
-    });
-  } catch (error) {
-    console.error('program reply channel mail failed', error?.code || 'error');
     const deliveryError = new Error('delivery');
     deliveryError.code = 'delivery';
     throw deliveryError;

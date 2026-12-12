@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import { deliverApplication, readQuotePdf } from '@/lib/program-apply-notify';
+import { after, NextResponse } from 'next/server';
+import { deliverApplication, ensureNotifyConfig, readQuotePdf } from '@/lib/program-apply-notify';
 import { validateApplication } from '@/lib/program-apply';
 import {
   CLOSED_DATE_MESSAGE,
@@ -75,7 +75,7 @@ export async function POST(request) {
   }
 
   try {
-    await deliverApplication(value, body?.issuedOn, quotePdf, rules);
+    ensureNotifyConfig();
   } catch (error) {
     console.error(
       error?.code === 'config' ? 'program apply is not configured' : 'program apply failed'
@@ -85,6 +85,15 @@ export async function POST(request) {
       { status: 500 }
     );
   }
+
+  const issuedOn = body?.issuedOn;
+  after(async () => {
+    try {
+      await deliverApplication(value, issuedOn, quotePdf, rules);
+    } catch (error) {
+      console.error('program apply mail failed', error?.code || 'error');
+    }
+  });
 
   return NextResponse.json({ ok: true });
 }

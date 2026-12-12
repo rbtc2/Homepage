@@ -391,54 +391,6 @@ export function validateApplication(input) {
   };
 }
 
-export const REPLY_CHANNELS = [
-  { id: 'phone', label: '전화' },
-  { id: 'email', label: '메일' },
-];
-
-export function validateReplyChannel(input) {
-  const source = input && typeof input === 'object' ? input : {};
-  const errors = {};
-  const name = cleanText(source.name, 40);
-  if (!name) errors.name = '신청자 성함을 입력해 주세요.';
-
-  const phone = cleanText(source.phone, 20);
-  if (!/^0\d{8,10}$/.test(phone.replace(/\D/g, ''))) {
-    errors.phone = '연락처를 정확히 입력해 주세요.';
-  }
-
-  const email = cleanText(source.email, 120);
-  if (!EMAIL_RE.test(email)) errors.email = '이메일 주소를 정확히 입력해 주세요.';
-
-  const channel = REPLY_CHANNELS.find((item) => item.id === source.channel);
-  if (!channel) errors.channel = '안내 방법을 선택해 주세요.';
-
-  return {
-    errors,
-    value: {
-      name,
-      phone,
-      email,
-      channel: channel?.id ?? '',
-      label: channel?.label ?? '',
-    },
-  };
-}
-
-export function buildReplyChannelRecord(value) {
-  return {
-    subject: `[프로그램 신청] 안내 방법 · ${value.label} · ${value.name}`.slice(0, 120),
-    text: [
-      '프로그램 신청 안내 방법이 선택되었습니다.',
-      '',
-      `담당자: ${value.name}`,
-      `연락처: ${value.phone}`,
-      `이메일: ${value.email}`,
-      `안내 방법: ${value.label}`,
-    ].join('\n'),
-  };
-}
-
 export function validateStep(step, input) {
   const { errors } = validateApplication(input);
   const stepErrors = {};

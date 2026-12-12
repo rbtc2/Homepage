@@ -9,7 +9,6 @@ import {
   LESSON_OPTIONS,
   MATRYOSHKA_PROGRAM,
   PROGRAM_OPTIONS,
-  REPLY_CHANNELS,
   TOTAL_STEPS,
   VENUE_OPTIONS,
   buildQuote,
@@ -110,9 +109,6 @@ function ProgramApplyModal({ onClose }) {
   const [pdfError, setPdfError] = useState('');
   const [submitState, setSubmitState] = useState('idle');
   const [submitError, setSubmitError] = useState('');
-  const [channel, setChannel] = useState('');
-  const [channelState, setChannelState] = useState('idle');
-  const channelLock = useRef(false);
   const [slotStatus, setSlotStatus] = useState('loading');
   const [slots, setSlots] = useState({ dates: [], months: [] });
   const [quoteStatus, setQuoteStatus] = useState('loading');
@@ -129,7 +125,7 @@ function ProgramApplyModal({ onClose }) {
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
     bodyRef.current?.scrollTo({ top: 0 });
-  }, [step, submitState]);
+  }, [step]);
 
   useEffect(() => {
     let cancelled = false;
@@ -361,41 +357,6 @@ async function submitApplication() {
     }
   }
 
-  async function chooseChannel(next) {
-    if (channelLock.current || channelState === 'done') return;
-    channelLock.current = true;
-    setChannel(next);
-    setChannelState('pending');
-    setSubmitError('');
-    try {
-      const response = await fetch('/api/partnerships/apply/channel', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          email: form.email,
-          channel: next,
-          website: honeypot,
-        }),
-      });
-      const data = await response.json().catch(() => null);
-      if (!response.ok || !data?.ok) {
-        channelLock.current = false;
-        setChannel('');
-        setChannelState('idle');
-        setSubmitError(data?.message || '안내 방법을 전달하지 못했습니다. 다시 선택해 주세요.');
-        return;
-      }
-      setChannelState('done');
-    } catch {
-      channelLock.current = false;
-      setChannel('');
-      setChannelState('idle');
-      setSubmitError('안내 방법을 전달하지 못했습니다. 다시 선택해 주세요.');
-    }
-  }
-
   async function downloadQuote() {
     if (pdfPending || !issuedAt) return;
     setPdfPending(true);
@@ -533,17 +494,7 @@ async function submitApplication() {
                 onChange={update}
               />
             ) : null}
-            {step === 4 && submitted ? (
-              <StepReply
-                key="step-reply"
-                titleId={titleId}
-                titleRef={titleRef}
-                channel={channel}
-                channelState={channelState}
-                onChoose={chooseChannel}
-              />
-            ) : null}
-            {step === 4 && !submitted ? (
+            {step === 4 ? (
               <StepQuote
                 key="step-4"
                 titleId={titleId}
@@ -557,18 +508,22 @@ async function submitApplication() {
             ) : null}
           </div>
 
+          {submitted ? (
+            <p className="pa-status" role="status">
+              신청이 접수되었습니다. 담당자가 업무일 기준 2일 이내 연락드릴 예정입니다.
+            </p>
+          ) : null}
           {submitError || pdfError ? (
             <p className="pa-submit-error" role="alert">{submitError || pdfError}</p>
           ) : null}
 
-          {submitted ? null : (
           <footer className="pa__foot">
-            {step === TOTAL_STEPS ? (
+            {step === TOTAL_STEPS && !submitted ? (
               <p className="pa-reassure">&quot;프로그램 신청하기&quot;를 누르면 신청 완료됩니다.</p>
             ) : null}
             <div className="pa__foot-row">
             {step > 1 ? (
-              <button type="button" className="pa-btn" onClick={goBack} disabled={pdfPending || applying}>
+              <button type="button" className="pa-btn" onClick={goBack} disabled={pdfPending || applying || submitted}>
                 이전
               </button>
             ) : (
@@ -597,12 +552,13 @@ async function submitApplication() {
                   ? '다음'
                   : applying
                     ? '신청하는 중'
-                    : '프로그램 신청하기'}
+                    : submitted
+                      ? '신청 완료'
+                      : '프로그램 신청하기'}
               </button>
             </div>
             </div>
           </footer>
-          )}
         </form>
       </div>
     </div>
@@ -906,35 +862,6 @@ function StepContact({ titleId, titleRef, form, errors, onChange }) {
         </p>
         <FieldError id="pa-error-privacy" message={errors.privacy} />
       </div>
-    </div>
-  );
-}
-
-function StepReply({ titleId, titleRef, channel, channelState, onChoose }) {
-  const chosen = REPLY_CHANNELS.find((item) => item.id === channel);
-  const locked = channelState === 'pending' || channelState === 'done';
-
-  return (
-    <div className="pa-step pa-done">
-      <h2 id={titleId} ref={titleRef} tabIndex={-1}>신청이 완료되었습니다.</h2>
-      <p>안내를 받으실 방법을 선택하세요.</p>
-      <div className="pa-reply" role="group" aria-label="안내 방법">
-        {REPLY_CHANNELS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={channel === item.id ? 'pa-choice is-selected' : 'pa-choice'}
-            aria-pressed={channel === item.id}
-            disabled={locked}
-            onClick={() => onChoose(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-      {channelState === 'done' && chosen ? (
-        <p className="pa-reply__done" role="status">{chosen.label}로 안내드리겠습니다.</p>
-      ) : null}
     </div>
   );
 }
