@@ -318,11 +318,24 @@
   object-fit: cover;
 }
 
-.pp-prog:has(.pp-prog__status--soon) .pp-prog__photo::after {
-  content: "";
+.pp-prog__photo:has(.pp-prog__veil) > strong,
+.pp-prog__photo:has(.pp-prog__veil) > span:not(.pp-prog__veil) {
+  visibility: hidden;
+}
+
+.pp-prog__photo > .pp-prog__veil {
   position: absolute;
   inset: 0;
-  background: rgba(92, 109, 130, 0.32);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 17, 17, 0.82);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
   pointer-events: none;
 }
 

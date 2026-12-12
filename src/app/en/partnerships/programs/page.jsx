@@ -249,6 +249,7 @@ export default function EnPartnershipProgramsPage() {
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
                 <span>Tortilla</span>
+                <span className="pp-prog__veil" aria-hidden="true">Coming soon</span>
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Food &amp; Cooking</p>
@@ -267,6 +268,7 @@ export default function EnPartnershipProgramsPage() {
                   quality={85}
                   className="pp-prog__img"
                 />
+                <span className="pp-prog__veil" aria-hidden="true">Coming soon</span>
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
@@ -282,6 +284,7 @@ export default function EnPartnershipProgramsPage() {
               <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
                 <strong>Photo</strong>
                 <span>Water puppetry</span>
+                <span className="pp-prog__veil" aria-hidden="true">Coming soon</span>
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Vietnam · Culture &amp; Art</p>

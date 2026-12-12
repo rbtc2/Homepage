@@ -8,12 +8,10 @@ export function ProgramDetail({ locale }) {
   return (
     <main className="pd">
       <div className="pd-sheet">
-        <header className="pd-top">
-          <div className="pd-heading">
-            <p className="pd-kicker">{copy.kicker}</p>
-            <h1 id="pd-title">{copy.pageTitle}</h1>
-            <p className="pd-lede">{copy.intro}</p>
-          </div>
+        <header className="pd-intro">
+          <p className="pd-kicker">{copy.kicker}</p>
+          <h1 id="pd-title">{copy.pageTitle}</h1>
+          <p className="pd-lede">{copy.intro}</p>
           <div className="pd-tools">
             <DurationToggle options={copy.durations} label={copy.durationTitle} />
             <ApplyButton locale={locale} className="pd-apply">
@@ -22,38 +20,36 @@ export function ProgramDetail({ locale }) {
           </div>
         </header>
 
-        <div className="pd-body">
-          <div className="pd-main">
-            <ActivitySet title={copy.includesTitle} items={copy.activities} />
-            <div className="pd-files">
-              <button type="button" className="pd-file" aria-disabled="true">
-                <span>{copy.leaflet}</span>
-                <small>{copy.leafletMeta}</small>
-                <em>{copy.filePending}</em>
-              </button>
-              <button type="button" className="pd-file" aria-disabled="true">
-                <span>{copy.plan}</span>
-                <small>{copy.planMeta}</small>
-                <em>{copy.filePending}</em>
-              </button>
-            </div>
+        <section className="pd-card">
+          <ActivitySet title={copy.includesTitle} items={copy.activities} />
+          <div className="pd-files">
+            <button type="button" className="pd-file" aria-disabled="true">
+              <span>{copy.leaflet}</span>
+              <small>{copy.leafletMeta}</small>
+              <em>{copy.filePending}</em>
+            </button>
+            <button type="button" className="pd-file" aria-disabled="true">
+              <span>{copy.plan}</span>
+              <small>{copy.planMeta}</small>
+              <em>{copy.filePending}</em>
+            </button>
           </div>
+        </section>
 
-          <aside className="pd-side" aria-labelledby="pd-instructor-title">
-            <div className="pd-portrait" role="img" aria-label={copy.photoLabel}>
-              <span>{copy.photoLabel}</span>
-            </div>
-            <div className="pd-side__copy">
-              <h2 id="pd-instructor-title">{copy.instructorTitle}</h2>
-              <p className="pd-name">{copy.instructorName}</p>
-              <p>{copy.instructorBody}</p>
-              <p className="pd-quote">
-                <span>{copy.quoteTitle}</span>
-                {copy.quote}
-              </p>
-            </div>
-          </aside>
-        </div>
+        <aside className="pd-card pd-instructor" aria-labelledby="pd-instructor-title">
+          <div className="pd-portrait" role="img" aria-label={copy.photoLabel}>
+            <span>{copy.photoLabel}</span>
+          </div>
+          <div className="pd-side__copy">
+            <h2 id="pd-instructor-title">{copy.instructorTitle}</h2>
+            <p className="pd-name">{copy.instructorName}</p>
+            <p>{copy.instructorBody}</p>
+            <p className="pd-quote">
+              <span>{copy.quoteTitle}</span>
+              {copy.quote}
+            </p>
+          </div>
+        </aside>
       </div>
     </main>
   );

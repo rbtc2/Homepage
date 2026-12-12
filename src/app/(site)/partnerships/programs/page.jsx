@@ -245,6 +245,7 @@ export default function PartnershipProgramsPage() {
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
                 <span>또띠야</span>
+                <span className="pp-prog__veil" aria-hidden="true">준비 중</span>
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Food &amp; Cooking</p>
@@ -263,6 +264,7 @@ export default function PartnershipProgramsPage() {
                   quality={85}
                   className="pp-prog__img"
                 />
+                <span className="pp-prog__veil" aria-hidden="true">준비 중</span>
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
@@ -277,6 +279,7 @@ export default function PartnershipProgramsPage() {
               <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
                 <strong>사진</strong>
                 <span>수중 인형극</span>
+                <span className="pp-prog__veil" aria-hidden="true">준비 중</span>
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Vietnam · Culture &amp; Art</p>
