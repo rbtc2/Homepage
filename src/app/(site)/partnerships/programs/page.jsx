@@ -254,9 +254,15 @@ export default function PartnershipProgramsPage() {
               </div>
             </ProgramCard>
             <ProgramCard>
-              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
-                <strong>사진</strong>
-                <span>마두금</span>
+              <div className="pp-photo pp-prog__photo">
+                <Image
+                  src="/images/programs/madugum.webp"
+                  alt="몽골 전통 악기 마두금"
+                  fill
+                  sizes="(max-width: 720px) 100vw, 570px"
+                  quality={85}
+                  className="pp-prog__img"
+                />
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
