@@ -221,7 +221,7 @@ export default function PartnershipProgramsPage() {
             목적에 따라 다양한 문화 프로그램을 만나보실 수 있습니다.
           </p>
           <div className="pp-progs">
-            <ProgramCard>
+            <ProgramCard href="/partnerships/programs/matryoshka">
               <div className="pp-photo pp-prog__photo">
                 <Image
                   src="/images/programs/matryoshka.webp"

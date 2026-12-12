@@ -225,7 +225,7 @@ export default function EnPartnershipProgramsPage() {
             by who is taking part, their ages, and the purpose of the gathering.
           </p>
           <div className="pp-progs">
-            <ProgramCard>
+            <ProgramCard href="/en/partnerships/programs/matryoshka">
               <div className="pp-photo pp-prog__photo">
                 <Image
                   src="/images/programs/matryoshka.webp"
