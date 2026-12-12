@@ -47,8 +47,8 @@ export const AGE_OPTIONS = [
 
 export const VENUE_OPTIONS = [
   '자체 공간 보유 (사무실, 강의실 등)',
-  '외부 공간 대관 예정 (자체 예약 예정)',
-  '외부 공간 대관 요청 (월드라이츠 예약)',
+  '공간 대관 예정 (자체 예약)',
+  '공간 섭외/대관 요청 (월드라이츠 예약)',
   '장소 관련 상담 희망',
 ];
 
@@ -98,7 +98,7 @@ export function programLabel(value, lesson) {
   return length ? `${base} · ${length}` : base;
 }
 
-export const VENUE_BOOKING = '외부 공간 대관 요청 (월드라이츠 예약)';
+export const VENUE_BOOKING = '공간 섭외/대관 요청 (월드라이츠 예약)';
 
 const krwFormatter = new Intl.NumberFormat('ko-KR');
 
