@@ -1249,6 +1249,10 @@
   margin: 0;
 }
 
+.quote-rules__note {
+  width: min(18rem, 100%);
+}
+
 .quote-rules__fallback {
   margin-top: 4px;
   color: var(--ink);

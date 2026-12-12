@@ -27,7 +27,7 @@ function LessonBands({ lesson, tiers, disabled, onChange }) {
   function add() {
     const last = tiers[tiers.length - 1];
     const nextMin = last?.max ? String(Number(last.max) + 1) : '';
-    onChange([...tiers, { min: nextMin, max: '', unitPrice: '', manual: false }]);
+    onChange([...tiers, { min: nextMin, max: '', unitPrice: '', noteOn: false, note: '' }]);
   }
 
   function remove(index) {
@@ -67,7 +67,6 @@ function LessonBands({ lesson, tiers, disabled, onChange }) {
               <input
                 inputMode="numeric"
                 value={tier.unitPrice}
-                disabled={tier.manual}
                 aria-label={`${lesson.label} ${index + 1}구간 단가`}
                 onChange={(event) => update(index, { unitPrice: digits(event.target.value, 8) })}
               />
@@ -76,11 +75,24 @@ function LessonBands({ lesson, tiers, disabled, onChange }) {
             <label className="quote-rules__manual">
               <input
                 type="checkbox"
-                checked={tier.manual}
-                onChange={(event) => update(index, { manual: event.target.checked })}
+                checked={tier.noteOn}
+                onChange={(event) => update(index, {
+                  noteOn: event.target.checked,
+                  note: event.target.checked ? tier.note : '',
+                })}
               />
-              별도 안내
+              안내 문구
             </label>
+            {tier.noteOn ? (
+              <input
+                className="quote-rules__note"
+                value={tier.note}
+                maxLength={80}
+                placeholder="*10명 이상 금액 적용"
+                aria-label={`${lesson.label} ${index + 1}구간 안내 문구`}
+                onChange={(event) => update(index, { note: event.target.value })}
+              />
+            ) : null}
             <button type="button" onClick={() => remove(index)} disabled={tiers.length === 1}>
               삭제
             </button>
@@ -95,12 +107,16 @@ function LessonBands({ lesson, tiers, disabled, onChange }) {
 }
 
 export default function QuoteRulesEditor({ initial }) {
-  const starting = initial ? quoteRulesDraft(initial.rules) : null;
+  const starting = initial ? quoteRulesDraft(initial.editorRules ?? initial.rules) : null;
   const [draft, setDraft] = useState(starting);
   const [baseline, setBaseline] = useState(starting);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(() => (
+    initial?.editorRules
+      ? '단가가 비어 있는 구간은 저장하기 전까지 기본 금액으로 계산됩니다.'
+      : ''
+  ));
 
   if (!draft) {
     return (
@@ -201,7 +217,7 @@ export default function QuoteRulesEditor({ initial }) {
         <div className="adm-settings__card-hd">
           <h2 className="adm-settings__card-title">수업 단가</h2>
           <p className="adm-settings__card-desc">
-            120분과 180분은 인원 구간마다 1인 단가를 따로 둡니다. 끝 인원을 비우면 그 수부터 끝까지이고, 끝 인원은 포함됩니다. 다음 구간은 그다음 수부터 시작하세요. 구간에 없는 인원은 별도 안내입니다.
+            120분과 180분은 인원 구간마다 1인 단가를 따로 둡니다. 견적서 내용에는 참여 인원 × 단가로 적힙니다. 끝 인원을 비우면 그 수부터 끝까지이고, 끝 인원은 포함됩니다. 안내 문구를 켜면 그 구간의 견적에 적은 문장이 함께 나갑니다.
           </p>
         </div>
         <div className="adm-settings__card-bd">

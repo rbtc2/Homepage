@@ -157,7 +157,8 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt, rules }) {
   const note = value.note || '없음';
   const quoteLines = quote.lines.map((line) => {
     const amount = line.amount === null ? '별도 안내' : formatKrw(line.amount);
-    return `${line.title} · ${line.detail} · ${amount}`;
+    const detail = line.note ? `${line.detail} · ${line.note}` : line.detail;
+    return `${line.title} · ${detail} · ${amount}`;
   });
   const totalLabel = quote.partial ? '현재 합계' : '합계';
   const totalText = `${totalLabel} ${formatKrw(quote.total)}`;
@@ -192,11 +193,8 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt, rules }) {
   };
 }
 
-function lessonBasis(tier, headcount) {
-  const product = `${formatKrw(tier.unitPrice)} × ${headcount}명`;
-  if (tier.max === null && tier.min <= 1) return product;
-  if (tier.max === null) return `${tier.min}명부터 · ${product}`;
-  return `${tier.min}–${tier.max}명 · ${product}`;
+function lessonBasis(headcount, unitPrice) {
+  return `${headcount}명 × ${formatKrw(unitPrice)}`;
 }
 
 export function buildQuote(form, rules = DEFAULT_QUOTE_RULES) {
@@ -211,15 +209,9 @@ export function buildQuote(form, rules = DEFAULT_QUOTE_RULES) {
       lines.push({
         id: 'program',
         title,
-        detail: lessonBasis(tier, headcount),
+        detail: lessonBasis(headcount, tier.unitPrice),
+        note: tier.note,
         amount: tier.amount,
-      });
-    } else {
-      lines.push({
-        id: 'program',
-        title,
-        detail: '이 인원은 별도로 안내됩니다.',
-        amount: null,
       });
     }
   } else if (form.program) {

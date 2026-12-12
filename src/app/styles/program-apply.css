@@ -556,6 +556,15 @@
   font-weight: 500;
 }
 
+.pa-quote__hint {
+  display: block;
+  margin-top: 4px;
+  color: #5c6d82;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .pa-quote tfoot th,
 .pa-quote tfoot td {
   border-bottom: 0;

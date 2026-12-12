@@ -924,7 +924,10 @@ function StepQuote({ titleId, titleRef, quoteRef, form, issuedOn, quoteRules, qu
             {quote.lines.map((line) => (
               <tr key={line.id}>
                 <th scope="row">{line.title}</th>
-                <td>{line.detail}</td>
+                <td>
+                  {line.detail}
+                  {line.note ? <span className="pa-quote__hint">{line.note}</span> : null}
+                </td>
                 <td>{line.amount === null ? '별도 안내' : formatKrw(line.amount)}</td>
               </tr>
             ))}

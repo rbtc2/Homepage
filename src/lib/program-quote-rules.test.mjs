@@ -4,6 +4,7 @@ import {
   DEFAULT_QUOTE_RULES,
   lessonTier,
   prepareQuoteRules,
+  quoteRulesDraft,
   quoteRulesFromDraft,
   transportFee,
   venueBookingFee,
@@ -38,8 +39,8 @@ test('120 and 180 use different headcount bands', () => {
   assert.equal(lessonTier(prepared.rules, '120', 12).amount, 40000 * 12);
   assert.equal(lessonTier(prepared.rules, '180', 12).amount, 50000 * 12);
   assert.equal(lessonTier(prepared.rules, '120', 25).unitPrice, 30000);
-  assert.equal(lessonTier(prepared.rules, '120', 9).status, 'manual');
-  assert.equal(lessonTier(prepared.rules, '180', 31).status, 'manual');
+  assert.equal(lessonTier(prepared.rules, '120', 9).status, 'missing');
+  assert.equal(lessonTier(prepared.rules, '180', 31).status, 'missing');
 });
 
 test('overlapping lesson bands are rejected', () => {
@@ -76,24 +77,34 @@ test('venue booking keeps the headcount ceilings', () => {
   assert.equal(venueBookingFee(DEFAULT_QUOTE_RULES, 31).status, 'manual');
 });
 
-test('draft round trip keeps a manual band', () => {
-  const prepared = quoteRulesFromDraft({
+test('a band saved without a unit price opens as an empty price', () => {
+  const draft = quoteRulesDraft({
+    ...DEFAULT_QUOTE_RULES,
     lessons: {
-      120: [{ min: '1', max: '9', unitPrice: '35000', manual: false }, { min: '10', max: '', unitPrice: '', manual: true }],
-      180: [{ min: '1', max: '', unitPrice: '40000', manual: false }],
-    },
-    transport: {
-      areas: [{ sido: '경기도', amount: '15000' }],
-      fallbackAmount: '20000',
-    },
-    venueBooking: {
-      tiers: [{ max: '15', amount: '200000' }],
+      ...DEFAULT_QUOTE_RULES.lessons,
+      180: { tiers: [{ min: 1, max: null, unitPrice: null }] },
     },
   });
+  assert.equal(draft.lessons['180'][0].unitPrice, '');
+  assert.equal(draft.lessons['180'][0].noteOn, false);
+});
+
+test('a checked note is stored and shown with that band', () => {
+  const draft = quoteRulesDraft(DEFAULT_QUOTE_RULES);
+  draft.lessons['120'] = [{
+    min: '10',
+    max: '',
+    unitPrice: '35000',
+    noteOn: true,
+    note: '  *10명 이상 금액 적용  ',
+  }];
+  const prepared = quoteRulesFromDraft(draft);
   assert.equal(prepared.ok, true);
-  assert.equal(lessonTier(prepared.rules, '120', 4).amount, 35000 * 4);
-  assert.equal(lessonTier(prepared.rules, '120', 10).status, 'manual');
-  assert.equal(lessonTier(prepared.rules, '180', 3).unitPrice, 40000);
-  assert.equal(transportFee(prepared.rules, '경기도 수원시 팔달구').amount, 15000);
-  assert.equal(venueBookingFee(prepared.rules, 10).amount, 200000);
+  assert.equal(lessonTier(prepared.rules, '120', 12).note, '*10명 이상 금액 적용');
+  assert.equal(lessonTier(prepared.rules, '120', 12).amount, 35000 * 12);
+  assert.equal(lessonTier(prepared.rules, '120', 9).status, 'missing');
+  assert.equal(quoteRulesDraft(prepared.rules).lessons['120'][0].noteOn, true);
+
+  draft.lessons['120'][0].note = '   ';
+  assert.equal(quoteRulesFromDraft(draft).ok, false);
 });

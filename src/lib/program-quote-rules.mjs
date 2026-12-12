@@ -15,6 +15,7 @@ const MAX_PRICE = 10_000_000;
 const MAX_HEADCOUNT = 9999;
 const MAX_TIERS = 8;
 const MAX_AREAS = 20;
+const MAX_NOTE = 80;
 
 export const DEFAULT_QUOTE_RULES = {
   lessons: {
@@ -63,6 +64,13 @@ function readHeadcount(value, label, { allowEmpty = false } = {}) {
   return { ok: true, value: count };
 }
 
+function readNote(value) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, MAX_NOTE);
+}
+
 function rangesOverlap(left, right) {
   const leftMax = left.max ?? Number.POSITIVE_INFINITY;
   const rightMax = right.max ?? Number.POSITIVE_INFINITY;
@@ -86,14 +94,11 @@ function prepareLessonTiers(lessonId, tiers) {
     if (max.value !== null && max.value < min.value) {
       return fail(`${label}의 끝 인원은 시작 인원보다 작을 수 없습니다.`);
     }
-    const manual = source.unitPrice === null || source.unitPrice === undefined || source.manual === true;
-    let unitPrice = null;
-    if (!manual) {
-      const price = readPrice(source.unitPrice, `${label} 단가`);
-      if (!price.ok) return price;
-      unitPrice = price.value;
-    }
-    prepared.push({ min: min.value, max: max.value, unitPrice });
+    const price = readPrice(source.unitPrice, `${label} 단가`);
+    if (!price.ok) return price;
+    const note = readNote(source.note);
+    if (source.noteOn === true && !note) return fail(`${label} 안내 문구를 입력해 주세요.`);
+    prepared.push({ min: min.value, max: max.value, unitPrice: price.value, note });
   }
 
   const ordered = prepared.toSorted((left, right) => left.min - right.min || (left.max ?? Infinity) - (right.max ?? Infinity));
@@ -192,8 +197,9 @@ export function quoteRulesDraft(rules) {
   const lessonDraft = (lessonId) => rules.lessons[lessonId].tiers.map((tier) => ({
     min: String(tier.min),
     max: tier.max === null ? '' : String(tier.max),
-    unitPrice: tier.unitPrice === null ? '' : String(tier.unitPrice),
-    manual: tier.unitPrice === null,
+    unitPrice: tier.unitPrice == null ? '' : String(tier.unitPrice),
+    noteOn: Boolean(tier.note),
+    note: tier.note ?? '',
   }));
 
   return {
@@ -226,8 +232,9 @@ export function quoteRulesFromDraft(draft) {
       tiers: tiers.map((tier) => ({
         min: tier?.min,
         max: tier?.max,
-        unitPrice: tier?.manual ? null : tier?.unitPrice,
-        manual: Boolean(tier?.manual),
+        unitPrice: tier?.unitPrice,
+        note: tier?.noteOn ? tier?.note : '',
+        noteOn: Boolean(tier?.noteOn),
       })),
     };
   }
@@ -248,13 +255,14 @@ export function lessonTier(rules, lessonId, headcount) {
   const lesson = rules?.lessons?.[lessonId];
   if (!lesson || !Number.isInteger(headcount) || headcount < 1) return { status: 'missing' };
   const tier = lesson.tiers.find((item) => headcount >= item.min && (item.max === null || headcount <= item.max));
-  if (!tier || tier.unitPrice === null) return { status: 'manual' };
+  if (!tier) return { status: 'missing' };
   return {
     status: 'priced',
     min: tier.min,
     max: tier.max,
     unitPrice: tier.unitPrice,
     amount: tier.unitPrice * headcount,
+    note: tier.note || '',
   };
 }
 

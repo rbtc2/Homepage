@@ -21,7 +21,13 @@ export async function getQuoteRules() {
     return { rules: structuredClone(DEFAULT_QUOTE_RULES), persisted: false };
   }
   const prepared = prepareQuoteRules(data.rules);
-  if (!prepared.ok) throw new Error('저장된 견적 규칙을 읽지 못했습니다.');
+  if (!prepared.ok) {
+    return {
+      rules: structuredClone(DEFAULT_QUOTE_RULES),
+      persisted: true,
+      editorRules: data.rules,
+    };
+  }
   return { rules: prepared.rules, persisted: true };
 }
 
