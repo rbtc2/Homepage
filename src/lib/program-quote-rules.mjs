@@ -32,10 +32,11 @@ export const DEFAULT_QUOTE_RULES = {
   },
   venueBooking: {
     tiers: [
-      { max: 10, amount: 150000 },
-      { max: 20, amount: 250000 },
-      { max: 30, amount: 350000 },
+      { max: 10, unitPrice: 150000, note: '' },
+      { max: 20, unitPrice: 250000, note: '' },
+      { max: 30, unitPrice: 350000, note: '' },
     ],
+    beyond: { mode: 'block', unitPrice: null, note: '' },
   },
 };
 
@@ -153,9 +154,11 @@ function prepareVenueTiers(tiers) {
     const source = tier && typeof tier === 'object' ? tier : {};
     const max = readHeadcount(source.max, '장소 대관 인원');
     if (!max.ok) return max;
-    const amount = readPrice(source.amount, '장소 대관 금액');
-    if (!amount.ok) return amount;
-    prepared.push({ max: max.value, amount: amount.value });
+    const price = readPrice(source.unitPrice ?? source.amount, `${max.value}명까지 단가`);
+    if (!price.ok) return price;
+    const note = readNote(source.note);
+    if (source.noteOn === true && !note) return fail(`${max.value}명까지 안내 문구를 입력해 주세요.`);
+    prepared.push({ max: max.value, unitPrice: price.value, note });
   }
 
   const ordered = prepared.toSorted((left, right) => left.max - right.max);
@@ -165,6 +168,27 @@ function prepareVenueTiers(tiers) {
     }
   }
   return { ok: true, value: ordered };
+}
+
+function prepareVenueBeyond(beyond) {
+  const source = beyond && typeof beyond === 'object' ? beyond : { mode: 'block' };
+  if (source.mode !== 'rate') {
+    return { ok: true, value: { mode: 'block', unitPrice: null, note: '' } };
+  }
+  const price = readPrice(source.unitPrice ?? source.amount, '넘는 인원의 단가');
+  if (!price.ok) return price;
+  const note = readNote(source.note);
+  if (source.noteOn === true && !note) return fail('넘는 인원의 안내 문구를 입력해 주세요.');
+  return { ok: true, value: { mode: 'rate', unitPrice: price.value, note } };
+}
+
+function prepareVenueBooking(venueBooking) {
+  const source = venueBooking && typeof venueBooking === 'object' ? venueBooking : {};
+  const tiers = prepareVenueTiers(source.tiers);
+  if (!tiers.ok) return tiers;
+  const beyond = prepareVenueBeyond(source.beyond);
+  if (!beyond.ok) return beyond;
+  return { ok: true, value: { tiers: tiers.value, beyond: beyond.value } };
 }
 
 export function prepareQuoteRules(input) {
@@ -180,7 +204,7 @@ export function prepareQuoteRules(input) {
 
   const transport = prepareTransport(source.transport);
   if (!transport.ok) return transport;
-  const venueBooking = prepareVenueTiers(source.venueBooking?.tiers);
+  const venueBooking = prepareVenueBooking(source.venueBooking);
   if (!venueBooking.ok) return venueBooking;
 
   return {
@@ -188,7 +212,7 @@ export function prepareQuoteRules(input) {
     rules: {
       lessons: preparedLessons,
       transport: transport.value,
-      venueBooking: { tiers: venueBooking.value },
+      venueBooking: venueBooking.value,
     },
   };
 }
@@ -215,10 +239,23 @@ export function quoteRulesDraft(rules) {
       fallbackAmount: String(rules.transport.fallbackAmount),
     },
     venueBooking: {
-      tiers: rules.venueBooking.tiers.map((tier) => ({
-        max: String(tier.max),
-        amount: String(tier.amount),
-      })),
+      tiers: rules.venueBooking.tiers.map((tier) => {
+        const unitPrice = tier.unitPrice ?? tier.amount;
+        return {
+          max: tier.max == null ? '' : String(tier.max),
+          unitPrice: unitPrice == null ? '' : String(unitPrice),
+          noteOn: Boolean(tier.note),
+          note: tier.note ?? '',
+        };
+      }),
+      beyond: {
+        mode: rules.venueBooking.beyond?.mode === 'rate' ? 'rate' : 'block',
+        unitPrice: rules.venueBooking.beyond?.unitPrice == null
+          ? ''
+          : String(rules.venueBooking.beyond.unitPrice),
+        noteOn: Boolean(rules.venueBooking.beyond?.note),
+        note: rules.venueBooking.beyond?.note ?? '',
+      },
     },
   };
 }
@@ -246,7 +283,20 @@ export function quoteRulesFromDraft(draft) {
       fallbackAmount: source.transport?.fallbackAmount,
     },
     venueBooking: {
-      tiers: source.venueBooking?.tiers,
+      tiers: Array.isArray(source.venueBooking?.tiers)
+        ? source.venueBooking.tiers.map((tier) => ({
+          max: tier?.max,
+          unitPrice: tier?.unitPrice,
+          note: tier?.noteOn ? tier?.note : '',
+          noteOn: Boolean(tier?.noteOn),
+        }))
+        : source.venueBooking?.tiers,
+      beyond: {
+        mode: source.venueBooking?.beyond?.mode === 'rate' ? 'rate' : 'block',
+        unitPrice: source.venueBooking?.beyond?.unitPrice,
+        note: source.venueBooking?.beyond?.noteOn ? source.venueBooking?.beyond?.note : '',
+        noteOn: Boolean(source.venueBooking?.beyond?.noteOn),
+      },
     },
   });
 }
@@ -275,9 +325,31 @@ export function transportFee(rules, region) {
   return { label: '이외 지역', amount: rules.transport.fallbackAmount };
 }
 
+function pricedVenue(unitPrice, headcount, note) {
+  return {
+    status: 'priced',
+    unitPrice,
+    amount: unitPrice * headcount,
+    note: note || '',
+  };
+}
+
 export function venueBookingFee(rules, headcount) {
   if (!Number.isInteger(headcount) || headcount < 1) return { status: 'need-headcount' };
-  const tier = rules.venueBooking.tiers.find((item) => headcount <= item.max);
-  if (!tier) return { status: 'manual' };
-  return { status: 'priced', amount: tier.amount, label: `${tier.max}명까지` };
+  const tiers = rules?.venueBooking?.tiers ?? [];
+  const tier = tiers.find((item) => headcount <= item.max);
+  if (tier) return pricedVenue(tier.unitPrice, headcount, tier.note);
+  const beyond = rules?.venueBooking?.beyond;
+  if (beyond?.mode === 'rate' && Number.isInteger(beyond.unitPrice)) {
+    return pricedVenue(beyond.unitPrice, headcount, beyond.note);
+  }
+  const cap = tiers.reduce((top, item) => Math.max(top, item.max), 0);
+  return { status: 'blocked', max: cap };
+}
+
+export function venueInputCap(rules) {
+  if (rules?.venueBooking?.beyond?.mode !== 'block') return null;
+  const tiers = rules.venueBooking.tiers ?? [];
+  if (tiers.length === 0) return null;
+  return tiers.reduce((top, item) => Math.max(top, item.max), 0);
 }

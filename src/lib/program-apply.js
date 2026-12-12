@@ -5,6 +5,7 @@ import {
   lessonTier,
   transportFee,
   venueBookingFee,
+  venueInputCap,
 } from '@/lib/program-quote-rules.mjs';
 
 export const TOTAL_STEPS = 4;
@@ -94,7 +95,7 @@ export function programLabel(value, lesson) {
   return length ? `${base} · ${length}` : base;
 }
 
-const VENUE_BOOKING = '외부 공간 대관 요청 (월드라이츠 예약)';
+export const VENUE_BOOKING = '외부 공간 대관 요청 (월드라이츠 예약)';
 
 const krwFormatter = new Intl.NumberFormat('ko-KR');
 
@@ -239,16 +240,9 @@ export function buildQuote(form, rules = DEFAULT_QUOTE_RULES) {
       lines.push({
         id: 'venue',
         title: '외부 공간 대관',
-        detail: booking.label,
+        detail: lessonBasis(headcount, booking.unitPrice),
+        note: booking.note,
         amount: booking.amount,
-      });
-    } else if (booking.status === 'manual') {
-      const ceiling = rules.venueBooking?.tiers?.at(-1)?.max;
-      lines.push({
-        id: 'venue',
-        title: '외부 공간 대관',
-        detail: ceiling ? `${ceiling}명을 넘으면 대관 비용은 별도로 안내됩니다.` : '대관 비용은 별도로 안내됩니다.',
-        amount: null,
       });
     } else {
       lines.push({
@@ -296,7 +290,14 @@ export function formatPreferredDates(dates) {
     .join(', ');
 }
 
-export function validateApplication(input) {
+export function venueHeadcountError(value, rules) {
+  if (value?.venue !== VENUE_BOOKING) return '';
+  const cap = venueInputCap(rules);
+  if (cap == null || !Number.isInteger(value.headcount) || value.headcount <= cap) return '';
+  return `참여 인원은 ${cap}명까지 입력할 수 있습니다.`;
+}
+
+export function validateApplication(input, rules = null) {
   const source = input && typeof input === 'object' ? input : {};
   const errors = {};
 
@@ -327,6 +328,12 @@ export function validateApplication(input) {
     if (headcount > 9999) {
       errors.headcount = '참여 인원은 9999명 이하로 입력해 주세요.';
     }
+  }
+
+  const venueForCap = cleanText(source.venue, 80);
+  if (!errors.headcount && rules && venueForCap === VENUE_BOOKING) {
+    const capMessage = venueHeadcountError({ venue: venueForCap, headcount }, rules);
+    if (capMessage) errors.headcount = capMessage;
   }
 
   const ageInput = Array.isArray(source.ageGroups) ? source.ageGroups : [];
@@ -391,8 +398,8 @@ export function validateApplication(input) {
   };
 }
 
-export function validateStep(step, input) {
-  const { errors } = validateApplication(input);
+export function validateStep(step, input, rules = null) {
+  const { errors } = validateApplication(input, rules);
   const stepErrors = {};
   for (const key of STEP_KEYS[step] ?? []) {
     if (errors[key]) stepErrors[key] = errors[key];

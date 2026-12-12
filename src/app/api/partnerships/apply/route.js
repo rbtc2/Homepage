@@ -1,6 +1,6 @@
 import { after, NextResponse } from 'next/server';
 import { deliverApplication, ensureNotifyConfig, readQuotePdf } from '@/lib/program-apply-notify';
-import { validateApplication } from '@/lib/program-apply';
+import { validateApplication, venueHeadcountError } from '@/lib/program-apply';
 import {
   CLOSED_DATE_MESSAGE,
   preferredDatesBlock,
@@ -70,6 +70,18 @@ export async function POST(request) {
     console.error('quote rules check failed', error instanceof Error ? error.message : 'error');
     return NextResponse.json(
       { ok: false, message: '견적을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.' },
+      { status: 400 }
+    );
+  }
+
+  const capMessage = venueHeadcountError(value, rules);
+  if (capMessage) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: '입력 내용을 다시 확인해 주세요.',
+        errors: { headcount: capMessage },
+      },
       { status: 400 }
     );
   }

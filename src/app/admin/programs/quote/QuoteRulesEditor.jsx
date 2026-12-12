@@ -210,6 +210,105 @@ function LessonBands({ lesson, tiers, disabled, onChange }) {
   );
 }
 
+function venueCeiling(tiers) {
+  return tiers.reduce((top, tier) => {
+    const max = /^\d+$/.test(tier.max) ? Number(tier.max) : 0;
+    return max > top ? max : top;
+  }, 0);
+}
+
+function VenueBeyond({ tiers, beyond, disabled, onChange }) {
+  const ceiling = venueCeiling(tiers);
+  const from = ceiling ? `${krw.format(ceiling + 1)}명부터` : '';
+  const rate = beyond?.mode === 'rate';
+  const price = moneyText(beyond?.unitPrice);
+  const note = String(beyond?.note ?? '').trim();
+  const missingNote = rate && beyond.noteOn && !note;
+  const missingPrice = rate && !price;
+
+  return (
+    <RuleCard
+      title={from || '다음 인원'}
+      detail={
+        !from
+          ? '인원 상한을 입력해 주세요.'
+          : rate
+            ? (price ? `참여 인원 × ${price}` : '단가를 입력해 주세요.')
+            : '이 인원은 신청서에 적을 수 없습니다.'
+      }
+      detailWarn={!from || missingPrice}
+      hint={rate && beyond.noteOn ? (note || '안내 문구를 입력해 주세요.') : ''}
+      hintWarn={missingNote}
+      warn={!from || missingPrice || missingNote}
+    >
+      <div className="quote-rules__modes" role="group" aria-label="다음 인원 계산">
+        <button
+          type="button"
+          className={`quote-rules__toggle${!rate ? ' quote-rules__toggle--on' : ''}`}
+          aria-pressed={!rate}
+          disabled={disabled || !from}
+          onClick={() => onChange({ mode: 'block' })}
+        >
+          <span>
+            <strong>입력 제한</strong>
+            <small>{from ? `${from}는 숫자를 받지 않습니다.` : '마지막 인원을 정한 뒤 고릅니다.'}</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={`quote-rules__toggle${rate ? ' quote-rules__toggle--on' : ''}`}
+          aria-pressed={rate}
+          disabled={disabled || !from}
+          onClick={() => onChange({ mode: 'rate' })}
+        >
+          <span>
+            <strong>단가 적용</strong>
+            <small>{from ? `${from}는 인원 수에 단가를 곱합니다.` : '마지막 인원을 정한 뒤 고릅니다.'}</small>
+          </span>
+        </button>
+      </div>
+      {rate ? (
+        <>
+          <div className="quote-rules__fields quote-rules__fields--area">
+            <NumberField
+              label="단가"
+              suffix="원"
+              value={beyond.unitPrice}
+              ariaLabel="넘는 인원 단가"
+              missing={missingPrice}
+              disabled={disabled}
+              maxDigits={8}
+              onChange={(unitPrice) => onChange({ unitPrice })}
+            />
+          </div>
+          <NoteToggle
+            pressed={beyond.noteOn}
+            disabled={disabled}
+            label="켜면 견적 내용 아래에 적은 문장이 붙습니다."
+            onToggle={() => onChange({
+              noteOn: !beyond.noteOn,
+              note: beyond.noteOn ? '' : beyond.note,
+            })}
+          >
+            {beyond.noteOn ? (
+              <input
+                className={`quote-rules__note${missingNote ? ' quote-rules__note--missing' : ''}`}
+                value={beyond.note}
+                maxLength={80}
+                placeholder="*30명 초과 단가 적용"
+                aria-label="넘는 인원 안내 문구"
+                aria-invalid={missingNote || undefined}
+                disabled={disabled}
+                onChange={(event) => onChange({ note: event.target.value })}
+              />
+            ) : null}
+          </NoteToggle>
+        </>
+      ) : null}
+    </RuleCard>
+  );
+}
+
 export default function QuoteRulesEditor({ initial }) {
   const starting = initial ? quoteRulesDraft(initial.editorRules ?? initial.rules) : null;
   const [draft, setDraft] = useState(starting);
@@ -236,10 +335,6 @@ export default function QuoteRulesEditor({ initial }) {
   }
 
   const dirty = !sameDraft(draft, baseline);
-  const venueCeiling = draft.venueBooking.tiers.reduce((top, tier) => {
-    const max = /^\d+$/.test(tier.max) ? Number(tier.max) : 0;
-    return max > top ? max : top;
-  }, 0);
 
   function commit(updater) {
     setNotice('');
@@ -270,9 +365,20 @@ export default function QuoteRulesEditor({ initial }) {
     commit((prev) => ({
       ...prev,
       venueBooking: {
+        ...prev.venueBooking,
         tiers: prev.venueBooking.tiers.map((tier, tierIndex) => (
           tierIndex === index ? { ...tier, ...patch } : tier
         )),
+      },
+    }));
+  }
+
+  function updateBeyond(patch) {
+    commit((prev) => ({
+      ...prev,
+      venueBooking: {
+        ...prev.venueBooking,
+        beyond: { ...prev.venueBooking.beyond, ...patch },
       },
     }));
   }
@@ -466,29 +572,34 @@ export default function QuoteRulesEditor({ initial }) {
         <div className="adm-settings__card-hd">
           <h2 className="adm-settings__card-title">장소 대관</h2>
           <p className="adm-settings__card-desc">
-            월드라이츠가 장소를 예약할 때의 금액입니다. 그 외 장소는 추가 비용이 없습니다.
+            월드라이츠가 장소를 예약할 때의 단가입니다. 견적 내용은 참여 인원 × 단가입니다. 그 외 장소는 추가 비용이 없습니다.
           </p>
         </div>
         <div className="adm-settings__card-bd">
           <ul className="quote-rules__stack">
             {draft.venueBooking.tiers.map((tier, index) => {
-              const amount = moneyText(tier.amount);
+              const price = moneyText(tier.unitPrice);
+              const note = String(tier.note ?? '').trim();
+              const missingNote = tier.noteOn && !note;
               const title = tier.max ? `${krw.format(Number(tier.max))}명까지` : '인원을 입력해 주세요.';
               return (
                 <li key={`venue-${index}`}>
                   <RuleCard
                     title={title}
-                    detail={amount ? `${amount}이 견적에 들어갑니다.` : '금액을 입력해 주세요.'}
-                    detailWarn={!amount}
-                    warn={!tier.max || !tier.amount}
+                    detail={price ? `참여 인원 × ${price}` : '단가를 입력해 주세요.'}
+                    detailWarn={!price}
+                    hint={tier.noteOn ? (note || '안내 문구를 입력해 주세요.') : ''}
+                    hintWarn={missingNote}
+                    warn={!tier.max || !price || missingNote}
                     onRemove={draft.venueBooking.tiers.length > 1 && !pending ? () => commit((prev) => ({
                       ...prev,
                       venueBooking: {
+                        ...prev.venueBooking,
                         tiers: prev.venueBooking.tiers.filter((_, tierIndex) => tierIndex !== index),
                       },
                     })) : null}
                   >
-                    <div className="quote-rules__fields">
+                    <div className="quote-rules__fields quote-rules__fields--area">
                       <NumberField
                         label="인원"
                         suffix="명까지"
@@ -500,16 +611,38 @@ export default function QuoteRulesEditor({ initial }) {
                         onChange={(max) => updateVenue(index, { max })}
                       />
                       <NumberField
-                        label="금액"
+                        label="단가"
                         suffix="원"
-                        value={tier.amount}
-                        ariaLabel={`${index + 1}번 대관 금액`}
-                        missing={!tier.amount}
+                        value={tier.unitPrice}
+                        ariaLabel={`${index + 1}번 대관 단가`}
+                        missing={!price}
                         disabled={pending}
                         maxDigits={8}
-                        onChange={(next) => updateVenue(index, { amount: next })}
+                        onChange={(unitPrice) => updateVenue(index, { unitPrice })}
                       />
                     </div>
+                    <NoteToggle
+                      pressed={tier.noteOn}
+                      disabled={pending}
+                      label="켜면 견적 내용 아래에 적은 문장이 붙습니다."
+                      onToggle={() => updateVenue(index, {
+                        noteOn: !tier.noteOn,
+                        note: tier.noteOn ? '' : tier.note,
+                      })}
+                    >
+                      {tier.noteOn ? (
+                        <input
+                          className={`quote-rules__note${missingNote ? ' quote-rules__note--missing' : ''}`}
+                          value={tier.note}
+                          maxLength={80}
+                          placeholder="*10명 이상 금액 적용"
+                          aria-label={`${index + 1}번 대관 안내 문구`}
+                          aria-invalid={missingNote || undefined}
+                          disabled={pending}
+                          onChange={(event) => updateVenue(index, { note: event.target.value })}
+                        />
+                      ) : null}
+                    </NoteToggle>
                   </RuleCard>
                 </li>
               );
@@ -522,7 +655,8 @@ export default function QuoteRulesEditor({ initial }) {
             onClick={() => commit((prev) => ({
               ...prev,
               venueBooking: {
-                tiers: [...prev.venueBooking.tiers, { max: '', amount: '' }],
+                ...prev.venueBooking,
+                tiers: [...prev.venueBooking.tiers, { max: '', unitPrice: '', noteOn: false, note: '' }],
               },
             }))}
           >
@@ -531,15 +665,16 @@ export default function QuoteRulesEditor({ initial }) {
               <small>
                 {draft.venueBooking.tiers.length >= 8
                   ? '구간은 8칸까지입니다.'
-                  : '더 많은 인원의 대관 금액을 더합니다.'}
+                  : '더 많은 인원의 대관 단가를 더합니다.'}
               </small>
             </span>
           </button>
-          <p className="quote-rules__aside">
-            {venueCeiling
-              ? `${krw.format(venueCeiling + 1)}명부터는 대관 비용이 별도 안내로 나갑니다.`
-              : '인원 상한을 정하면, 그 다음 인원부터는 별도 안내로 나갑니다.'}
-          </p>
+          <VenueBeyond
+            tiers={draft.venueBooking.tiers}
+            beyond={draft.venueBooking.beyond}
+            disabled={pending}
+            onChange={updateBeyond}
+          />
         </div>
       </section>
 

@@ -1270,6 +1270,12 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 }
 
+.quote-rules__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
 .quote-rules__field {
   display: flex;
   flex-direction: column;
@@ -1437,7 +1443,8 @@
 @media (max-width: 960px) {
   .quote-rules__lessons,
   .quote-rules__fields,
-  .quote-rules__fields--area {
+  .quote-rules__fields--area,
+  .quote-rules__modes {
     grid-template-columns: 1fr;
   }
 }

@@ -8,6 +8,7 @@ import {
   quoteRulesFromDraft,
   transportFee,
   venueBookingFee,
+  venueInputCap,
 } from './program-quote-rules.mjs';
 
 test('default lesson price stays 35000 for every headcount', () => {
@@ -72,9 +73,52 @@ test('seoul transport differs from every other region', () => {
   assert.equal(transportFee(DEFAULT_QUOTE_RULES, ''), null);
 });
 
-test('venue booking keeps the headcount ceilings', () => {
-  assert.equal(venueBookingFee(DEFAULT_QUOTE_RULES, 12).amount, 250000);
-  assert.equal(venueBookingFee(DEFAULT_QUOTE_RULES, 31).status, 'manual');
+test('venue booking multiplies the band price and blocks past the last band', () => {
+  const matched = venueBookingFee(DEFAULT_QUOTE_RULES, 12);
+  assert.equal(matched.unitPrice, 250000);
+  assert.equal(matched.amount, 250000 * 12);
+  assert.equal(venueBookingFee(DEFAULT_QUOTE_RULES, 31).status, 'blocked');
+  assert.equal(venueInputCap(DEFAULT_QUOTE_RULES), 30);
+});
+
+test('a venue band can carry a note and the next headcount can use one rate', () => {
+  const draft = quoteRulesDraft(DEFAULT_QUOTE_RULES);
+  draft.venueBooking.tiers[0].noteOn = true;
+  draft.venueBooking.tiers[0].note = '  *10명까지 기본 단가  ';
+  draft.venueBooking.beyond = {
+    mode: 'rate',
+    unitPrice: '12000',
+    noteOn: true,
+    note: '*30명 초과 단가 적용',
+  };
+  const prepared = quoteRulesFromDraft(draft);
+  assert.equal(prepared.ok, true);
+  assert.equal(venueBookingFee(prepared.rules, 8).note, '*10명까지 기본 단가');
+  assert.equal(venueBookingFee(prepared.rules, 8).amount, 150000 * 8);
+  assert.equal(venueBookingFee(prepared.rules, 31).unitPrice, 12000);
+  assert.equal(venueBookingFee(prepared.rules, 31).amount, 12000 * 31);
+  assert.equal(venueBookingFee(prepared.rules, 31).note, '*30명 초과 단가 적용');
+  assert.equal(venueInputCap(prepared.rules), null);
+
+  draft.venueBooking.beyond.note = '   ';
+  assert.equal(quoteRulesFromDraft(draft).ok, false);
+});
+
+test('an older venue amount is read as the per-person price', () => {
+  const prepared = prepareQuoteRules({
+    ...DEFAULT_QUOTE_RULES,
+    venueBooking: {
+      tiers: [
+        { max: 10, amount: 150000 },
+        { max: 30, amount: 350000 },
+      ],
+    },
+  });
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.rules.venueBooking.tiers[0].unitPrice, 150000);
+  assert.equal(prepared.rules.venueBooking.beyond.mode, 'block');
+  assert.equal(venueBookingFee(prepared.rules, 12).amount, 350000 * 12);
+  assert.equal(venueInputCap(prepared.rules), 30);
 });
 
 test('a band saved without a unit price opens as an empty price', () => {

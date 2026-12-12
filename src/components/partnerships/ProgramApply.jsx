@@ -10,6 +10,7 @@ import {
   MATRYOSHKA_PROGRAM,
   PROGRAM_OPTIONS,
   TOTAL_STEPS,
+  VENUE_BOOKING,
   VENUE_OPTIONS,
   buildQuote,
   formatIssuedDate,
@@ -25,7 +26,7 @@ import {
   readCalendarRules,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
-import { prepareQuoteRules } from '@/lib/program-quote-rules.mjs';
+import { prepareQuoteRules, venueInputCap } from '@/lib/program-quote-rules.mjs';
 import { PreferredDateField } from '@/components/partnerships/PreferredDateField';
 import { RegionField } from '@/components/partnerships/RegionField';
 
@@ -393,7 +394,7 @@ async function submitApplication() {
       void submitApplication();
       return;
     }
-    const stepErrors = validateStep(step, form);
+    const stepErrors = validateStep(step, form, quoteRules);
     if (step === 2) {
       const blocked = blockedPreferredDate();
       if (blocked) stepErrors.preferredDate = blocked;
@@ -482,6 +483,7 @@ async function submitApplication() {
                 onToggleAge={toggleAge}
                 slotStatus={slotStatus}
                 slots={slots}
+                headcountCap={form.venue === VENUE_BOOKING ? venueInputCap(quoteRules) : null}
               />
             ) : null}
             {step === 3 ? (
@@ -662,7 +664,7 @@ function StepProgram({ titleId, titleRef, form, errors, onChange, onProgramChang
   );
 }
 
-function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge, slotStatus, slots }) {
+function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge, slotStatus, slots, headcountCap }) {
   const ageLabelId = useId();
   const venueLabelId = useId();
   return (
@@ -684,10 +686,17 @@ function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge
             value={form.headcount}
             aria-invalid={errors.headcount ? true : undefined}
             aria-describedby={errors.headcount ? 'pa-error-headcount' : undefined}
-            onChange={(event) => onChange('headcount', event.target.value.replace(/\D/g, '').slice(0, 4))}
+            onChange={(event) => {
+              const next = event.target.value.replace(/\D/g, '').slice(0, 4);
+              if (headcountCap != null && next && Number(next) > headcountCap) return;
+              onChange('headcount', next);
+            }}
           />
           <span>명</span>
         </div>
+        {headcountCap != null ? (
+          <p className="pa-help">대관을 요청하면 {headcountCap}명까지 입력할 수 있습니다.</p>
+        ) : null}
         <FieldError id="pa-error-headcount" message={errors.headcount} />
       </div>
 
