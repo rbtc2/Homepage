@@ -102,6 +102,18 @@ export function isKnownRegion(name) {
   return BY_NAME.has(String(name ?? '').trim());
 }
 
+export function regionSidos() {
+  const sidos = [];
+  const seen = new Set();
+  for (const entry of ENTRIES) {
+    const sido = entry.name.split(' ')[0];
+    if (!sido || seen.has(sido)) continue;
+    seen.add(sido);
+    sidos.push(sido);
+  }
+  return sidos;
+}
+
 export function matchRegions(query) {
   const needle = compact(query);
   if (!needle) return [];

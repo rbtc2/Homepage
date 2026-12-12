@@ -39,18 +39,22 @@ export default function AdminBreadcrumb() {
   const pathname = usePathname();
 
   if (pathname === '/admin/programs' || pathname.startsWith('/admin/programs/')) {
-    const onClosedDates = pathname === '/admin/programs/closed-dates'
-      || pathname.startsWith('/admin/programs/closed-dates/');
+    const section = pathname === '/admin/programs/closed-dates'
+      || pathname.startsWith('/admin/programs/closed-dates/')
+      ? '일정 설정'
+      : pathname === '/admin/programs/quote' || pathname.startsWith('/admin/programs/quote/')
+        ? '견적 규칙'
+        : '';
     return (
       <nav className="adm-breadcrumb" aria-label="경로">
         <div className="adm-breadcrumb__inner">
           <Link href="/admin" className="adm-breadcrumb__item">관리자</Link>
           <span className="adm-breadcrumb__sep" aria-hidden="true">/</span>
-          {onClosedDates ? (
+          {section ? (
             <>
               <Link href="/admin/programs" className="adm-breadcrumb__item">프로그램 설정</Link>
               <span className="adm-breadcrumb__sep" aria-hidden="true">/</span>
-              <span className="adm-breadcrumb__current">일정 설정</span>
+              <span className="adm-breadcrumb__current">{section}</span>
             </>
           ) : (
             <span className="adm-breadcrumb__current">프로그램 설정</span>

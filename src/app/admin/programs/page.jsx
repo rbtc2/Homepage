@@ -9,6 +9,11 @@ export default function AdminProgramsPage() {
       subtitle="신청자가 보는 프로그램 규칙을 여기서 바꿉니다."
       links={[
         {
+          href: '/admin/programs/quote',
+          title: '견적 규칙',
+          desc: '수업 단가, 인원 구간, 지역 교통비, 장소 대관을 바꿉니다.',
+        },
+        {
           href: '/admin/programs/closed-dates',
           title: '일정 설정',
           desc: '희망 진행일에서 뺄 날짜와, 달력이 열리는 마지막 달을 정합니다.',

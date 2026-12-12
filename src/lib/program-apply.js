@@ -1,5 +1,11 @@
 import { isKnownRegion } from '@/lib/kr-regions.mjs';
 import { PREFERRED_PERIODS, normalizePreferredDates } from '@/lib/program-closed-slots.mjs';
+import {
+  DEFAULT_QUOTE_RULES,
+  lessonTier,
+  transportFee,
+  venueBookingFee,
+} from '@/lib/program-quote-rules.mjs';
 
 export const TOTAL_STEPS = 4;
 
@@ -88,15 +94,7 @@ export function programLabel(value, lesson) {
   return length ? `${base} · ${length}` : base;
 }
 
-export const MATRYOSHKA_UNIT_PRICE = 35000;
-
 const VENUE_BOOKING = '외부 공간 대관 요청 (월드라이츠 예약)';
-
-const VENUE_TIERS = [
-  { max: 10, amount: 150000, label: '10명까지' },
-  { max: 20, amount: 250000, label: '20명까지' },
-  { max: 30, amount: 350000, label: '30명까지' },
-];
 
 const krwFormatter = new Intl.NumberFormat('ko-KR');
 
@@ -150,8 +148,8 @@ export function resolveIssuedOn(input) {
   return `${partValue(parts, 'year')}년 ${partValue(parts, 'month')}월 ${partValue(parts, 'day')}일`;
 }
 
-export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
-  const quote = buildQuote(value);
+export function buildApplicationRecord(value, { issuedOn, receivedAt, rules }) {
+  const quote = buildQuote(value, rules);
   const organization = value.organization || '미입력';
   const program = programLabel(value.program, value.lesson) || value.program;
   const preferred = formatPreferredDates(value.preferredDate);
@@ -194,18 +192,36 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt }) {
   };
 }
 
-export function buildQuote(form) {
+function lessonBasis(tier, headcount) {
+  const product = `${formatKrw(tier.unitPrice)} × ${headcount}명`;
+  if (tier.max === null && tier.min <= 1) return product;
+  if (tier.max === null) return `${tier.min}명부터 · ${product}`;
+  return `${tier.min}–${tier.max}명 · ${product}`;
+}
+
+export function buildQuote(form, rules = DEFAULT_QUOTE_RULES) {
   const headcount = /^\d+$/.test(String(form.headcount ?? '')) ? Number(form.headcount) : null;
   const lines = [];
 
   if (form.program === MATRYOSHKA_PROGRAM && headcount !== null) {
     const length = lessonLabel(form.lesson);
-    lines.push({
-      id: 'program',
-      title: length ? `${MATRYOSHKA_PROGRAM} · ${length}` : MATRYOSHKA_PROGRAM,
-      detail: `${formatKrw(MATRYOSHKA_UNIT_PRICE)} × ${headcount}명`,
-      amount: MATRYOSHKA_UNIT_PRICE * headcount,
-    });
+    const title = length ? `${MATRYOSHKA_PROGRAM} · ${length}` : MATRYOSHKA_PROGRAM;
+    const tier = lessonTier(rules, form.lesson, headcount);
+    if (tier.status === 'priced') {
+      lines.push({
+        id: 'program',
+        title,
+        detail: lessonBasis(tier, headcount),
+        amount: tier.amount,
+      });
+    } else {
+      lines.push({
+        id: 'program',
+        title,
+        detail: '이 인원은 별도로 안내됩니다.',
+        amount: null,
+      });
+    }
   } else if (form.program) {
     lines.push({
       id: 'program',
@@ -215,22 +231,31 @@ export function buildQuote(form) {
     });
   }
 
+  const travel = transportFee(rules, form.region);
+  if (travel) {
+    lines.push({
+      id: 'transport',
+      title: '교통비',
+      detail: travel.label,
+      amount: travel.amount,
+    });
+  }
+
   if (form.venue === VENUE_BOOKING) {
-    const tier = headcount !== null && headcount >= 1
-      ? VENUE_TIERS.find((item) => headcount <= item.max)
-      : undefined;
-    if (tier) {
+    const booking = venueBookingFee(rules, headcount);
+    if (booking.status === 'priced') {
       lines.push({
         id: 'venue',
         title: '외부 공간 대관',
-        detail: tier.label,
-        amount: tier.amount,
+        detail: booking.label,
+        amount: booking.amount,
       });
-    } else if (headcount !== null && headcount > 30) {
+    } else if (booking.status === 'manual') {
+      const ceiling = rules.venueBooking?.tiers?.at(-1)?.max;
       lines.push({
         id: 'venue',
         title: '외부 공간 대관',
-        detail: '30명을 넘으면 대관 비용은 별도로 안내됩니다.',
+        detail: ceiling ? `${ceiling}명을 넘으면 대관 비용은 별도로 안내됩니다.` : '대관 비용은 별도로 안내됩니다.',
         amount: null,
       });
     } else {

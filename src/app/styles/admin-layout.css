@@ -1175,3 +1175,115 @@
     justify-self: center;
   }
 }
+
+.quote-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote-rules__lesson {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.quote-rules__lesson legend {
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.quote-rules ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-rules__band,
+.quote-rules__areas li,
+.quote-rules__venues li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.quote-rules label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.quote-rules input,
+.quote-rules select {
+  width: 6.5rem;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.quote-rules select {
+  width: 12.5rem;
+}
+
+.quote-rules__manual {
+  color: var(--ink);
+}
+
+.quote-rules__manual input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.quote-rules__fallback {
+  margin-top: 4px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.quote-rules__add,
+.quote-rules__band button,
+.quote-rules__areas button,
+.quote-rules__venues button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.quote-rules__add {
+  align-self: flex-start;
+  border-color: transparent;
+  background: transparent;
+  color: #124fa6;
+  font-weight: 700;
+}
+
+.quote-rules__band button,
+.quote-rules__areas button,
+.quote-rules__venues button {
+  margin-left: auto;
+}
+
+.quote-rules button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}

@@ -25,6 +25,7 @@ import {
   readCalendarRules,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
+import { prepareQuoteRules } from '@/lib/program-quote-rules.mjs';
 import { PreferredDateField } from '@/components/partnerships/PreferredDateField';
 import { RegionField } from '@/components/partnerships/RegionField';
 
@@ -110,6 +111,8 @@ function ProgramApplyModal({ onClose }) {
   const [submitError, setSubmitError] = useState('');
   const [slotStatus, setSlotStatus] = useState('loading');
   const [slots, setSlots] = useState({ dates: [], months: [] });
+  const [quoteStatus, setQuoteStatus] = useState('loading');
+  const [quoteRules, setQuoteRules] = useState(null);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -144,6 +147,25 @@ function ProgramApplyModal({ onClose }) {
       })
       .catch(() => {
         if (!cancelled) setSlotStatus('error');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/partnerships/quote-rules')
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((rules) => {
+        if (cancelled) return;
+        const prepared = prepareQuoteRules(rules);
+        if (!prepared.ok) throw new Error('rules');
+        setQuoteRules(prepared.rules);
+        setQuoteStatus('ready');
+      })
+      .catch(() => {
+        if (!cancelled) setQuoteStatus('error');
       });
     return () => {
       cancelled = true;
@@ -364,6 +386,10 @@ async function submitApplication() {
     event.preventDefault();
     if (pdfPending || submitState === 'pending') return;
     if (step === TOTAL_STEPS) {
+      if (quoteStatus !== 'ready') {
+        setSubmitError('견적 규칙을 불러오지 못했습니다. 창을 닫고 다시 열어 주세요.');
+        return;
+      }
       void submitApplication();
       return;
     }
@@ -476,6 +502,8 @@ async function submitApplication() {
                 quoteRef={quoteRef}
                 form={form}
                 issuedOn={issuedAt ? formatIssuedDate(issuedAt) : ''}
+                quoteRules={quoteRules}
+                quoteStatus={quoteStatus}
               />
             ) : null}
           </div>
@@ -510,7 +538,7 @@ async function submitApplication() {
                     setSubmitError('');
                     void downloadQuote();
                   }}
-                  disabled={pdfPending || applying}
+                  disabled={pdfPending || applying || quoteStatus !== 'ready'}
                 >
                   {pdfPending ? 'PDF 만드는 중' : 'PDF 다운로드'}
                 </button>
@@ -518,7 +546,7 @@ async function submitApplication() {
               <button
                 type="submit"
                 className="pa-btn pa-btn--solid"
-                disabled={pdfPending || applying || submitted}
+                disabled={pdfPending || applying || submitted || (step === TOTAL_STEPS && quoteStatus !== 'ready')}
               >
                 {step < TOTAL_STEPS
                   ? '다음'
@@ -838,9 +866,21 @@ function StepContact({ titleId, titleRef, form, errors, onChange }) {
   );
 }
 
-function StepQuote({ titleId, titleRef, quoteRef, form, issuedOn }) {
-  const quote = buildQuote(form);
+function StepQuote({ titleId, titleRef, quoteRef, form, issuedOn, quoteRules, quoteStatus }) {
   const organization = form.organization.trim() || '미입력';
+  if (quoteStatus !== 'ready' || !quoteRules) {
+    return (
+      <div className="pa-step">
+        <h2 id={titleId} ref={titleRef} tabIndex={-1}>견적서</h2>
+        <p className="pa-help">
+          {quoteStatus === 'error'
+            ? '견적 규칙을 불러오지 못했습니다. 창을 닫고 다시 열어 주세요.'
+            : '견적을 계산하고 있습니다.'}
+        </p>
+      </div>
+    );
+  }
+  const quote = buildQuote(form, quoteRules);
 
   return (
     <div className="pa-step">

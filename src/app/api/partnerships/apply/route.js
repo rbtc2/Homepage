@@ -7,6 +7,7 @@ import {
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
 import { listCalendarRules } from '@/lib/program-closed-slots-store';
+import { getQuoteRules } from '@/lib/program-quote-rules-store';
 
 export async function POST(request) {
   let body;
@@ -62,8 +63,19 @@ export async function POST(request) {
     );
   }
 
+  let rules;
   try {
-    await deliverApplication(value, body?.issuedOn, quotePdf);
+    rules = (await getQuoteRules()).rules;
+  } catch (error) {
+    console.error('quote rules check failed', error instanceof Error ? error.message : 'error');
+    return NextResponse.json(
+      { ok: false, message: '견적을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.' },
+      { status: 400 }
+    );
+  }
+
+  try {
+    await deliverApplication(value, body?.issuedOn, quotePdf, rules);
   } catch (error) {
     console.error(
       error?.code === 'config' ? 'program apply is not configured' : 'program apply failed'

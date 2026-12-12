@@ -67,12 +67,13 @@ async function sendApplicationMail(config, record, replyTo, quotePdf, filename) 
   });
 }
 
-export async function deliverApplication(value, issuedOnInput, quotePdf) {
+export async function deliverApplication(value, issuedOnInput, quotePdf, rules) {
   const config = readNotifyConfig();
   const issuedOn = resolveIssuedOn(issuedOnInput);
   const record = buildApplicationRecord(value, {
     issuedOn,
     receivedAt: formatSeoulStamp(),
+    rules,
   });
 
   try {

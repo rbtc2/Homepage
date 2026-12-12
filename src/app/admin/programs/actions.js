@@ -6,6 +6,8 @@ import { ADMIN_SESSION_COOKIE, verifyAdminSession } from '@/lib/admin-session';
 import { actionFail } from '@/lib/admin-action-result';
 import { isRealMonth, prepareClosedSelection } from '@/lib/program-closed-slots.mjs';
 import { replaceClosedSlots, saveOpenThrough } from '@/lib/program-closed-slots-store';
+import { quoteRulesFromDraft } from '@/lib/program-quote-rules.mjs';
+import { saveQuoteRules } from '@/lib/program-quote-rules-store';
 
 async function requireAdmin() {
   const raw = (await cookies()).get(ADMIN_SESSION_COOKIE)?.value;
@@ -33,6 +35,22 @@ export async function saveCalendarSettings({ openThrough, dates, months }) {
       dates: slots.dates,
       months: slots.months,
     };
+  } catch (error) {
+    return actionFail(error);
+  }
+}
+
+export async function saveQuoteSettings(draft) {
+  if (!(await requireAdmin())) {
+    return actionFail('관리자로 로그인한 뒤 다시 시도해 주세요.');
+  }
+  const prepared = quoteRulesFromDraft(draft);
+  if (!prepared.ok) return actionFail(prepared.error);
+
+  try {
+    const rules = await saveQuoteRules(prepared.rules);
+    revalidatePath('/admin/programs/quote');
+    return { ok: true, rules };
   } catch (error) {
     return actionFail(error);
   }
