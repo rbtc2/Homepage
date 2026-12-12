@@ -1,16 +1,14 @@
 import { BRAND_COLORS, CI_PARAGRAPHS } from './about-preview-copy';
 
-export function AboutMark() {
+export function AboutMark({
+  alt = '국제인권연대 월드라이츠 CI 로고',
+  paragraphs = CI_PARAGRAPHS,
+}) {
   return (
     <div className="ao-mark">
-      <img
-        src="/images/ci-logo.svg"
-        width={329}
-        height={51}
-        alt="국제인권연대 월드라이츠 CI 로고"
-      />
+      <img src="/images/ci-logo.svg" width={329} height={51} alt={alt} />
       <div className="ao-mark__copy">
-        {CI_PARAGRAPHS.map((paragraph) => (
+        {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
@@ -18,10 +16,10 @@ export function AboutMark() {
   );
 }
 
-export function AboutColors() {
+export function AboutColors({ label = '브랜드 컬러', colors = BRAND_COLORS }) {
   return (
-    <div className="ao-colors" aria-label="브랜드 컬러">
-      {BRAND_COLORS.map((color) => (
+    <div className="ao-colors" aria-label={label}>
+      {colors.map((color) => (
         <article key={color.id} className={color.className}>
           <p className="ao-colors__name" lang="en">
             {color.name}

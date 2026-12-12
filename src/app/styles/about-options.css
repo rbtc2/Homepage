@@ -143,6 +143,14 @@
   letter-spacing: -0.06em;
 }
 
+.ao-en .ao-b-mission {
+  max-width: 16em;
+}
+
+.ao-en .ao-b-values li {
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+}
+
 .ao-b-mission {
   margin: 0;
   max-width: 12em;
@@ -257,7 +265,8 @@
 
   .ao-mark,
   .ao-colors,
-  .ao-b-values li {
+  .ao-b-values li,
+  .ao-en .ao-b-values li {
     grid-template-columns: 1fr;
   }
 

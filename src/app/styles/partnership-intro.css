@@ -1,11 +1,11 @@
-/* 파트너십 소개 — A안 배치, C안 색·폰트 */
+/* 파트너십 소개 — A안 배치. 배경·선·보조색은 프로그램 페이지와 같은 하늘색 캔버스 */
 
 .pi {
-  --pi-paper: #f7f6f3;
+  --pi-paper: var(--canvas);
   --pi-ink: #111111;
-  --pi-muted: #5f5f5c;
-  --pi-line: #dedcd6;
-  --pi-photo: #e7e6e1;
+  --pi-muted: #5c6d82;
+  --pi-line: var(--line);
+  --pi-photo: #dfe6f0;
   flex: 1;
   background: var(--pi-paper);
   color: var(--pi-ink);
