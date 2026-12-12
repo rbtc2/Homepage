@@ -70,8 +70,6 @@
 .ao-swatches {
   grid-column: 1 / -1;
   margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid var(--ao-line);
 }
 
 .ao-swatches ul {
