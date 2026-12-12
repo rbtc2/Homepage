@@ -12,6 +12,7 @@ import {
   TOTAL_STEPS,
   VENUE_BOOKING,
   VENUE_OPTIONS,
+  addonPriceLabel,
   buildQuote,
   formatIssuedDate,
   formatKrw,
@@ -26,7 +27,7 @@ import {
   readCalendarRules,
   seoulTodayIso,
 } from '@/lib/program-closed-slots.mjs';
-import { prepareQuoteRules, venueInputCap } from '@/lib/program-quote-rules.mjs';
+import { prepareQuoteRules, quoteAddons, venueInputCap } from '@/lib/program-quote-rules.mjs';
 import { PreferredDateField } from '@/components/partnerships/PreferredDateField';
 import { RegionField } from '@/components/partnerships/RegionField';
 
@@ -223,6 +224,18 @@ function ProgramApplyModal({ onClose }) {
       delete next.program;
       if (value !== MATRYOSHKA_PROGRAM) delete next.lesson;
       return next;
+    });
+  }
+
+  function toggleAddon(value) {
+    setForm((prev) => {
+      const selected = prev.addons.includes(value);
+      return {
+        ...prev,
+        addons: selected
+          ? prev.addons.filter((item) => item !== value)
+          : [...prev.addons, value],
+      };
     });
   }
 
@@ -487,8 +500,18 @@ async function submitApplication() {
               />
             ) : null}
             {step === 3 ? (
-              <StepContact
+              <StepOptions
                 key="step-3"
+                titleId={titleId}
+                titleRef={titleRef}
+                addons={quoteAddons(quoteRules)}
+                selected={form.addons}
+                onToggle={toggleAddon}
+              />
+            ) : null}
+            {step === 4 ? (
+              <StepContact
+                key="step-4"
                 titleId={titleId}
                 titleRef={titleRef}
                 form={form}
@@ -496,9 +519,9 @@ async function submitApplication() {
                 onChange={update}
               />
             ) : null}
-            {step === 4 ? (
+            {step === 5 ? (
               <StepQuote
-                key="step-4"
+                key="step-5"
                 titleId={titleId}
                 titleRef={titleRef}
                 quoteRef={quoteRef}
@@ -758,6 +781,55 @@ function StepConditions({ titleId, titleRef, form, errors, onChange, onToggleAge
         />
         <FieldError id="pa-error-preferredDate" message={errors.preferredDate} />
       </div>
+    </div>
+  );
+}
+
+function StepOptions({ titleId, titleRef, addons, selected, onToggle }) {
+  const [openId, setOpenId] = useState(null);
+
+  return (
+    <div className="pa-step">
+      <h2 id={titleId} ref={titleRef} tabIndex={-1}>
+        추가할 옵션을 선택하세요.
+      </h2>
+      <ul className="pa-options">
+        {addons.map((addon) => {
+          const checked = selected.includes(addon.id);
+          const open = openId === addon.id;
+          const descId = `pa-addon-desc-${addon.id}`;
+          return (
+            <li key={addon.id} className={checked ? 'pa-option is-selected' : 'pa-option'}>
+              <label className="pa-option__label">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => onToggle(addon.id)}
+                />
+                <span className="pa-option__name">
+                  {addon.label}
+                  <span className="pa-option__price">({addonPriceLabel(addon)})</span>
+                </span>
+              </label>
+              <button
+                type="button"
+                className="pa-option__info"
+                aria-expanded={open}
+                aria-controls={descId}
+                aria-label={`${addon.label} 설명`}
+                onClick={() => setOpenId((current) => (current === addon.id ? null : addon.id))}
+              >
+                i
+              </button>
+              {open ? (
+                <p className="pa-option__desc" id={descId}>
+                  {addon.description || '등록된 설명이 없습니다.'}
+                </p>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { regionSidos } from '@/lib/kr-regions.mjs';
 import {
+  ADDON_OPTIONS,
   LESSON_PRICE_OPTIONS,
   quoteRulesDraft,
   quoteRulesFromDraft,
@@ -63,11 +64,27 @@ function venueSummary(venue) {
   return `${krw.format(ceiling)}명까지 · 그 다음은 ${next}`;
 }
 
+function addonMeta(id) {
+  return ADDON_OPTIONS.find((addon) => addon.id === id);
+}
+
+function addonSummary(addons) {
+  const press = moneyText(addons?.find((addon) => addon.id === 'press')?.amount);
+  const photo = moneyText(addons?.find((addon) => addon.id === 'photo')?.amount);
+  if (!press || !photo) return '금액을 입력해 주세요.';
+  return `보도자료 +${press} · 촬영 시간당 ${photo}`;
+}
+
+function addonNeedsInput(addons) {
+  return (addons ?? []).some((addon) => !/^\d+$/.test(String(addon.amount ?? '')));
+}
+
 function stepForError(message) {
   if (message.includes('180')) return '180';
   if (message.includes('120')) return '120';
   if (message.includes('교통') || message.includes('이외 지역')) return 'transport';
   if (message.includes('대관') || message.includes('넘는 인원')) return 'venue';
+  if (message.includes('보도자료') || message.includes('사진') || message.includes('옵션')) return 'addons';
   return null;
 }
 
@@ -429,6 +446,15 @@ export default function QuoteRulesEditor({ initial }) {
     }));
   }
 
+  function updateAddon(id, patch) {
+    commit((prev) => ({
+      ...prev,
+      addons: prev.addons.map((addon) => (
+        addon.id === id ? { ...addon, ...patch } : addon
+      )),
+    }));
+  }
+
   function updateBeyond(patch) {
     commit((prev) => ({
       ...prev,
@@ -492,7 +518,7 @@ export default function QuoteRulesEditor({ initial }) {
       ) : null}
 
       <div className="quote-flow" role="group" aria-label="견적 단계">
-        <p className="quote-flow__stem">수업 시간에 따라 갈라진 뒤, 교통비와 대관이 견적에 더해집니다.</p>
+        <p className="quote-flow__stem">수업 시간에 따라 갈라진 뒤, 교통비와 대관, 추가 옵션이 견적에 더해집니다.</p>
         <div className="quote-flow__split">
           <FlowNode
             kicker="1"
@@ -535,6 +561,16 @@ export default function QuoteRulesEditor({ initial }) {
           changed={JSON.stringify(draft.venueBooking) !== JSON.stringify(baseline.venueBooking)}
           pressed={step === 'venue'}
           onClick={() => setStep((current) => (current === 'venue' ? null : 'venue'))}
+        />
+        <div className="quote-flow__line" aria-hidden="true" />
+        <FlowNode
+          kicker="4"
+          title="추가 옵션"
+          detail={addonSummary(draft.addons)}
+          warn={addonNeedsInput(draft.addons)}
+          changed={JSON.stringify(draft.addons) !== JSON.stringify(baseline.addons)}
+          pressed={step === 'addons'}
+          onClick={() => setStep((current) => (current === 'addons' ? null : 'addons'))}
         />
         <div className="quote-flow__line" aria-hidden="true" />
         <p className="quote-flow__sum">견적 합계</p>
@@ -790,6 +826,65 @@ export default function QuoteRulesEditor({ initial }) {
           />
         </div>
       </section>
+      ) : null}
+
+      {step === 'addons' ? (
+        <section className="adm-settings__card" ref={panelRef} aria-labelledby="quote-step-title">
+          <div className="adm-settings__card-hd">
+            <h2 className="adm-settings__card-title" id="quote-step-title" tabIndex={-1}>추가 옵션</h2>
+            <p className="adm-settings__card-desc">
+              신청 3단계에서 고를 수 있는 옵션입니다. 금액과 설명은 여기서 바꿉니다.
+            </p>
+          </div>
+          <div className="adm-settings__card-bd">
+            <ul className="quote-rules__stack">
+              {draft.addons.map((addon) => {
+                const meta = addonMeta(addon.id);
+                const price = moneyText(addon.amount);
+                const hourly = meta?.unit === 'hour';
+                return (
+                  <li key={addon.id}>
+                    <RuleCard
+                      title={meta?.label || '옵션'}
+                      detail={
+                        price
+                          ? (hourly ? `시간당 ${price}` : `+${price}`)
+                          : '금액을 입력해 주세요.'
+                      }
+                      detailWarn={!price}
+                      warn={!price}
+                    >
+                      <div className="quote-rules__fields quote-rules__fields--area">
+                        <NumberField
+                          label={hourly ? '시간당 금액' : '금액'}
+                          suffix="원"
+                          value={addon.amount}
+                          ariaLabel={`${meta?.label || '옵션'} 금액`}
+                          missing={!price}
+                          disabled={pending}
+                          maxDigits={8}
+                          onChange={(amount) => updateAddon(addon.id, { amount })}
+                        />
+                      </div>
+                      <label className="quote-rules__field">
+                        <span>설명</span>
+                        <textarea
+                          className="quote-rules__desc"
+                          value={addon.description}
+                          maxLength={200}
+                          rows={3}
+                          aria-label={`${meta?.label || '옵션'} 설명`}
+                          disabled={pending}
+                          onChange={(event) => updateAddon(addon.id, { description: event.target.value })}
+                        />
+                      </label>
+                    </RuleCard>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
       ) : null}
 
       <div className="closed-board__bar">

@@ -1533,7 +1533,8 @@
   left: 1.05rem;
 }
 
-.quote-rules__note {
+.quote-rules__note,
+.quote-rules__desc {
   width: 100%;
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--line);
@@ -1542,6 +1543,12 @@
   color: var(--ink);
   font: inherit;
   font-size: 0.875rem;
+}
+
+.quote-rules__desc {
+  min-height: 5.5rem;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .quote-rules__remove {

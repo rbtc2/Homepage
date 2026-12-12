@@ -16,6 +16,24 @@ const MAX_HEADCOUNT = 9999;
 const MAX_TIERS = 8;
 const MAX_AREAS = 20;
 const MAX_NOTE = 80;
+const MAX_DESCRIPTION = 200;
+
+export const ADDON_OPTIONS = [
+  {
+    id: 'press',
+    label: '보도자료 작성 및 배포',
+    unit: 'flat',
+    amount: 70000,
+    description: '프로그램 내용을 보도자료로 작성하고 배포하는 비용입니다. 선택하면 견적에 한 번 더해집니다.',
+  },
+  {
+    id: 'photo',
+    label: '전문 사진 촬영',
+    unit: 'hour',
+    amount: 100000,
+    description: '전문 촬영으로 프로그램 현장을 기록하는 비용입니다. 선택하면 1시간 기준으로 견적에 더해집니다.',
+  },
+];
 
 export const DEFAULT_QUOTE_RULES = {
   lessons: {
@@ -38,6 +56,7 @@ export const DEFAULT_QUOTE_RULES = {
     ],
     beyond: { mode: 'block', unitPrice: null, note: '' },
   },
+  addons: ADDON_OPTIONS.map((addon) => ({ ...addon })),
 };
 
 function fail(error) {
@@ -70,6 +89,58 @@ function readNote(value) {
     .replace(/[\u0000-\u001F\u007F]/g, '')
     .trim()
     .slice(0, MAX_NOTE);
+}
+
+function readDescription(value, label) {
+  const text = String(value ?? '').replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  if (text.length > MAX_DESCRIPTION) {
+    return fail(`${label} 설명은 ${MAX_DESCRIPTION}자 이하로 입력해 주세요.`);
+  }
+  return { ok: true, value: text };
+}
+
+function prepareAddons(addons) {
+  const source = Array.isArray(addons) ? addons : [];
+  const prepared = [];
+  for (const fallback of ADDON_OPTIONS) {
+    const saved = source.find((entry) => entry && entry.id === fallback.id);
+    const item = saved ?? fallback;
+    const price = readPrice(item.amount ?? fallback.amount, `${fallback.label} 금액`);
+    if (!price.ok) return price;
+    const description = readDescription(
+      saved && Object.prototype.hasOwnProperty.call(saved, 'description')
+        ? saved.description
+        : fallback.description,
+      fallback.label
+    );
+    if (!description.ok) return description;
+    prepared.push({
+      id: fallback.id,
+      label: fallback.label,
+      unit: fallback.unit,
+      amount: price.value,
+      description: description.value,
+    });
+  }
+  return { ok: true, value: prepared };
+}
+
+export function quoteAddons(rules) {
+  const source = Array.isArray(rules?.addons) ? rules.addons : [];
+  return ADDON_OPTIONS.map((fallback) => {
+    const saved = source.find((entry) => entry && entry.id === fallback.id);
+    const amount = Number.isInteger(saved?.amount) ? saved.amount : fallback.amount;
+    const description = saved && typeof saved.description === 'string'
+      ? saved.description
+      : fallback.description;
+    return {
+      id: fallback.id,
+      label: fallback.label,
+      unit: fallback.unit,
+      amount,
+      description,
+    };
+  });
 }
 
 function rangesOverlap(left, right) {
@@ -206,6 +277,8 @@ export function prepareQuoteRules(input) {
   if (!transport.ok) return transport;
   const venueBooking = prepareVenueBooking(source.venueBooking);
   if (!venueBooking.ok) return venueBooking;
+  const addons = prepareAddons(source.addons);
+  if (!addons.ok) return addons;
 
   return {
     ok: true,
@@ -213,6 +286,7 @@ export function prepareQuoteRules(input) {
       lessons: preparedLessons,
       transport: transport.value,
       venueBooking: venueBooking.value,
+      addons: addons.value,
     },
   };
 }
@@ -257,6 +331,11 @@ export function quoteRulesDraft(rules) {
         note: rules.venueBooking.beyond?.note ?? '',
       },
     },
+    addons: quoteAddons(rules).map((addon) => ({
+      id: addon.id,
+      amount: String(addon.amount),
+      description: addon.description,
+    })),
   };
 }
 
@@ -298,6 +377,13 @@ export function quoteRulesFromDraft(draft) {
         noteOn: Boolean(source.venueBooking?.beyond?.noteOn),
       },
     },
+    addons: Array.isArray(source.addons)
+      ? source.addons.map((addon) => ({
+        id: addon?.id,
+        amount: addon?.amount,
+        description: addon?.description,
+      }))
+      : undefined,
   });
 }
 

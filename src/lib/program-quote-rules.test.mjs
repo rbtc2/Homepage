@@ -152,3 +152,31 @@ test('a checked note is stored and shown with that band', () => {
   draft.lessons['120'][0].note = '   ';
   assert.equal(quoteRulesFromDraft(draft).ok, false);
 });
+
+test('rules saved before addons still load the default options', () => {
+  const { addons, ...stored } = DEFAULT_QUOTE_RULES;
+  const prepared = prepareQuoteRules(stored);
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.rules.addons[0].id, 'press');
+  assert.equal(prepared.rules.addons[0].amount, 70000);
+  assert.equal(prepared.rules.addons[1].id, 'photo');
+  assert.equal(prepared.rules.addons[1].unit, 'hour');
+  assert.equal(prepared.rules.addons[1].amount, 100000);
+  assert.match(prepared.rules.addons[0].description, /보도자료/);
+});
+
+test('addon price and description can be changed from the draft', () => {
+  const draft = quoteRulesDraft(DEFAULT_QUOTE_RULES);
+  draft.addons[0].amount = '80000';
+  draft.addons[0].description = '  배포 범위는 신청 후 안내합니다.  ';
+  draft.addons[1].amount = '120000';
+  const prepared = quoteRulesFromDraft(draft);
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.rules.addons[0].amount, 80000);
+  assert.equal(prepared.rules.addons[0].description, '배포 범위는 신청 후 안내합니다.');
+  assert.equal(prepared.rules.addons[1].amount, 120000);
+  assert.equal(prepared.rules.addons[1].label, '전문 사진 촬영');
+
+  draft.addons[0].amount = '';
+  assert.equal(quoteRulesFromDraft(draft).ok, false);
+});

@@ -3,12 +3,13 @@ import { PREFERRED_PERIODS, normalizePreferredDates } from '@/lib/program-closed
 import {
   DEFAULT_QUOTE_RULES,
   lessonTier,
+  quoteAddons,
   transportFee,
   venueBookingFee,
   venueInputCap,
 } from '@/lib/program-quote-rules.mjs';
 
-export const TOTAL_STEPS = 4;
+export const TOTAL_STEPS = 5;
 
 export const MATRYOSHKA_PROGRAM = '나만의 마트료시카';
 
@@ -60,6 +61,7 @@ export const EMPTY_APPLICATION = {
   region: '',
   venue: '',
   preferredDate: [],
+  addons: [],
   organization: '',
   name: '',
   phone: '',
@@ -73,7 +75,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEP_KEYS = {
   1: ['program', 'lesson', 'groupType'],
   2: ['headcount', 'ageGroups', 'region', 'venue', 'preferredDate'],
-  3: ['organization', 'name', 'phone', 'email', 'note', 'privacy'],
+  3: [],
+  4: ['organization', 'name', 'phone', 'email', 'note', 'privacy'],
 };
 
 function cleanText(value, max) {
@@ -101,6 +104,11 @@ const krwFormatter = new Intl.NumberFormat('ko-KR');
 
 export function formatKrw(amount) {
   return `${krwFormatter.format(amount)}원`;
+}
+
+export function addonPriceLabel(addon) {
+  const money = formatKrw(addon.amount);
+  return addon.unit === 'hour' ? `시간당 ${money}` : `+${money}`;
 }
 
 export function formatIssuedDate(date) {
@@ -155,6 +163,10 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt, rules }) {
   const program = programLabel(value.program, value.lesson) || value.program;
   const preferred = formatPreferredDates(value.preferredDate);
   const ages = value.ageGroups.join(', ');
+  const selectedAddons = quoteAddons(rules).filter((addon) => value.addons?.includes(addon.id));
+  const addonText = selectedAddons.length > 0
+    ? selectedAddons.map((addon) => addon.label).join(', ')
+    : '없음';
   const note = value.note || '없음';
   const quoteLines = quote.lines.map((line) => {
     const amount = line.amount === null ? '별도 안내' : formatKrw(line.amount);
@@ -177,6 +189,7 @@ export function buildApplicationRecord(value, { issuedOn, receivedAt, rules }) {
     ['희망 진행 지역', value.region],
     ['진행 장소', value.venue],
     ['희망 진행일', preferred],
+    ['추가 옵션', addonText],
     ['추가 요청사항', note],
   ];
 
@@ -258,6 +271,19 @@ export function buildQuote(form, rules = DEFAULT_QUOTE_RULES) {
       title: '장소',
       detail: `${form.venue} · 추가 비용 없음`,
       amount: 0,
+    });
+  }
+
+  const selected = new Set(Array.isArray(form.addons) ? form.addons : []);
+  for (const addon of quoteAddons(rules)) {
+    if (!selected.has(addon.id)) continue;
+    lines.push({
+      id: `addon-${addon.id}`,
+      title: addon.label,
+      detail: addon.unit === 'hour'
+        ? `1시간 × ${formatKrw(addon.amount)}`
+        : '1회',
+      amount: addon.amount,
     });
   }
 
@@ -358,6 +384,9 @@ export function validateApplication(input, rules = null) {
   const preferredDate = preferred.ok ? preferred.dates : [];
   if (!preferred.ok) errors.preferredDate = preferred.error;
 
+  const addonInput = Array.isArray(source.addons) ? source.addons : [];
+  const addons = quoteAddons(rules).map((addon) => addon.id).filter((id) => addonInput.includes(id));
+
   const organization = cleanText(source.organization, 80);
   const name = cleanText(source.name, 40);
   if (!name) errors.name = '신청자 성함을 입력해 주세요.';
@@ -389,6 +418,7 @@ export function validateApplication(input, rules = null) {
       region,
       venue,
       preferredDate,
+      addons,
       organization,
       name,
       phone,
@@ -408,8 +438,8 @@ export function validateStep(step, input, rules = null) {
 }
 
 export function firstStepWithErrors(errors) {
-  for (const step of [1, 2, 3]) {
+  for (const step of [1, 2, 3, 4]) {
     if ((STEP_KEYS[step] ?? []).some((key) => errors[key])) return step;
   }
-  return 3;
+  return 4;
 }
