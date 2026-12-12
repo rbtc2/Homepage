@@ -41,72 +41,21 @@ export function DurationToggle({ options, label }) {
   );
 }
 
-export function DurationReadout({ label, options }) {
+export function ActivitySet({ title, items }) {
   const { duration } = useDuration();
-  const current = options.find((option) => option.id === duration);
+  const visible = items.filter((item) => !item.only || item.only === duration);
 
   return (
-    <p className="pd-readout">
-      <span>{label}</span>
-      <strong>{current?.label}</strong>
-    </p>
-  );
-}
-
-export function DurationCards({ options, label }) {
-  const { duration, setDuration } = useDuration();
-
-  return (
-    <div className="pd-cards" role="radiogroup" aria-label={label}>
-      {options.map((option) => {
-        const on = duration === option.id;
-        return (
-          <button
-            key={option.id}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            className={on ? 'pd-card is-on' : 'pd-card'}
-            onClick={() => setDuration(option.id)}
-          >
-            <span>{label}</span>
-            <strong>{option.label}</strong>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-export function Timetable({ title, note, rowsByDuration, controls = null, plain = false }) {
-  const { duration } = useDuration();
-  const rows = rowsByDuration[duration] ?? [];
-  const body = (
-    <>
-      <div className="pd-timehead">
-        <h2 id="pd-timetable-title">{title}</h2>
-        {controls}
-      </div>
-      <p className="pd-note">{note}</p>
-      <ol className="pd-times" aria-live="polite">
-        {rows.map((row) => (
-          <li key={`${duration}-${row[0]}`}>
-            <b>{row[0]}</b>
-            <strong>{row[1]}</strong>
-            <span>{row[2]}</span>
+    <section className="pd-block" aria-labelledby="pd-includes-title">
+      <h2 id="pd-includes-title">{title}</h2>
+      <ul className="pd-acts">
+        {visible.map((item) => (
+          <li key={item.id}>
+            {item.label}
+            {item.note ? <small>{item.note}</small> : null}
           </li>
         ))}
-      </ol>
-    </>
-  );
-
-  if (plain) {
-    return <section aria-labelledby="pd-timetable-title">{body}</section>;
-  }
-
-  return (
-    <section className="pd-band" aria-labelledby="pd-timetable-title">
-      <div className="pp-wrap">{body}</div>
+      </ul>
     </section>
   );
 }

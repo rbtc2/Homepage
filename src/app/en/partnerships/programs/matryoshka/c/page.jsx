@@ -1,14 +1,5 @@
-import { DetailShell } from '@/components/partnerships/program-detail/DetailShell';
-import { LayoutC } from '@/components/partnerships/program-detail/LayoutC';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Draft C · A matryoshka of your own',
-};
-
-export default function MatryoshkaDraftCPage() {
-  return (
-    <DetailShell>
-      <LayoutC locale="en" />
-    </DetailShell>
-  );
+export default function Page() {
+  redirect('/en/partnerships/programs/matryoshka');
 }

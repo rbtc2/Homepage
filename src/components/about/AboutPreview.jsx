@@ -18,18 +18,30 @@ export function AboutMark({
 
 export function AboutColors({ label = '브랜드 컬러', colors = BRAND_COLORS }) {
   return (
-    <div className="ao-colors" aria-label={label}>
-      {colors.map((color) => (
-        <article key={color.id} className={color.className}>
-          <p className="ao-colors__name" lang="en">
-            {color.name}
-          </p>
-          <p className="ao-colors__hex" translate="no">
-            {color.hex}
-          </p>
-          <p className="ao-colors__line">{color.detail}</p>
-        </article>
-      ))}
-    </div>
+    <section className="ao-swatches" aria-labelledby="ao-swatches-heading">
+      <h2 id="ao-swatches-heading">{label}</h2>
+      <ul>
+        {colors.map((color) => (
+          <li key={color.id}>
+            <span
+              className="ao-swatches__chip"
+              style={{ background: color.hex }}
+              aria-hidden="true"
+            />
+            <div>
+              <p className="ao-swatches__meta">
+                <span className="ao-swatches__name" lang="en">
+                  {color.name}
+                </span>
+                <span className="ao-swatches__hex" translate="no">
+                  {color.hex}
+                </span>
+              </p>
+              <p className="ao-swatches__detail">{color.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

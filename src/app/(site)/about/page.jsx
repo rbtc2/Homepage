@@ -62,11 +62,12 @@ export default function AboutPage() {
 
       <section className="ao-b-mark" aria-label="로고">
         <div className="ao-wrap">
-          <AboutMark />
+          <div className="ao-identity">
+            <AboutMark />
+            <AboutColors />
+          </div>
         </div>
       </section>
-
-      <AboutColors />
     </main>
   );
 }

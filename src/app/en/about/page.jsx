@@ -121,11 +121,12 @@ export default function EnAboutPage() {
 
       <section className="ao-b-mark" aria-label="Logo">
         <div className="ao-wrap">
-          <AboutMark alt="WORLD RIGHTS CI logo" paragraphs={CI_PARAGRAPHS} />
+          <div className="ao-identity">
+            <AboutMark alt="WORLD RIGHTS CI logo" paragraphs={CI_PARAGRAPHS} />
+            <AboutColors label="Brand colors" colors={BRAND_COLORS} />
+          </div>
         </div>
       </section>
-
-      <AboutColors label="Brand colors" colors={BRAND_COLORS} />
     </main>
   );
 }
