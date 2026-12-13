@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
+import { CollaborateButton, CollaborationProvider } from '@/components/partnerships/CollaborationProposal';
 import { partnershipHeader } from '@/lib/page-header';
 
 export const metadata = {
@@ -59,6 +60,7 @@ export default function PartnershipsIntroPage() {
         </div>
       </section>
 
+      <CollaborationProvider locale="ko">
       <section className="pi-programs" aria-labelledby="pi-programs-title">
         <div className="pi-wrap">
           <div className="pi-programs__head">
@@ -90,23 +92,6 @@ export default function PartnershipsIntroPage() {
             </div>
           </article>
 
-          <article className="pi-program pi-program--open">
-            <p className="pi-num" aria-hidden="true">
-              02
-            </p>
-            <div>
-              <p className="pi-index">02 — Open Partnership</p>
-              <h3>새로운 협업의 가능성</h3>
-              <p>
-                기업 사회공헌, 공동 캠페인, 교육, 콘텐츠 제작 등 월드라이츠와 함께 새로운 변화를
-                기획해 보세요.
-              </p>
-              <button className="pi-btn" type="button">
-                협업 제안하기
-              </button>
-            </div>
-          </article>
-
           <div className="pi-close">
             <p className="pi-kicker">Let&apos;s Work Together</p>
             <h2>
@@ -114,12 +99,11 @@ export default function PartnershipsIntroPage() {
               <br />
               새로운 변화의 시작이 됩니다.
             </h2>
-            <button className="pi-btn" type="button">
-              월드라이츠와 협업하기
-            </button>
+            <CollaborateButton>월드라이츠와 협업하기</CollaborateButton>
           </div>
         </div>
       </section>
+      </CollaborationProvider>
     </main>
   );
 }

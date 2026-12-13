@@ -185,18 +185,6 @@
   padding-bottom: 3px;
 }
 
-.pi-program--open {
-  grid-template-columns: 120px minmax(0, 1fr);
-}
-
-.pi-num {
-  margin: 0;
-  font-size: 56px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
 .pi-btn {
   display: inline-flex;
   align-items: center;
@@ -244,8 +232,7 @@
 
   .pi-hero,
   .pi-approach__grid,
-  .pi-program,
-  .pi-program--open {
+  .pi-program {
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -256,5 +243,353 @@
 
   .pi-hero .pi-photo {
     max-width: 420px;
+  }
+}
+
+/* 협업 제안 모달 — 보내기 없이 화면만 */
+
+.pi-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: var(--font-noto), "Noto Sans KR", system-ui, sans-serif;
+  color: #111111;
+}
+
+.pi-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 20, 36, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.pi-modal__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 48px rgba(12, 20, 36, 0.16);
+}
+
+.pi-modal__head {
+  position: relative;
+  flex: none;
+  padding: 32px 56px 20px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pi-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5c6d82;
+  cursor: pointer;
+}
+
+.pi-modal__close:hover {
+  color: #111111;
+}
+
+.pi-modal__kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pi-modal h2 {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.045em;
+}
+
+.pi-modal__lead {
+  max-width: 38em;
+  margin: 16px 0 0;
+  color: #5c6d82;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.pi-modal__form {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 32px 32px;
+}
+
+.pi-modal__required {
+  margin: 20px 0 0;
+  color: #5c6d82;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.pi-modal__required span,
+.pi-modal__req {
+  margin-left: 2px;
+  color: #111111;
+}
+
+.pi-modal__section {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.pi-modal h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.pi-modal__num {
+  margin-right: 8px;
+  color: #5c6d82;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.pi-modal__hint,
+.pi-modal__consent-note,
+.pi-modal__footnote {
+  margin: 8px 0 0;
+  color: #5c6d82;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pi-modal__types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pi-modal__type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.pi-modal__type.is-on {
+  border-color: #111111;
+  background: var(--canvas);
+}
+
+.pi-modal__type input,
+.pi-modal__consent input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid #111111;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.pi-modal__type input:checked,
+.pi-modal__consent input:checked {
+  background: #111111;
+}
+
+.pi-modal__type input:checked::after,
+.pi-modal__consent input:checked::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.pi-modal__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+  margin-top: 18px;
+}
+
+.pi-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pi-modal__field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #111111;
+  font: inherit;
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.pi-modal__field input:focus-visible,
+.pi-modal__type:focus-within,
+.pi-modal__consent:focus-within,
+.pi-modal__file:focus-within,
+.pi-modal__close:focus-visible,
+.pi-modal__submit:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pi-modal__opt {
+  margin-left: 6px;
+  color: #5c6d82;
+  font-weight: 400;
+}
+
+.pi-modal__file-block {
+  margin-top: 18px;
+}
+
+.pi-modal__file-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pi-modal__file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 8px 8px 8px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.pi-modal__file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pi-modal__file-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #111111;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pi-modal__file-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #5c6d82;
+  font-size: 14px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pi-modal__foot {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.pi-modal__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.pi-modal__consent input {
+  margin-top: 2px;
+}
+
+.pi-modal__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pi-modal__submit:hover,
+.pi-modal__type:hover {
+  opacity: 0.72;
+}
+
+.pi-modal__footnote {
+  margin-top: 12px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .pi-modal {
+    padding: 12px;
+  }
+
+  .pi-modal__head,
+  .pi-modal__form {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .pi-modal__types,
+  .pi-modal__fields {
+    grid-template-columns: 1fr;
   }
 }

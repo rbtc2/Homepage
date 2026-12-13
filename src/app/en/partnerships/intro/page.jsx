@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
+import { CollaborateButton, CollaborationProvider } from '@/components/partnerships/CollaborationProposal';
 import { partnershipHeader } from '@/lib/page-header';
 
 export const metadata = {
@@ -60,6 +61,7 @@ export default function EnPartnershipsIntroPage() {
         </div>
       </section>
 
+      <CollaborationProvider locale="en">
       <section className="pi-programs" aria-labelledby="pi-programs-title">
         <div className="pi-wrap">
           <div className="pi-programs__head">
@@ -92,23 +94,6 @@ export default function EnPartnershipsIntroPage() {
             </div>
           </article>
 
-          <article className="pi-program pi-program--open">
-            <p className="pi-num" aria-hidden="true">
-              02
-            </p>
-            <div>
-              <p className="pi-index">02 — Open Partnership</p>
-              <h3>New possibilities for collaboration</h3>
-              <p>
-                Corporate social contribution, joint campaigns, education, content — plan a new
-                change with World Rights.
-              </p>
-              <button className="pi-btn" type="button">
-                Propose a collaboration
-              </button>
-            </div>
-          </article>
-
           <div className="pi-close">
             <p className="pi-kicker">Let&apos;s Work Together</p>
             <h2>
@@ -116,12 +101,11 @@ export default function EnPartnershipsIntroPage() {
               <br />
               is where a new change begins.
             </h2>
-            <button className="pi-btn" type="button">
-              Collaborate with World Rights
-            </button>
+            <CollaborateButton>Collaborate with World Rights</CollaborateButton>
           </div>
         </div>
       </section>
+      </CollaborationProvider>
     </main>
   );
 }
