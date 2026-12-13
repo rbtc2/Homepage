@@ -8,14 +8,10 @@ import {
 import { isEnPath } from '@/lib/i18n';
 import { navKeyForPath, normalizeLockedNavKeys } from '@/lib/nav-visibility';
 
-const LOCK_TTL_MS = 10_000;
-let lockCache = { at: 0, keys: [] };
-
 async function getLockedNavKeys() {
-  if (Date.now() - lockCache.at < LOCK_TTL_MS) return lockCache.keys;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return lockCache.keys;
+  if (!url || !key) return [];
   try {
     const response = await fetch(
       `${url}/rest/v1/site_settings?id=eq.1&select=nav_locked`,
@@ -27,16 +23,11 @@ async function getLockedNavKeys() {
         cache: 'no-store',
       }
     );
-    if (!response.ok) {
-      lockCache = { at: Date.now(), keys: [] };
-      return [];
-    }
+    if (!response.ok) return [];
     const rows = await response.json();
-    const keys = normalizeLockedNavKeys(rows?.[0]?.nav_locked);
-    lockCache = { at: Date.now(), keys };
-    return keys;
+    return normalizeLockedNavKeys(rows?.[0]?.nav_locked);
   } catch {
-    return lockCache.keys;
+    return [];
   }
 }
 

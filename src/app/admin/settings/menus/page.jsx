@@ -33,6 +33,7 @@ export default async function AdminMenuVisibilityPage() {
       ) : null}
 
       <MenuVisibilityForm
+        key={`${keys.join('\n')}::${lockedKeys.join('\n')}`}
         tree={navVisibilityTree()}
         initialHiddenKeys={keys}
         initialLockedKeys={lockedKeys}

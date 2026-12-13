@@ -100,13 +100,21 @@ export default function PartnershipsIntroPage() {
           </article>
 
           <div className="pi-close">
-            <p className="pi-kicker">Let&apos;s Work Together</p>
-            <h2>
-              당신의 아이디어가
-              <br />
-              새로운 변화의 시작이 됩니다.
-            </h2>
-            <CollaborateButton>월드라이츠와 협업하기</CollaborateButton>
+            <div>
+              <p className="pi-kicker">Work With Us</p>
+              <h2>
+                더 큰 변화는
+                <br />
+                함께할 때 시작됩니다.
+              </h2>
+            </div>
+            <div>
+              <p className="pi-close__note">
+                월드라이츠는 새로운 가능성을 발견하고 사회적 변화를 만들어갈 개인, 기업, 기관 및
+                단체와의 협력을 기다립니다.
+              </p>
+              <CollaborateButton>월드라이츠와 협업하기</CollaborateButton>
+            </div>
           </div>
         </div>
       </section>

@@ -102,13 +102,21 @@ export default function EnPartnershipsIntroPage() {
           </article>
 
           <div className="pi-close">
-            <p className="pi-kicker">Let&apos;s Work Together</p>
-            <h2>
-              Your idea
-              <br />
-              is where a new change begins.
-            </h2>
-            <CollaborateButton>Collaborate with World Rights</CollaborateButton>
+            <div>
+              <p className="pi-kicker">Work With Us</p>
+              <h2>
+                Greater change
+                <br />
+                begins when we work together.
+              </h2>
+            </div>
+            <div>
+              <p className="pi-close__note">
+                World Rights welcomes individuals, companies, institutions, and organizations ready
+                to discover new possibilities and create social change.
+              </p>
+              <CollaborateButton>Collaborate with World Rights</CollaborateButton>
+            </div>
           </div>
         </div>
       </section>

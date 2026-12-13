@@ -31,9 +31,11 @@ export async function updateSiteFooterSettings({
     updated_at: new Date().toISOString(),
   };
 
+  const { id, ...fields } = row;
   const { error } = await getSupabaseAdmin()
     .from('site_settings')
-    .upsert(row, { onConflict: 'id' });
+    .update(fields)
+    .eq('id', id);
 
   if (error) throw new Error(error.message);
 

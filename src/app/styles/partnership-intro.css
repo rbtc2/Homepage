@@ -211,18 +211,35 @@
 }
 
 .pi-close {
-  padding: 108px 0 120px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  margin: 72px 0 88px;
+  padding: 62px 54px;
+  background: #f1f5fa;
+  text-align: left;
 }
 
 .pi-close h2 {
-  margin: 18px auto 0;
+  margin: 0;
+}
+
+.pi-close .pi-kicker {
+  color: #0071ce;
+}
+
+.pi-close__note {
+  margin: 0 0 25px;
+  color: #536273;
+  font-size: 17px;
+  line-height: 1.8;
 }
 
 .pi-close .pi-btn {
-  margin-top: 36px;
+  margin-top: 0;
   background: var(--pi-ink);
-  color: var(--pi-paper);
+  color: #fff;
 }
 
 @media (max-width: 860px) {
@@ -243,6 +260,13 @@
 
   .pi-hero .pi-photo {
     max-width: 420px;
+  }
+
+  .pi-close {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin: 48px 0 56px;
+    padding: 30px 24px;
   }
 }
 
