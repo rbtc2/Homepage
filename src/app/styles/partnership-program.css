@@ -144,6 +144,10 @@
   border-color: var(--pp-line);
 }
 
+.pp .pd-tabs .pd-wrap {
+  padding-bottom: 0;
+}
+
 .pp .pd-tabs a {
   color: var(--pp-muted);
 }
