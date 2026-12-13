@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
@@ -59,10 +60,13 @@ export default function PartnershipProgramsPage() {
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="페이지 목차" />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <div className="pp-nameplate">
-            <p className="pp-nameplate__place">프로그램</p>
-            <p className="pp-nameplate__name">Culture for Impact</p>
-          </div>
+          <PartnershipTrail
+            ariaLabel="위치"
+            items={[
+              { label: '파트너십', href: '/partnerships/intro' },
+              { label: 'Culture for Impact' },
+            ]}
+          />
           <h1>
             우리의 즐거운 하루가,
             <br />

@@ -1,3 +1,5 @@
+import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
+
 export const metadata = {
   title: '소개 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
   description:
@@ -9,7 +11,7 @@ export default function PartnershipsIntroPage() {
     <main className="pi" role="main">
       <section className="pi-hero pi-wrap">
         <div className="pi-hero__copy">
-          <p className="pi-kicker">01 / Partnership</p>
+          <PartnershipTrail ariaLabel="위치" items={[{ label: '파트너십' }]} />
           <div>
             <h1>
               더 나은 세상을 만드는

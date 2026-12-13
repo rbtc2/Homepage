@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
@@ -57,10 +58,13 @@ export default function EnPartnershipProgramsPage() {
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="Page sections" />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <div className="pp-nameplate">
-            <p className="pp-nameplate__place">Programs</p>
-            <p className="pp-nameplate__name">Culture for Impact</p>
-          </div>
+          <PartnershipTrail
+            ariaLabel="Breadcrumb"
+            items={[
+              { label: 'Partnerships', href: '/en/partnerships/intro' },
+              { label: 'Culture for Impact' },
+            ]}
+          />
           <h1>
             A joyful day for us,
             <br />

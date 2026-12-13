@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
+import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
 import { ApplyButton } from '@/components/partnerships/program-detail/ApplyButton';
 import { detailCopy } from '@/components/partnerships/program-detail/content';
 import { Lines } from '@/components/partnerships/program-detail/Lines';
@@ -14,19 +14,10 @@ export function ProgramDetail({ locale }) {
   return (
     <main className="pd">
       <div className="pd-wrap">
-        <p className="pd-crumb">
-          <Link href={copy.homeHref}>{copy.crumbHome}</Link>
-          <span aria-hidden="true"> / </span>
-          <span>{copy.crumbPartnership}</span>
-          <span aria-hidden="true"> / </span>
-          <Link href={copy.programsHref}>{copy.crumbPrograms}</Link>
-          <span aria-hidden="true"> / </span>
-          <span>{copy.crumbHere}</span>
-        </p>
+        <PartnershipTrail ariaLabel={copy.trailAria} items={copy.trail} />
 
         <header className="pd-hero">
           <div className="pd-hero__copy">
-            <p className="pd-kicker">{copy.heroEyebrow}</p>
             <p className="pd-tag">{copy.tag}</p>
             <h1>
               {copy.titleLines.map((line, index) => (

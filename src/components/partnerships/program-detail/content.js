@@ -3,14 +3,13 @@ export function detailCopy(locale) {
 }
 
 const KO = {
-  crumbHome: '홈',
-  crumbPartnership: '파트너십',
-  crumbPrograms: '프로그램',
-  crumbHere: '마트료시카',
-  homeHref: '/',
-  programsHref: '/partnerships/programs',
+  trailAria: '위치',
+  trail: [
+    { label: '파트너십', href: '/partnerships/intro' },
+    { label: 'Culture for Impact', href: '/partnerships/programs' },
+    { label: '마트료시카' },
+  ],
   pageTitle: '나만의 마트료시카 만들기',
-  heroEyebrow: 'Culture for Impact',
   tag: '러시아 · 문화예술 체험',
   titleLines: ['나만의', '마트료시카 만들기'],
   subtitle: 'Create Your Own Matryoshka',
@@ -163,14 +162,13 @@ const KO = {
 };
 
 const EN = {
-  crumbHome: 'Home',
-  crumbPartnership: 'Partnerships',
-  crumbPrograms: 'Programs',
-  crumbHere: 'Matryoshka',
-  homeHref: '/en',
-  programsHref: '/en/partnerships/programs',
+  trailAria: 'Breadcrumb',
+  trail: [
+    { label: 'Partnerships', href: '/en/partnerships/intro' },
+    { label: 'Culture for Impact', href: '/en/partnerships/programs' },
+    { label: 'Matryoshka' },
+  ],
   pageTitle: 'Create Your Own Matryoshka',
-  heroEyebrow: 'Culture for Impact',
   tag: 'Russia · Arts and culture',
   titleLines: ['Create Your Own', 'Matryoshka'],
   subtitle: '나만의 마트료시카 만들기',

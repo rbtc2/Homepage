@@ -1,3 +1,5 @@
+import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
+
 export const metadata = {
   title: 'About',
   description:
@@ -9,7 +11,7 @@ export default function EnPartnershipsIntroPage() {
     <main className="pi" role="main">
       <section className="pi-hero pi-wrap">
         <div className="pi-hero__copy">
-          <p className="pi-kicker">01 / Partnership</p>
+          <PartnershipTrail ariaLabel="Breadcrumb" items={[{ label: 'Partnerships' }]} />
           <div>
             <h1>
               A better partnership
