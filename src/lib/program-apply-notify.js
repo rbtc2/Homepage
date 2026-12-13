@@ -75,6 +75,27 @@ async function sendApplicationMail(config, record, replyTo, quotePdf, filename) 
   });
 }
 
+export async function deliverCollaborationProposal({ replyTo, subject, text, attachments = [] }) {
+  const config = readNotifyConfig();
+  const transporter = createTransport(config);
+
+  try {
+    await transporter.sendMail({
+      from: { name: '월드라이츠', address: config.smtpFrom },
+      to: NOTIFY_EMAIL,
+      replyTo,
+      subject,
+      text,
+      attachments,
+    });
+  } catch (error) {
+    console.error('collaboration proposal mail failed', error?.code || 'error');
+    const deliveryError = new Error('delivery');
+    deliveryError.code = 'delivery';
+    throw deliveryError;
+  }
+}
+
 export async function deliverApplication(value, issuedOnInput, quotePdf, rules) {
   const config = readNotifyConfig();
   const issuedOn = resolveIssuedOn(issuedOnInput);

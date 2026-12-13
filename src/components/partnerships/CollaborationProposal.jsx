@@ -2,24 +2,20 @@
 
 import { createContext, use, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import {
+  isProposalEmail,
+  MAX_PROPOSAL_BYTES,
+  proposalContentType,
+  PROPOSAL_TYPES,
+} from '@/lib/collaboration-proposal';
 
 const CollaborationContext = createContext(null);
-
-const TYPES = [
-  { id: 'esg', ko: '기업 사회공헌·ESG', en: 'Corporate social contribution · ESG' },
-  { id: 'project', ko: '공동사업·프로젝트', en: 'Joint project' },
-  { id: 'education', ko: '교육·캠페인', en: 'Education · campaign' },
-  { id: 'content', ko: '콘텐츠·홍보 협업', en: 'Content · communications' },
-  { id: 'support', ko: '후원·자원 지원', en: 'Sponsorship · in-kind support' },
-  { id: 'network', ko: '업무협약·네트워크', en: 'Agreement · network' },
-  { id: 'other', ko: '기타 협업 제안', en: 'Another proposal' },
-  { id: 'undecided', ko: '아직 정해지지 않았어요', en: 'Not decided yet' },
-];
+const TYPES = PROPOSAL_TYPES;
 
 const COPY = {
   ko: {
     close: '닫기',
-    kicker: "Let's Work Together",
+    kicker: 'Work With Us',
     title: ['새로운 변화를,', '함께 만들어가요.'],
     lead: '월드라이츠와 함께하고 싶은 아이디어가 있으신가요? 작은 제안부터 새로운 프로젝트까지, 다양한 협업의 가능성을 기다립니다.',
     required: '필수 입력 항목',
@@ -36,7 +32,13 @@ const COPY = {
     fileOptional: '선택',
     fileButton: '파일 선택',
     fileEmpty: '선택된 파일 없음',
-    fileHint: 'PDF, DOCX, PPTX 등 · 최대 10MB (실제 구현 시 적용)',
+    fileHint: 'PDF, DOC, DOCX, PPT, PPTX · 최대 3.5MB',
+    fileSize: '첨부파일은 3.5MB 이하만 보낼 수 있습니다.',
+    fileType: 'PDF, DOC, DOCX, PPT, PPTX 파일만 첨부할 수 있습니다.',
+    missing: '필수 항목을 확인해 주세요.',
+    sendError: '잠시 오류가 발생했습니다. 다시 시도해 주세요.',
+    sending: '보내는 중',
+    sent: '제안이 전달되었습니다.',
     consent: '개인정보 수집 및 이용에 동의합니다.',
     consentRequired: '필수',
     consentNote: '수집된 정보는 협업 문의 검토 및 회신을 위해 사용됩니다.',
@@ -45,7 +47,7 @@ const COPY = {
   },
   en: {
     close: 'Close',
-    kicker: "Let's Work Together",
+    kicker: 'Work With Us',
     title: ['A new change,', 'made together.'],
     lead: 'Do you have an idea to pursue with World Rights? From a small suggestion to a new project, we welcome many kinds of collaboration.',
     required: 'Required',
@@ -62,7 +64,13 @@ const COPY = {
     fileOptional: 'optional',
     fileButton: 'Choose file',
     fileEmpty: 'No file selected',
-    fileHint: 'PDF, DOCX, PPTX, and similar · up to 10MB (applied when sending is connected)',
+    fileHint: 'PDF, DOC, DOCX, PPT, PPTX · up to 3.5MB',
+    fileSize: 'Please attach a file of 3.5MB or less.',
+    fileType: 'Please attach a PDF, DOC, DOCX, PPT, or PPTX file.',
+    missing: 'Please check the required fields.',
+    sendError: 'Something went wrong. Please try again.',
+    sending: 'Sending',
+    sent: 'Your proposal has been sent.',
     consent: 'I agree to the collection and use of personal information.',
     consentRequired: 'Required',
     consentNote: 'This information is used to review the inquiry and send a reply.',
@@ -115,6 +123,11 @@ function CollaborationDialog({ locale, onClose }) {
   const onCloseRef = useRef(onClose);
   const [types, setTypes] = useState(() => []);
   const [fileName, setFileName] = useState('');
+  const [fileError, setFileError] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [message, setMessage] = useState('');
+  const submitLock = useRef(false);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -166,6 +179,84 @@ function CollaborationDialog({ locale, onClose }) {
     });
   }
 
+  function chooseFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) {
+      setFileName('');
+      setFileError('');
+      return;
+    }
+    if (file.size > MAX_PROPOSAL_BYTES) {
+      event.target.value = '';
+      setFileName('');
+      setFileError(copy.fileSize);
+      return;
+    }
+    if (!proposalContentType(file.name)) {
+      event.target.value = '';
+      setFileName('');
+      setFileError(copy.fileType);
+      return;
+    }
+    setFileName(file.name);
+    setFileError('');
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (submitLock.current || status === 'pending' || status === 'done') return;
+    const data = new FormData(event.currentTarget);
+    const organization = String(data.get('organization') ?? '').trim();
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const selected = data.getAll('types');
+    if (fileError) {
+      setStatus('error');
+      setMessage(fileError);
+      return;
+    }
+    if (selected.length === 0 || !organization || !name || !isProposalEmail(email) || data.get('consent') !== 'yes') {
+      setStatus('error');
+      setMessage(copy.missing);
+      return;
+    }
+
+    data.set('locale', locale);
+    data.set('website', honeypot);
+    submitLock.current = true;
+    setStatus('pending');
+    setMessage('');
+    try {
+      const response = await fetch('/api/partnerships/proposal', {
+        method: 'POST',
+        body: data,
+      });
+      const payload = await response.json().catch(() => null);
+      if (response.status === 413 || payload?.errors?.attachment === 'size') {
+        setStatus('error');
+        setMessage(copy.fileSize);
+        return;
+      }
+      if (payload?.errors?.attachment === 'type') {
+        setStatus('error');
+        setMessage(copy.fileType);
+        return;
+      }
+      if (!response.ok || !payload?.ok) {
+        setStatus('error');
+        setMessage(copy.sendError);
+        return;
+      }
+      setStatus('done');
+      setMessage(copy.sent);
+    } catch {
+      setStatus('error');
+      setMessage(copy.sendError);
+    } finally {
+      submitLock.current = false;
+    }
+  }
+
   if (typeof document === 'undefined') return null;
 
   return createPortal(
@@ -202,12 +293,16 @@ function CollaborationDialog({ locale, onClose }) {
           </p>
         </header>
 
-        <form
-          className="pi-modal__form"
-          onSubmit={(event) => {
-            event.preventDefault();
-          }}
-        >
+        <form className="pi-modal__form" onSubmit={handleSubmit} noValidate>
+          <label className="pi-modal__hp" aria-hidden="true">
+            Website
+            <input
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(event) => setHoneypot(event.target.value)}
+            />
+          </label>
           <p className="pi-modal__required">
             <span aria-hidden="true">*</span> {copy.required}
           </p>
@@ -290,28 +385,33 @@ function CollaborationDialog({ locale, onClose }) {
                   type="file"
                   name="attachment"
                   accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf"
-                  onChange={(event) => {
-                    setFileName(event.target.files?.[0]?.name ?? '');
-                  }}
+                  onChange={chooseFile}
                 />
                 <span className="pi-modal__file-btn">{copy.fileButton}</span>
                 <span className="pi-modal__file-name">{fileName || copy.fileEmpty}</span>
               </label>
-              <p className="pi-modal__hint">{copy.fileHint}</p>
+              <p className={fileError ? 'pi-modal__hint pi-modal__hint--error' : 'pi-modal__hint'}>
+                {fileError || copy.fileHint}
+              </p>
             </div>
           </section>
 
           <footer className="pi-modal__foot">
             <label className="pi-modal__consent">
-              <input type="checkbox" name="consent" />
+              <input type="checkbox" name="consent" value="yes" />
               <span>
                 {copy.consent}
                 <span className="pi-modal__opt">({copy.consentRequired})</span>
               </span>
             </label>
             <p className="pi-modal__consent-note">{copy.consentNote}</p>
-            <button type="button" className="pi-modal__submit">
-              {copy.submit}
+            {message ? (
+              <p className={status === 'error' ? 'pi-modal__status pi-modal__status--error' : 'pi-modal__status'} role={status === 'error' ? 'alert' : 'status'}>
+                {message}
+              </p>
+            ) : null}
+            <button type="submit" className="pi-modal__submit" disabled={status === 'pending' || status === 'done'}>
+              {status === 'pending' ? copy.sending : copy.submit}
             </button>
             <p className="pi-modal__footnote">{copy.footnote}</p>
           </footer>

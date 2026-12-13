@@ -45,13 +45,15 @@ export default function PartnershipsIntroPage() {
           <div>
             <p className="pi-kicker">Our Approach</p>
             <h2 id="pi-approach-title">
-              함께할 때,
+              서로의 가능성을 연결해,
               <br />
-              변화는 더 커집니다.
+              새로운 기회를 만듭니다.
             </h2>
             <p className="pi-lede">
-              기업과 기관이 가진 역량, 자원, 아이디어를 월드라이츠의 전문성과 연결합니다. 일회성
-              지원을 넘어 지속 가능한 사회적 변화를 함께 만들어갑니다.
+              월드라이츠는 기업과 기관, 다양한 사회 구성원과 함께 교육, 문화, 인권을 기반으로 한
+              협력 사업을 기획합니다. 각 파트너가 가진 강점과 월드라이츠의 사업 경험을 연결해
+              사회적 가치를 실현하고, 더 많은 사람이 자신의 가능성을 펼칠 수 있는 기회를
+              만들어갑니다.
             </p>
           </div>
           <div className="pi-photo pi-photo--img">

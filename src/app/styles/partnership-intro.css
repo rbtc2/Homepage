@@ -596,6 +596,36 @@
   opacity: 0.72;
 }
 
+.pi-modal__submit:disabled,
+.pi-modal__submit:disabled:hover {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.pi-modal__hint--error,
+.pi-modal__status--error {
+  color: #9b2c2c;
+}
+
+.pi-modal__status {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pi-modal__hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .pi-modal__footnote {
   margin-top: 12px;
   text-align: center;

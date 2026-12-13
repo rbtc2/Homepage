@@ -45,14 +45,15 @@ export default function EnPartnershipsIntroPage() {
           <div>
             <p className="pi-kicker">Our Approach</p>
             <h2 id="pi-approach-title">
-              Change grows
+              Connecting each other&apos;s possibilities,
               <br />
-              when we work together.
+              we create new opportunities.
             </h2>
             <p className="pi-lede">
-              We connect the capabilities, resources, and ideas of companies and institutions with
-              World Rights&apos; expertise. Beyond one-off support, we build lasting social change
-              together.
+              World Rights plans collaborative programs in education, culture, and human rights
+              with companies, institutions, and communities. We connect each partner&apos;s
+              strengths with World Rights&apos; program experience to realize social value, and to
+              create opportunities for more people to pursue their own possibilities.
             </p>
           </div>
           <div className="pi-photo pi-photo--img">
