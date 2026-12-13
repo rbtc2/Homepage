@@ -25,6 +25,10 @@ export default async function RootLayout({ children }) {
     <html lang={locale} className={notoSansKR.variable}>
       <head>
         <meta name="color-scheme" content="light" />
+        <meta
+          name="business-profile-verification"
+          content="cLbI5mj4uBfdqXHB7BB8C2Xl-XSikbsMpBKOt5UBmUY"
+        />
       </head>
       <GoogleTagManager gtmId={GTM_ID} />
       <body>
