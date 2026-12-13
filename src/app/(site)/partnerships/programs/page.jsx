@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import { partnershipHeader } from '@/lib/page-header';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
-import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
+import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 import { ProgramApplyButton, ProgramApplyProvider } from '@/components/partnerships/ProgramApply';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
@@ -58,7 +58,6 @@ export default function PartnershipProgramsPage() {
   return (
     <ProgramApplyProvider>
     <main className="pp" role="main">
-      <ProgramSectionNav items={SECTION_NAV} ariaLabel="페이지 목차" />
       <section className="pp-hero">
         <div className="pp-wrap">
           <PageHeader {...partnershipHeader('ko', 'programs')} />
@@ -82,7 +81,9 @@ export default function PartnershipProgramsPage() {
             </ProgramApplyButton>
           </div>
         </div>
-        <div className="pp-photo pp-photo--wide">
+      </section>
+      <SectionNav items={SECTION_NAV} label="페이지 목차" />
+      <div className="pp-photo pp-photo--wide">
           <Image
             src="/images/programs/hero.webp"
             alt="월드라이츠 예비 강사진"
@@ -92,8 +93,7 @@ export default function PartnershipProgramsPage() {
             quality={90}
             className="pp-photo__img"
           />
-        </div>
-      </section>
+      </div>
 
       <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">

@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import { partnershipHeader } from '@/lib/page-header';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
-import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
+import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
@@ -56,7 +56,6 @@ export const metadata = {
 export default function EnPartnershipProgramsPage() {
   return (
     <main className="pp" role="main">
-      <ProgramSectionNav items={SECTION_NAV} ariaLabel="Page sections" />
       <section className="pp-hero">
         <div className="pp-wrap">
           <PageHeader {...partnershipHeader('en', 'programs')} />
@@ -80,7 +79,9 @@ export default function EnPartnershipProgramsPage() {
             </button>
           </div>
         </div>
-        <div className="pp-photo pp-photo--wide">
+      </section>
+      <SectionNav items={SECTION_NAV} label="Page sections" />
+      <div className="pp-photo pp-photo--wide">
           <Image
             src="/images/programs/hero.webp"
             alt="Prospective instructors at World Rights"
@@ -90,8 +91,7 @@ export default function EnPartnershipProgramsPage() {
             quality={90}
             className="pp-photo__img"
           />
-        </div>
-      </section>
+      </div>
 
       <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">
