@@ -11,7 +11,10 @@ export default function PartnershipsIntroPage() {
     <main className="pi" role="main">
       <section className="pi-hero pi-wrap">
         <div className="pi-hero__copy">
-          <PartnershipTrail ariaLabel="위치" items={[{ label: '파트너십' }]} />
+          <PartnershipTrail
+            ariaLabel="위치"
+            items={[{ label: '파트너십' }, { label: '소개' }]}
+          />
           <div>
             <h1>
               더 나은 세상을 만드는

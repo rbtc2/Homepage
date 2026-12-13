@@ -62,7 +62,7 @@ export default function EnPartnershipProgramsPage() {
             ariaLabel="Breadcrumb"
             items={[
               { label: 'Partnerships', href: '/en/partnerships/intro' },
-              { label: 'Culture for Impact' },
+              { label: 'Programs' },
             ]}
           />
           <h1>

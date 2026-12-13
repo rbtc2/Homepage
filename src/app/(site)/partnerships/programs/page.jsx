@@ -64,7 +64,7 @@ export default function PartnershipProgramsPage() {
             ariaLabel="위치"
             items={[
               { label: '파트너십', href: '/partnerships/intro' },
-              { label: 'Culture for Impact' },
+              { label: '프로그램' },
             ]}
           />
           <h1>

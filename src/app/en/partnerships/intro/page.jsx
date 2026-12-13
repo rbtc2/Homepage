@@ -11,7 +11,10 @@ export default function EnPartnershipsIntroPage() {
     <main className="pi" role="main">
       <section className="pi-hero pi-wrap">
         <div className="pi-hero__copy">
-          <PartnershipTrail ariaLabel="Breadcrumb" items={[{ label: 'Partnerships' }]} />
+          <PartnershipTrail
+            ariaLabel="Breadcrumb"
+            items={[{ label: 'Partnerships' }, { label: 'About' }]}
+          />
           <div>
             <h1>
               A better partnership

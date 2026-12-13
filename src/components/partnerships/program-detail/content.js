@@ -6,7 +6,7 @@ const KO = {
   trailAria: '위치',
   trail: [
     { label: '파트너십', href: '/partnerships/intro' },
-    { label: 'Culture for Impact', href: '/partnerships/programs' },
+    { label: '프로그램', href: '/partnerships/programs' },
     { label: '마트료시카' },
   ],
   pageTitle: '나만의 마트료시카 만들기',
@@ -165,7 +165,7 @@ const EN = {
   trailAria: 'Breadcrumb',
   trail: [
     { label: 'Partnerships', href: '/en/partnerships/intro' },
-    { label: 'Culture for Impact', href: '/en/partnerships/programs' },
+    { label: 'Programs', href: '/en/partnerships/programs' },
     { label: 'Matryoshka' },
   ],
   pageTitle: 'Create Your Own Matryoshka',
