@@ -133,6 +133,10 @@
   background: var(--ao-white);
 }
 
+.ao-b > .ph + .ao-b-stage {
+  margin-top: 40px;
+}
+
 .ao-b-stage {
   display: grid;
   grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
@@ -274,6 +278,12 @@
   .ao-b-sticky {
     position: static;
     padding: 48px 28px 56px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ao-b > .ph + .ao-b-stage {
+    margin-top: 28px;
   }
 }
 
