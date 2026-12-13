@@ -480,12 +480,7 @@
   font-weight: 600;
 }
 
-.pi-modal__field--full {
-  margin-top: 18px;
-}
-
-.pi-modal__field input,
-.pi-modal__field textarea {
+.pi-modal__field input {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--line);
@@ -496,16 +491,9 @@
   font-size: 15px;
 }
 
-.pi-modal__field textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
 .pi-modal__field input:focus-visible,
-.pi-modal__field textarea:focus-visible,
 .pi-modal__type:focus-within,
 .pi-modal__consent:focus-within,
-.pi-modal__file:focus-within,
 .pi-modal__close:focus-visible,
 .pi-modal__submit:focus-visible {
   outline: 2px solid var(--focus);
@@ -518,56 +506,16 @@
   font-weight: 400;
 }
 
-.pi-modal__file-block {
-  margin-top: 18px;
-}
-
-.pi-modal__file-label {
-  margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.pi-modal__file {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 8px 8px 8px 8px;
-  border: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.pi-modal__file input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.pi-modal__file-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 12px;
-  border: 1px solid #111111;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.pi-modal__file-name {
-  min-width: 0;
-  overflow: hidden;
+.pi-modal__mail-note {
+  margin: 0 0 16px;
   color: #5c6d82;
   font-size: 14px;
-  font-weight: 400;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.6;
+}
+
+.pi-modal__mail-note a {
+  color: inherit;
+  text-underline-offset: 2px;
 }
 
 .pi-modal__foot {

@@ -2,13 +2,7 @@
 
 import { createContext, use, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  isProposalEmail,
-  MAX_PROPOSAL_BYTES,
-  MAX_PROPOSAL_MB,
-  proposalContentType,
-  PROPOSAL_TYPES,
-} from '@/lib/collaboration-proposal';
+import { isProposalEmail, PROPOSAL_TYPES } from '@/lib/collaboration-proposal';
 
 const CollaborationContext = createContext(null);
 const TYPES = PROPOSAL_TYPES;
@@ -28,16 +22,8 @@ const COPY = {
     phone: '연락처',
     phoneOptional: '선택',
     email: '이메일',
-    proposalTitle: '협업 제안 내용',
-    proposalLabel: '제안 내용',
-    fileLabel: '제안서 또는 관련 자료 첨부',
-    fileOptional: '선택',
-    fileButton: '파일 선택',
-    fileEmpty: '선택된 파일 없음',
-    fileHint: `PDF, DOCX, PPTX 등 · 최대 ${MAX_PROPOSAL_MB}MB · 이보다 큰 파일은`,
-    fileHintTail: '로 보내 주세요.',
-    fileSize: `첨부파일은 ${MAX_PROPOSAL_MB}MB 이하만 보낼 수 있습니다. 더 큰 파일은 official@worldrights.or.kr로 보내 주세요.`,
-    fileType: 'PDF, DOC, DOCX, PPT, PPTX 파일만 첨부할 수 있습니다.',
+    attachNote: '제안서 또는 관련 자료 첨부가 필요하신 경우',
+    attachNoteTail: '로 보내 주세요.',
     missing: '필수 항목을 확인해 주세요.',
     sendError: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.',
     sending: '보내는 중',
@@ -62,16 +48,8 @@ const COPY = {
     phone: 'Phone',
     phoneOptional: 'optional',
     email: 'Email',
-    proposalTitle: 'Your proposal',
-    proposalLabel: 'Proposal',
-    fileLabel: 'Attach a proposal or related file',
-    fileOptional: 'optional',
-    fileButton: 'Choose file',
-    fileEmpty: 'No file selected',
-    fileHint: `PDF, DOCX, PPTX, and similar · up to ${MAX_PROPOSAL_MB}MB · For a larger file, email`,
-    fileHintTail: '.',
-    fileSize: `Please attach a file of ${MAX_PROPOSAL_MB}MB or less. For a larger file, email official@worldrights.or.kr.`,
-    fileType: 'Please attach a PDF, DOC, DOCX, PPT, or PPTX file.',
+    attachNote: 'If you need to send a proposal or related files, email',
+    attachNoteTail: '.',
     missing: 'Please check the required fields.',
     sendError: 'Your proposal was not sent. Please try again.',
     sending: 'Sending',
@@ -127,8 +105,6 @@ function CollaborationDialog({ locale, onClose }) {
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const [types, setTypes] = useState(() => []);
-  const [fileName, setFileName] = useState('');
-  const [fileError, setFileError] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
@@ -184,29 +160,6 @@ function CollaborationDialog({ locale, onClose }) {
     });
   }
 
-  function chooseFile(event) {
-    const file = event.target.files?.[0];
-    if (!file) {
-      setFileName('');
-      setFileError('');
-      return;
-    }
-    if (file.size > MAX_PROPOSAL_BYTES) {
-      event.target.value = '';
-      setFileName('');
-      setFileError(copy.fileSize);
-      return;
-    }
-    if (!proposalContentType(file.name)) {
-      event.target.value = '';
-      setFileName('');
-      setFileError(copy.fileType);
-      return;
-    }
-    setFileName(file.name);
-    setFileError('');
-  }
-
   async function handleSubmit(event) {
     event.preventDefault();
     if (submitLock.current || status === 'pending' || status === 'done') return;
@@ -215,11 +168,6 @@ function CollaborationDialog({ locale, onClose }) {
     const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     const selected = data.getAll('types');
-    if (fileError) {
-      setStatus('error');
-      setMessage(fileError);
-      return;
-    }
     if (selected.length === 0 || !organization || !name || !isProposalEmail(email) || data.get('consent') !== 'yes') {
       setStatus('error');
       setMessage(copy.missing);
@@ -237,16 +185,6 @@ function CollaborationDialog({ locale, onClose }) {
         body: data,
       });
       const payload = await response.json().catch(() => null);
-      if (response.status === 413 || payload?.errors?.attachment === 'size') {
-        setStatus('error');
-        setMessage(copy.fileSize);
-        return;
-      }
-      if (payload?.errors?.attachment === 'type') {
-        setStatus('error');
-        setMessage(copy.fileType);
-        return;
-      }
       if (!response.ok || !payload?.ok) {
         setStatus('error');
         setMessage(copy.sendError);
@@ -375,46 +313,12 @@ function CollaborationDialog({ locale, onClose }) {
             </div>
           </section>
 
-          <section className="pi-modal__section">
-            <h3>
-              <span className="pi-modal__num">3</span>{' '}
-              {copy.proposalTitle}
-            </h3>
-            <label className="pi-modal__field pi-modal__field--full">
-              <span>
-                {copy.proposalLabel}
-                <span className="pi-modal__opt">({copy.fileOptional})</span>
-              </span>
-              <textarea name="proposal" rows={5} maxLength={4000} />
-            </label>
-            <div className="pi-modal__file-block">
-              <p className="pi-modal__file-label">
-                {copy.fileLabel}
-                <span className="pi-modal__opt">({copy.fileOptional})</span>
-              </p>
-              <label className="pi-modal__file">
-                <input
-                  type="file"
-                  name="attachment"
-                  accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf"
-                  onChange={chooseFile}
-                />
-                <span className="pi-modal__file-btn">{copy.fileButton}</span>
-                <span className="pi-modal__file-name">{fileName || copy.fileEmpty}</span>
-              </label>
-              <p className={fileError ? 'pi-modal__hint pi-modal__hint--error' : 'pi-modal__hint'}>
-                {fileError || (
-                  <>
-                    {copy.fileHint}{' '}
-                    <a href="mailto:official@worldrights.or.kr">official@worldrights.or.kr</a>
-                    {copy.fileHintTail}
-                  </>
-                )}
-              </p>
-            </div>
-          </section>
-
           <footer className="pi-modal__foot">
+            <p className="pi-modal__mail-note">
+              {copy.attachNote}{' '}
+              <a href="mailto:official@worldrights.or.kr">official@worldrights.or.kr</a>
+              {copy.attachNoteTail}
+            </p>
             <label className="pi-modal__consent">
               <input type="checkbox" name="consent" value="yes" />
               <span>

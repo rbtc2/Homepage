@@ -3,12 +3,8 @@ import { formatSeoulStamp } from '@/lib/program-apply';
 import {
   buildProposalMail,
   isProposalEmail,
-  MAX_PROPOSAL_BYTES,
   normalizeProposalTypes,
-  proposalContentType,
-  proposalMessage,
   PROPOSAL_TYPES,
-  safeProposalFilename,
 } from '@/lib/collaboration-proposal';
 import { allocateProposalReceipt } from '@/lib/collaboration-proposal-receipt';
 import { deliverCollaborationProposal, ensureNotifyConfig } from '@/lib/program-apply-notify';
@@ -39,7 +35,6 @@ export async function POST(request) {
   const name = clip(formData.get('name'), 80);
   const phone = clip(formData.get('phone'), 40);
   const email = clip(formData.get('email'), 254);
-  const proposal = proposalMessage(formData.get('proposal'));
   const consent = formData.get('consent') === 'yes';
   const errors = {};
 
@@ -48,25 +43,6 @@ export async function POST(request) {
   if (!name) errors.name = 'required';
   if (!isProposalEmail(email)) errors.email = 'required';
   if (!consent) errors.consent = 'required';
-
-  const uploaded = formData.get('attachment');
-  let attachment = null;
-  if (uploaded && typeof uploaded !== 'string' && uploaded.size > 0) {
-    const filename = safeProposalFilename(uploaded.name);
-    const contentType = proposalContentType(filename);
-    if (!contentType) {
-      errors.attachment = 'type';
-    } else if (uploaded.size > MAX_PROPOSAL_BYTES) {
-      errors.attachment = 'size';
-    } else {
-      const content = Buffer.from(await uploaded.arrayBuffer());
-      if (content.length > MAX_PROPOSAL_BYTES) {
-        errors.attachment = 'size';
-      } else {
-        attachment = { filename, content, contentType };
-      }
-    }
-  }
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json(
@@ -110,8 +86,6 @@ export async function POST(request) {
     email,
     phone,
     typeLabels,
-    proposal,
-    attachmentName: attachment?.filename ?? '',
   });
 
   try {
@@ -119,7 +93,6 @@ export async function POST(request) {
       replyTo: email,
       subject: mail.subject,
       text: mail.text,
-      attachments: attachment ? [attachment] : [],
     });
   } catch {
     return NextResponse.json(
