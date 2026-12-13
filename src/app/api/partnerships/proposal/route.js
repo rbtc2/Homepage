@@ -4,6 +4,7 @@ import {
   buildProposalMail,
   isProposalEmail,
   normalizeProposalTypes,
+  proposalMessage,
   PROPOSAL_TYPES,
 } from '@/lib/collaboration-proposal';
 import { deliverCollaborationProposal, ensureNotifyConfig } from '@/lib/program-apply-notify';
@@ -34,6 +35,7 @@ export async function POST(request) {
   const name = clip(formData.get('name'), 80);
   const phone = clip(formData.get('phone'), 40);
   const email = clip(formData.get('email'), 254);
+  const proposal = proposalMessage(formData.get('proposal'));
   const consent = formData.get('consent') === 'yes';
   const errors = {};
 
@@ -77,6 +79,7 @@ export async function POST(request) {
     email,
     phone,
     typeLabels,
+    proposal,
   });
 
   try {

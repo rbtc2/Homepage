@@ -22,6 +22,8 @@ const COPY = {
     phone: '연락처',
     phoneOptional: '선택',
     email: '이메일',
+    proposalTitle: '협업 제안 내용',
+    proposalLabel: '제안 내용',
     attachNote: '제안서 또는 관련 자료 첨부가 필요하신 경우',
     attachNoteTail: '로 보내 주세요.',
     missing: '필수 항목을 확인해 주세요.',
@@ -49,6 +51,8 @@ const COPY = {
     phone: 'Phone',
     phoneOptional: 'optional',
     email: 'Email',
+    proposalTitle: 'Your proposal',
+    proposalLabel: 'Proposal',
     attachNote: 'If you need to send a proposal or related files, email',
     attachNoteTail: '.',
     missing: 'Please check the required fields.',
@@ -318,6 +322,20 @@ function CollaborationDialog({ locale, onClose }) {
                 <input name="email" type="email" autoComplete="email" />
               </label>
             </div>
+          </section>
+
+          <section className="pi-modal__section">
+            <h3>
+              <span className="pi-modal__num">3</span>{' '}
+              {copy.proposalTitle}
+            </h3>
+            <label className="pi-modal__field pi-modal__field--full">
+              <span>
+                {copy.proposalLabel}
+                <span className="pi-modal__opt">({copy.phoneOptional})</span>
+              </span>
+              <textarea name="proposal" rows={5} maxLength={4000} />
+            </label>
           </section>
 
           <footer className="pi-modal__foot">

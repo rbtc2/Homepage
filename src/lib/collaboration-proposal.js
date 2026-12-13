@@ -10,9 +10,14 @@ export const PROPOSAL_TYPES = [
 ];
 
 const TYPE_IDS = new Set(PROPOSAL_TYPES.map((type) => type.id));
+const MAX_PROPOSAL_MESSAGE = 4_000;
 
 export function isProposalEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+export function proposalMessage(value) {
+  return String(value ?? '').replace(/\r\n/g, '\n').trim().slice(0, MAX_PROPOSAL_MESSAGE);
 }
 
 export function buildProposalMail({
@@ -22,6 +27,7 @@ export function buildProposalMail({
   email,
   phone,
   typeLabels,
+  proposal,
 }) {
   const subject = `[협업 제안] ${organization} · ${name}`.slice(0, 120);
   return {
@@ -35,6 +41,9 @@ export function buildProposalMail({
       `이메일: ${email}`,
       `연락처: ${phone || '없음'}`,
       `협업 유형: ${typeLabels}`,
+      '',
+      '협업 제안 내용',
+      proposal || '없음',
     ].join('\n'),
   };
 }
