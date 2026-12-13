@@ -5,7 +5,7 @@ import { supabase } from './supabase';
 /** DB 마이그레이션 전·오류 시 푸터 기본값 */
 export const DEFAULT_SITE_FOOTER = {
   officeAddress: '서울특별시 송파구 중대로 150 백암빌딩 6층 602-A23호',
-  representativeName: '김진영',
+  representativeName: '조은재',
   mainPhone: '070-8018-9232',
   faxNumber: '0504-287-7334',
 };

@@ -1,7 +1,7 @@
-/* 파트너십 소개 — A안 배치. 배경·선·보조색은 프로그램 페이지와 같은 하늘색 캔버스 */
+/* 파트너십 소개 — A안 배치 */
 
 .pi {
-  --pi-paper: var(--canvas);
+  --pi-paper: #fff;
   --pi-ink: #111111;
   --pi-muted: #5c6d82;
   --pi-line: var(--line);

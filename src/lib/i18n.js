@@ -90,6 +90,7 @@ export const HEADER_UI = {
 
 export const FOOTER_UI = {
   ko: {
+    homeAria: '월드라이츠 홈',
     office: '사무실',
     representative: '대표자',
     phone: '대표 전화',
@@ -101,6 +102,7 @@ export const FOOTER_UI = {
     facebookAria: '페이스북 링크',
   },
   en: {
+    homeAria: 'WORLD RIGHTS home',
     office: 'Office',
     representative: 'Representative',
     phone: 'Phone',

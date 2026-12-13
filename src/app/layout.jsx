@@ -24,6 +24,10 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={locale} className={notoSansKR.variable}>
       <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"
+        />
         <meta name="color-scheme" content="light" />
         <meta
           name="business-profile-verification"
