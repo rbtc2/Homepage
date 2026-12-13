@@ -51,9 +51,10 @@ export default function EnPartnershipsIntroPage() {
             </h2>
             <p className="pi-lede">
               World Rights plans collaborative programs in education, culture, and human rights
-              with companies, institutions, and communities. We connect each partner&apos;s
-              strengths with World Rights&apos; program experience to realize social value, and to
-              create opportunities for more people to pursue their own possibilities.
+              with companies, institutions, and communities.<br className="pi-pc-br" />{' '}
+              We connect each partner&apos;s strengths with World Rights&apos; program experience
+              to realize social value, and to create opportunities for more people to pursue their
+              own possibilities.
             </p>
           </div>
           <div className="pi-photo pi-photo--img">
@@ -99,8 +100,9 @@ export default function EnPartnershipsIntroPage() {
               </h3>
               <p>
                 A tailored cultural workshop for companies and institutions, led by professional
-                cultural instructors. A joyful experience that opens professional participation and
-                economic opportunities for migrant women.
+                cultural instructors.<br className="pi-pc-br" />{' '}
+                A joyful experience that opens professional participation and economic opportunities
+                for migrant women.
               </p>
               <a className="pi-link" href="/en/partnerships/programs">
                 View the program

@@ -51,7 +51,8 @@ export default function PartnershipsIntroPage() {
             </h2>
             <p className="pi-lede">
               월드라이츠는 기업과 기관, 다양한 사회 구성원과 함께 교육, 문화, 인권을 기반으로 한
-              협력 사업을 기획합니다. 각 파트너가 가진 강점과 월드라이츠의 사업 경험을 연결해
+              협력 사업을 기획합니다.<br className="pi-pc-br" />{' '}
+              각 파트너가 가진 강점과 월드라이츠의 사업 경험을 연결해
               사회적 가치를 실현하고, 더 많은 사람이 자신의 가능성을 펼칠 수 있는 기회를
               만들어갑니다.
             </p>
@@ -98,8 +99,8 @@ export default function PartnershipsIntroPage() {
                 가능성을 연결하다.
               </h3>
               <p>
-                전문 문화강사와 함께하는 기업·기관 맞춤형 문화 워크숍. 즐거운 경험을 통해 이주여성의
-                전문적인 사회참여와 경제활동 기회를 만들어갑니다.
+                전문 문화강사와 함께하는 기업·기관 맞춤형 문화 워크숍.<br className="pi-pc-br" />{' '}
+                즐거운 경험을 통해 이주여성의 전문적인 사회참여와 경제활동 기회를 만들어갑니다.
               </p>
               <a className="pi-link" href="/partnerships/programs">
                 프로그램 알아보기

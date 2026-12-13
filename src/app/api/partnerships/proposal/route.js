@@ -1,13 +1,19 @@
-import { after, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
+import { formatSeoulStamp } from '@/lib/program-apply';
 import {
+  buildProposalMail,
   isProposalEmail,
   MAX_PROPOSAL_BYTES,
   normalizeProposalTypes,
   proposalContentType,
+  proposalMessage,
   PROPOSAL_TYPES,
   safeProposalFilename,
 } from '@/lib/collaboration-proposal';
+import { allocateProposalReceipt } from '@/lib/collaboration-proposal-receipt';
 import { deliverCollaborationProposal, ensureNotifyConfig } from '@/lib/program-apply-notify';
+
+export const maxDuration = 30;
 
 function clip(value, max) {
   return String(value ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
@@ -28,12 +34,12 @@ export async function POST(request) {
     return NextResponse.json({ ok: true });
   }
 
-  const locale = formData.get('locale') === 'en' ? 'en' : 'ko';
   const types = normalizeProposalTypes(formData.getAll('types'));
   const organization = clip(formData.get('organization'), 120);
   const name = clip(formData.get('name'), 80);
   const phone = clip(formData.get('phone'), 40);
   const email = clip(formData.get('email'), 254);
+  const proposal = proposalMessage(formData.get('proposal'));
   const consent = formData.get('consent') === 'yes';
   const errors = {};
 
@@ -78,36 +84,49 @@ export async function POST(request) {
         : 'collaboration proposal failed'
     );
     return NextResponse.json(
-      { ok: false, message: '잠시 오류가 발생했습니다. 다시 시도해 주세요.' },
+      { ok: false, message: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.' },
       { status: 500 }
     );
   }
 
-  const typeLabels = types.map((id) => PROPOSAL_TYPES.find((type) => type.id === id)?.ko ?? id);
-  const text = [
-    '협업 제안이 도착했습니다.',
-    '',
-    `접수 언어: ${locale === 'en' ? 'English' : '한국어'}`,
-    `협업 유형: ${typeLabels.join(', ')}`,
-    `기업·기관·단체명: ${organization}`,
-    `담당자: ${name}`,
-    `연락처: ${phone || '없음'}`,
-    `이메일: ${email}`,
-    `첨부: ${attachment ? attachment.filename : '없음'}`,
-  ].join('\n');
+  let receipt;
+  try {
+    receipt = await allocateProposalReceipt();
+  } catch {
+    return NextResponse.json(
+      { ok: false, message: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.' },
+      { status: 500 }
+    );
+  }
 
-  after(async () => {
-    try {
-      await deliverCollaborationProposal({
-        replyTo: email,
-        subject: `[협업 제안] ${organization}`,
-        text,
-        attachments: attachment ? [attachment] : [],
-      });
-    } catch (error) {
-      console.error('collaboration proposal mail failed', error?.code || 'error');
-    }
+  const typeLabels = types
+    .map((id) => PROPOSAL_TYPES.find((type) => type.id === id)?.ko ?? id)
+    .join(', ');
+  const mail = buildProposalMail({
+    receipt,
+    receivedAt: formatSeoulStamp(),
+    organization,
+    name,
+    email,
+    phone,
+    typeLabels,
+    proposal,
+    attachmentName: attachment?.filename ?? '',
   });
 
-  return NextResponse.json({ ok: true });
+  try {
+    await deliverCollaborationProposal({
+      replyTo: email,
+      subject: mail.subject,
+      text: mail.text,
+      attachments: attachment ? [attachment] : [],
+    });
+  } catch {
+    return NextResponse.json(
+      { ok: false, message: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.' },
+      { status: 500 }
+    );
+  }
+
+  return NextResponse.json({ ok: true, receipt });
 }

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import {
   isProposalEmail,
   MAX_PROPOSAL_BYTES,
+  MAX_PROPOSAL_MB,
   proposalContentType,
   PROPOSAL_TYPES,
 } from '@/lib/collaboration-proposal';
@@ -28,15 +29,17 @@ const COPY = {
     phoneOptional: '선택',
     email: '이메일',
     proposalTitle: '협업 제안 내용',
+    proposalLabel: '제안 내용',
     fileLabel: '제안서 또는 관련 자료 첨부',
     fileOptional: '선택',
     fileButton: '파일 선택',
     fileEmpty: '선택된 파일 없음',
-    fileHint: 'PDF, DOC, DOCX, PPT, PPTX · 최대 3.5MB',
-    fileSize: '첨부파일은 3.5MB 이하만 보낼 수 있습니다.',
+    fileHint: `PDF, DOCX, PPTX 등 · 최대 ${MAX_PROPOSAL_MB}MB · 이보다 큰 파일은`,
+    fileHintTail: '로 보내 주세요.',
+    fileSize: `첨부파일은 ${MAX_PROPOSAL_MB}MB 이하만 보낼 수 있습니다. 더 큰 파일은 official@worldrights.or.kr로 보내 주세요.`,
     fileType: 'PDF, DOC, DOCX, PPT, PPTX 파일만 첨부할 수 있습니다.',
     missing: '필수 항목을 확인해 주세요.',
-    sendError: '잠시 오류가 발생했습니다. 다시 시도해 주세요.',
+    sendError: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.',
     sending: '보내는 중',
     sent: '제안이 전달되었습니다.',
     consent: '개인정보 수집 및 이용에 동의합니다.',
@@ -60,15 +63,17 @@ const COPY = {
     phoneOptional: 'optional',
     email: 'Email',
     proposalTitle: 'Your proposal',
+    proposalLabel: 'Proposal',
     fileLabel: 'Attach a proposal or related file',
     fileOptional: 'optional',
     fileButton: 'Choose file',
     fileEmpty: 'No file selected',
-    fileHint: 'PDF, DOC, DOCX, PPT, PPTX · up to 3.5MB',
-    fileSize: 'Please attach a file of 3.5MB or less.',
+    fileHint: `PDF, DOCX, PPTX, and similar · up to ${MAX_PROPOSAL_MB}MB · For a larger file, email`,
+    fileHintTail: '.',
+    fileSize: `Please attach a file of ${MAX_PROPOSAL_MB}MB or less. For a larger file, email official@worldrights.or.kr.`,
     fileType: 'Please attach a PDF, DOC, DOCX, PPT, or PPTX file.',
     missing: 'Please check the required fields.',
-    sendError: 'Something went wrong. Please try again.',
+    sendError: 'Your proposal was not sent. Please try again.',
     sending: 'Sending',
     sent: 'Your proposal has been sent.',
     consent: 'I agree to the collection and use of personal information.',
@@ -375,6 +380,13 @@ function CollaborationDialog({ locale, onClose }) {
               <span className="pi-modal__num">3</span>{' '}
               {copy.proposalTitle}
             </h3>
+            <label className="pi-modal__field pi-modal__field--full">
+              <span>
+                {copy.proposalLabel}
+                <span className="pi-modal__opt">({copy.fileOptional})</span>
+              </span>
+              <textarea name="proposal" rows={5} maxLength={4000} />
+            </label>
             <div className="pi-modal__file-block">
               <p className="pi-modal__file-label">
                 {copy.fileLabel}
@@ -391,7 +403,13 @@ function CollaborationDialog({ locale, onClose }) {
                 <span className="pi-modal__file-name">{fileName || copy.fileEmpty}</span>
               </label>
               <p className={fileError ? 'pi-modal__hint pi-modal__hint--error' : 'pi-modal__hint'}>
-                {fileError || copy.fileHint}
+                {fileError || (
+                  <>
+                    {copy.fileHint}{' '}
+                    <a href="mailto:official@worldrights.or.kr">official@worldrights.or.kr</a>
+                    {copy.fileHintTail}
+                  </>
+                )}
               </p>
             </div>
           </section>

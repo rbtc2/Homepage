@@ -1,4 +1,7 @@
-export const MAX_PROPOSAL_BYTES = 3_500_000;
+// Vercel은 요청 본문을 4.5MB에서 끊습니다. 나머지 입력값을 남기고 파일은 4MB까지 받습니다.
+export const MAX_PROPOSAL_BYTES = 4_000_000;
+export const MAX_PROPOSAL_MB = 4;
+export const MAX_PROPOSAL_MESSAGE = 4_000;
 
 export const PROPOSAL_TYPES = [
   { id: 'esg', ko: '기업 사회공헌·ESG', en: 'Corporate social contribution · ESG' },
@@ -36,6 +39,58 @@ export function safeProposalFilename(filename) {
 
 export function isProposalEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+export function proposalMessage(value) {
+  return String(value ?? '').replace(/\r\n/g, '\n').trim().slice(0, MAX_PROPOSAL_MESSAGE);
+}
+
+export function seoulYear(date = new Date()) {
+  const year = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+  }).format(date);
+  return Number(year);
+}
+
+export function formatProposalReceipt(year, seq) {
+  return `WR-P-${year}-${String(seq).padStart(4, '0')}`;
+}
+
+export function buildProposalMail({
+  receipt,
+  receivedAt,
+  organization,
+  name,
+  email,
+  phone,
+  typeLabels,
+  proposal,
+  attachmentName,
+}) {
+  const content = [proposal || '없음'];
+  if (attachmentName) content.push('', `첨부: ${attachmentName}`);
+
+  return {
+    subject: '[WR 파트너십] 새로운 협업 제안이 접수되었습니다.',
+    text: [
+      '월드라이츠 홈페이지를 통해 새로운 협업 제안이 접수되었습니다.',
+      '',
+      '접수 정보',
+      '',
+      `-접수번호: ${receipt}`,
+      `-접수일: ${receivedAt}`,
+      `-기업·기관·단체명: ${organization}`,
+      `-담당자: ${name}`,
+      `-이메일: ${email}`,
+      `-연락처: ${phone || '없음'}`,
+      `-협업 유형: ${typeLabels}`,
+      '-협업 제안 내용',
+      ...content,
+      '',
+      '본 메일은 월드라이츠 홈페이지에서 자동으로 발송되었습니다.',
+    ].join('\n'),
+  };
 }
 
 export function normalizeProposalTypes(values) {
