@@ -14,56 +14,26 @@ import {
 } from '@/lib/i18n';
 import { filterVisibleNav } from '@/lib/nav-visibility';
 
-const TOP_GROUPS = [
-  {
-    id: 'about',
-    label: { ko: '단체소개', en: 'About' },
-    landing: '/about',
-    sectionIds: ['about'],
-  },
-  {
-    id: 'projects',
-    label: { ko: '진행사업', en: 'Projects' },
-    landing: '/projects',
-    sectionIds: ['work'],
-  },
-  {
-    id: 'partnerships',
-    label: { ko: '파트너십', en: 'Partnerships' },
-    landing: '/partnerships/intro',
-    sectionIds: ['partnerships'],
-  },
-  {
-    id: 'community',
-    label: { ko: '커뮤니티', en: 'Community' },
-    landing: '/wr-news',
-    sectionIds: ['activity', 'community', 'support'],
-  },
-];
-
 function pathIsUnder(pathname, href) {
   if (!pathname || !href || href === '#') return false;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 function buildMenu(sections, locale) {
-  const byId = new Map(sections.map((section) => [section.id, section]));
-
-  return TOP_GROUPS.flatMap((group) => {
-    const children = group.sectionIds.flatMap((id) => byId.get(id)?.children ?? []);
+  return sections.flatMap((section) => {
+    const children = section.children.map((item) => ({
+      key: item.href,
+      href: hrefForNavItem(item, locale),
+      label: item.label[locale],
+    }));
     if (children.length === 0) return [];
 
-    const landingItem = children.find((item) => item.href === group.landing) ?? children[0];
     return [
       {
-        id: group.id,
-        label: group.label[locale],
-        href: hrefForNavItem(landingItem, locale),
-        children: children.map((item) => ({
-          key: item.href,
-          href: hrefForNavItem(item, locale),
-          label: item.label[locale],
-        })),
+        id: section.id,
+        label: section.label[locale],
+        href: children[0].href,
+        children,
       },
     ];
   });
@@ -196,7 +166,7 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
             <nav className="header__nav" aria-label={ui.navAria}>
               {items.map((item) => {
                 const current = item.children.some((child) => pathIsUnder(pathname, child.href));
-                const hasMenu = item.children.length > 1;
+                const hasMenu = item.children.length > 0;
                 return (
                   <div className="header__item" key={item.id}>
                     <Link
@@ -253,7 +223,7 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
         >
           {items.map((item) => {
             const current = item.children.some((child) => pathIsUnder(pathname, child.href));
-            const hasMenu = item.children.length > 1;
+            const hasMenu = item.children.length > 0;
             return (
               <div key={item.id}>
                 <Link

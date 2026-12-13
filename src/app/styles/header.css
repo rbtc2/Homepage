@@ -38,7 +38,7 @@
 .header__nav {
   display: flex;
   align-items: stretch;
-  gap: 34px;
+  gap: clamp(16px, 1.6vw, 28px);
   min-width: 0;
 }
 
@@ -280,13 +280,17 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1100px) {
   .header__inner {
-    gap: 20px;
+    gap: 16px;
   }
 
   .header__nav {
-    gap: 22px;
+    gap: 16px;
+  }
+
+  .header__logo {
+    width: 180px;
   }
 }
 
