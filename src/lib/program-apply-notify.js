@@ -75,7 +75,7 @@ async function sendApplicationMail(config, record, replyTo, quotePdf, filename) 
   });
 }
 
-export async function deliverCollaborationProposal({ replyTo, subject, text, attachments = [] }) {
+export async function deliverCollaborationProposal({ subject, text }) {
   const config = readNotifyConfig();
   const transporter = createTransport(config);
 
@@ -83,10 +83,8 @@ export async function deliverCollaborationProposal({ replyTo, subject, text, att
     await transporter.sendMail({
       from: { name: '월드라이츠', address: config.smtpFrom },
       to: NOTIFY_EMAIL,
-      replyTo,
       subject,
       text,
-      attachments,
     });
   } catch (error) {
     console.error('collaboration proposal mail failed', error?.code || 'error');

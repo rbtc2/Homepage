@@ -6,7 +6,6 @@ import {
   normalizeProposalTypes,
   PROPOSAL_TYPES,
 } from '@/lib/collaboration-proposal';
-import { allocateProposalReceipt } from '@/lib/collaboration-proposal-receipt';
 import { deliverCollaborationProposal, ensureNotifyConfig } from '@/lib/program-apply-notify';
 
 export const maxDuration = 30;
@@ -65,21 +64,10 @@ export async function POST(request) {
     );
   }
 
-  let receipt;
-  try {
-    receipt = await allocateProposalReceipt();
-  } catch {
-    return NextResponse.json(
-      { ok: false, message: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.' },
-      { status: 500 }
-    );
-  }
-
   const typeLabels = types
     .map((id) => PROPOSAL_TYPES.find((type) => type.id === id)?.ko ?? id)
     .join(', ');
   const mail = buildProposalMail({
-    receipt,
     receivedAt: formatSeoulStamp(),
     organization,
     name,
@@ -90,7 +78,6 @@ export async function POST(request) {
 
   try {
     await deliverCollaborationProposal({
-      replyTo: email,
       subject: mail.subject,
       text: mail.text,
     });
@@ -101,5 +88,5 @@ export async function POST(request) {
     );
   }
 
-  return NextResponse.json({ ok: true, receipt });
+  return NextResponse.json({ ok: true });
 }

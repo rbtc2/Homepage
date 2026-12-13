@@ -15,20 +15,7 @@ export function isProposalEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function seoulYear(date = new Date()) {
-  const year = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Seoul',
-    year: 'numeric',
-  }).format(date);
-  return Number(year);
-}
-
-export function formatProposalReceipt(year, seq) {
-  return `WR-P-${year}-${String(seq).padStart(4, '0')}`;
-}
-
 export function buildProposalMail({
-  receipt,
   receivedAt,
   organization,
   name,
@@ -36,22 +23,18 @@ export function buildProposalMail({
   phone,
   typeLabels,
 }) {
+  const subject = `[협업 제안] ${organization} · ${name}`.slice(0, 120);
   return {
-    subject: '[WR 파트너십] 새로운 협업 제안이 접수되었습니다.',
+    subject,
     text: [
-      '월드라이츠 홈페이지를 통해 새로운 협업 제안이 접수되었습니다.',
+      '홈페이지에서 협업 제안이 전달되었습니다.',
       '',
-      '접수 정보',
-      '',
-      `-접수번호: ${receipt}`,
-      `-접수일: ${receivedAt}`,
-      `-기업·기관·단체명: ${organization}`,
-      `-담당자: ${name}`,
-      `-이메일: ${email}`,
-      `-연락처: ${phone || '없음'}`,
-      `-협업 유형: ${typeLabels}`,
-      '',
-      '본 메일은 월드라이츠 홈페이지에서 자동으로 발송되었습니다.',
+      `전달 시각: ${receivedAt}`,
+      `기업·기관·단체명: ${organization}`,
+      `담당자: ${name}`,
+      `이메일: ${email}`,
+      `연락처: ${phone || '없음'}`,
+      `협업 유형: ${typeLabels}`,
     ].join('\n'),
   };
 }
