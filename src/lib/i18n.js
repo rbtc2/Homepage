@@ -67,6 +67,9 @@ export const HEADER_UI = {
     logoutAria: '로그아웃',
     langAria: '영문 사이트로 이동',
     langLabel: 'ENG',
+    menuOpen: '메뉴 열기',
+    menuClose: '메뉴 닫기',
+    drawerAria: '모바일 메뉴',
   },
   en: {
     homeAria: 'Go to home',
@@ -79,6 +82,9 @@ export const HEADER_UI = {
     logoutAria: 'Log out',
     langAria: 'Go to Korean site',
     langLabel: 'KOR',
+    menuOpen: 'Open menu',
+    menuClose: 'Close menu',
+    drawerAria: 'Mobile menu',
   },
 };
 

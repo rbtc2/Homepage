@@ -15,7 +15,7 @@
   --brand-deep: #0c3a78;
   --focus: #0d3d7a;
 
-  --header-h: 4.25rem;
+  --header-h: 5.25rem;
   --pad-x: clamp(1.25rem, 4vw, 2rem);
   --max-w: 1180px;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
