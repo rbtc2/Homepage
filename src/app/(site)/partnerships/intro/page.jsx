@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
 import { partnershipHeader } from '@/lib/page-header';
 
@@ -45,9 +46,15 @@ export default function PartnershipsIntroPage() {
               지원을 넘어 지속 가능한 사회적 변화를 함께 만들어갑니다.
             </p>
           </div>
-          <div className="pi-photo" role="img" aria-label="사진 자리">
-            <strong>(사진)</strong>
-            <span>3:2 · 가로. 함께 있는 장면</span>
+          <div className="pi-photo pi-photo--img">
+            <Image
+              src="/images/partnerships/intro/02.webp"
+              alt="회의 테이블에 앉아 함께 이야기하는 사람들"
+              fill
+              sizes="(max-width: 860px) calc(100vw - 40px), 503px"
+              quality={85}
+              className="pi-photo__img"
+            />
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
 import { partnershipHeader } from '@/lib/page-header';
 
@@ -46,9 +47,15 @@ export default function EnPartnershipsIntroPage() {
               together.
             </p>
           </div>
-          <div className="pi-photo" role="img" aria-label="Photo placeholder">
-            <strong>(Photo)</strong>
-            <span>3:2 · a scene of working together</span>
+          <div className="pi-photo pi-photo--img">
+            <Image
+              src="/images/partnerships/intro/02.webp"
+              alt="People sitting around a meeting table in discussion"
+              fill
+              sizes="(max-width: 860px) calc(100vw - 40px), 503px"
+              quality={85}
+              className="pi-photo__img"
+            />
           </div>
         </div>
       </section>

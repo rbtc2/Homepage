@@ -115,6 +115,15 @@
   aspect-ratio: 3 / 2;
 }
 
+.pi-photo--img {
+  position: relative;
+  overflow: hidden;
+}
+
+.pi-photo__img {
+  object-fit: cover;
+}
+
 .pi-programs {
   padding: 8px 0 40px;
 }
