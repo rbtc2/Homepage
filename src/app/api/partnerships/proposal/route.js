@@ -40,12 +40,15 @@ export async function POST(request) {
   if (types.length === 0) errors.types = 'required';
   if (!organization) errors.organization = 'required';
   if (!name) errors.name = 'required';
-  if (!isProposalEmail(email)) errors.email = 'required';
+  if (!isProposalEmail(email)) errors.email = 'invalid';
   if (!consent) errors.consent = 'required';
 
   if (Object.keys(errors).length > 0) {
+    const message = errors.email === 'invalid'
+      ? '이메일 주소를 올바르게 입력해 주세요. 예: name@example.com'
+      : '입력 내용을 다시 확인해 주세요.';
     return NextResponse.json(
-      { ok: false, message: '입력 내용을 다시 확인해 주세요.', errors },
+      { ok: false, message, errors },
       { status: 400 }
     );
   }

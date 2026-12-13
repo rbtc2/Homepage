@@ -25,6 +25,7 @@ const COPY = {
     attachNote: '제안서 또는 관련 자료 첨부가 필요하신 경우',
     attachNoteTail: '로 보내 주세요.',
     missing: '필수 항목을 확인해 주세요.',
+    emailInvalid: '이메일 주소를 올바르게 입력해 주세요. 예: name@example.com',
     sendError: '제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.',
     sending: '보내는 중',
     sent: '제안이 전달되었습니다.',
@@ -51,6 +52,7 @@ const COPY = {
     attachNote: 'If you need to send a proposal or related files, email',
     attachNoteTail: '.',
     missing: 'Please check the required fields.',
+    emailInvalid: 'Please enter a valid email address. Example: name@example.com',
     sendError: 'Your proposal was not sent. Please try again.',
     sending: 'Sending',
     sent: 'Your proposal has been sent.',
@@ -168,7 +170,12 @@ function CollaborationDialog({ locale, onClose }) {
     const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     const selected = data.getAll('types');
-    if (selected.length === 0 || !organization || !name || !isProposalEmail(email) || data.get('consent') !== 'yes') {
+    if (!isProposalEmail(email)) {
+      setStatus('error');
+      setMessage(copy.emailInvalid);
+      return;
+    }
+    if (selected.length === 0 || !organization || !name || data.get('consent') !== 'yes') {
       setStatus('error');
       setMessage(copy.missing);
       return;
