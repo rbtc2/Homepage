@@ -1,4 +1,6 @@
 import { AboutColors, AboutMark } from '@/components/about/AboutPreview';
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
 
 export const metadata = {
   title: 'About',
@@ -74,12 +76,7 @@ const BRAND_COLORS = [
 export default function EnAboutPage() {
   return (
     <main className="ao ao-b ao-en" role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">About</p>
-          <h1 className="page-header__title">About</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('about', 'en')} />
       <div className="ao-b-stage">
         <section className="ao-b-panel" aria-labelledby="ao-b-slogan">
           <div className="ao-b-sticky">

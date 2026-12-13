@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import BoardSearchForm from '@/components/board/BoardSearchForm';
 import BoardMeta from '@/components/board/BoardMeta';
 import WrNewsList from '@/components/wr-news/WrNewsList';
@@ -7,6 +8,7 @@ import {
   localizeWrNewsPosts,
 } from '@/lib/wr-news';
 import { wrNewsUi } from '@/lib/wr-news-ui';
+import { sectionHeader } from '@/lib/page-header';
 import { calcTotalPages } from '@/lib/paginate';
 
 export const metadata = {
@@ -43,12 +45,7 @@ export default async function EnWrNewsPage({ searchParams }) {
 
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">{ui.sectionLabel}</p>
-          <h1 className="page-header__title">{ui.title}</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('wrNews', 'en', { title: ui.title })} />
 
       <div className="wr-news-board">
         <div className="wr-news-board__inner">

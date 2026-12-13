@@ -1,4 +1,7 @@
 
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
+
 export const metadata = {
   title: '함께하는 사람들 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
 };
@@ -53,13 +56,7 @@ export default function PeoplePage() {
     <>
       <main role="main">
 
-        {/* 페이지 헤더 */}
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">단체 소개</p>
-            <h1 className="page-header__title">함께하는 사람들</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('people')} />
 
         <div className="pp-wrap">
 

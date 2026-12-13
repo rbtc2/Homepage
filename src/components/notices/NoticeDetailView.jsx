@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import PageHeader from '@/components/PageHeader';
+import { detailHeader } from '@/lib/page-header';
 import ViewTracker from '@/components/ViewTracker';
 import SafeHtml from '@/components/board/SafeHtml';
 import SecretPostGate from '@/components/board/SecretPostGate';
@@ -26,7 +28,6 @@ export default async function NoticeDetailView({ id, locale = 'ko' }) {
   const categoryText = visibleCategoryLabel(categoryState, raw.categoryId, locale);
   const ui = noticesUi(locale);
   const basePath = locale === 'en' ? '/en/notices' : '/notices';
-  const homePath = locale === 'en' ? '/en' : '/';
 
   const secretAuth = await getNoticeSecretAuth(id);
   const board = SECRET_BOARD_CONFIG.notices;
@@ -42,25 +43,8 @@ export default async function NoticeDetailView({ id, locale = 'ko' }) {
     <>
       <ViewTracker table="notices" id={id} />
       <main role="main">
+        <PageHeader {...detailHeader('notices', locale, ui.crumbCurrent)} />
         <div className="nd-wrap">
-          <nav className="nd-crumb" aria-label={ui.crumbAria}>
-            <Link href={homePath} className="nd-crumb__link">
-              {ui.home}
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <Link href={basePath} className="nd-crumb__link">
-              {ui.title}
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="nd-crumb__current" aria-current="page">
-              {ui.crumbCurrent}
-            </span>
-          </nav>
-
           <article className="nd">
             <header className="nd__hd">
               {notice.isPinned ? <span className="nd__pin-badge">{ui.pin}</span> : null}

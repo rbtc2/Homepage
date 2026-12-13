@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
-import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
+import PageHeader from '@/components/PageHeader';
+import { partnershipHeader } from '@/lib/page-header';
 import { ApplyButton } from '@/components/partnerships/program-detail/ApplyButton';
 import { detailCopy } from '@/components/partnerships/program-detail/content';
 import { Lines } from '@/components/partnerships/program-detail/Lines';
@@ -14,7 +15,9 @@ export function ProgramDetail({ locale }) {
   return (
     <main className="pd">
       <div className="pd-wrap">
-        <PartnershipTrail ariaLabel={copy.trailAria} items={copy.trail} />
+        <PageHeader
+          {...partnershipHeader(locale, 'detail', copy.trail[copy.trail.length - 1].label)}
+        />
 
         <header className="pd-hero">
           <div className="pd-hero__copy">

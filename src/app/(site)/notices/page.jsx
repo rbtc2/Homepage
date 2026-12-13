@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import BoardSearchForm from '@/components/board/BoardSearchForm';
 import BoardMeta from '@/components/board/BoardMeta';
 import BoardTable from '@/components/board/BoardTable';
@@ -7,6 +8,7 @@ import CategoryCount from '@/components/board/CategoryCount';
 import { getPinnedNotices, getNoticesPage, searchNoticesPage } from '@/lib/notices';
 import { getBoardCategoryState } from '@/lib/board-categories';
 import { categoryLabel } from '@/lib/archive-category-shared';
+import { sectionHeader } from '@/lib/page-header';
 import { addRowNums, buildBoardHref, calcTotalPages } from '@/lib/paginate';
 
 export const metadata = { title: '공지사항 | 국제인권연대 월드라이츠(WORLD RIGHTS)' };
@@ -66,12 +68,7 @@ export default async function NoticesPage({ searchParams }) {
   return (
     <>
       <main role="main">
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">커뮤니티</p>
-            <h1 className="page-header__title">공지사항</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('notices')} />
         <div className="notice-board">
           <div className="notice-board__inner">
             {showCategories ? (

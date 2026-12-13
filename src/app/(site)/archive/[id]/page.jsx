@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import PageHeader from '@/components/PageHeader';
+import { detailHeader } from '@/lib/page-header';
 import ViewTracker from '@/components/ViewTracker';
 import SafeHtml from '@/components/board/SafeHtml';
 import SecretPostGate from '@/components/board/SecretPostGate';
 import CategoryMark from '@/components/board/CategoryMark';
 import { getArchiveById, getArchiveSecretAuth, getPrevNext } from '@/lib/archive';
 import { archivePublicPath, getArchiveCategoryState, visibleCategoryLabel } from '@/lib/archive-categories';
-import { homeHref } from '@/lib/i18n';
 import { canReadSecretPost, SECRET_BOARD_CONFIG } from '@/lib/secret-post';
 
 export const revalidate = 3600;
@@ -41,25 +42,8 @@ export default async function ArchiveDetailPage({ params, locale = 'ko' }) {
     <>
       <ViewTracker table="archive" id={id} />
       <main role="main">
+        <PageHeader {...detailHeader('archive', locale)} />
         <div className="nd-wrap">
-          <nav className="nd-crumb" aria-label="위치">
-            <Link href={homeHref(locale)} className="nd-crumb__link">
-              홈
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <Link href={basePath} className="nd-crumb__link">
-              자료실
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="nd-crumb__current" aria-current="page">
-              상세
-            </span>
-          </nav>
-
           <article className="nd">
             <header className="nd__hd">
               <h1 className="nd__title">

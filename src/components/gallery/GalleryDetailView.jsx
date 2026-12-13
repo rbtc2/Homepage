@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import PageHeader from '@/components/PageHeader';
+import { detailHeader } from '@/lib/page-header';
 import { notFound } from 'next/navigation';
 import ViewTracker from '@/components/ViewTracker';
 import SafeHtml from '@/components/board/SafeHtml';
@@ -21,7 +23,6 @@ export default async function GalleryDetailView({ id, locale = 'ko' }) {
   const post = localizeGalleryPost(raw, locale);
   const ui = galleryUi(locale);
   const basePath = locale === 'en' ? '/en/gallery' : '/gallery';
-  const homePath = locale === 'en' ? '/en' : '/';
 
   const secretAuth = await getGallerySecretAuth(id);
   const board = SECRET_BOARD_CONFIG.gallery;
@@ -37,25 +38,8 @@ export default async function GalleryDetailView({ id, locale = 'ko' }) {
     <>
       <ViewTracker table="gallery" id={id} />
       <main role="main">
+        <PageHeader {...detailHeader('gallery', locale, ui.crumbCurrent)} />
         <div className="gd-wrap">
-          <nav className="gd-crumb" aria-label={ui.crumbAria}>
-            <Link href={homePath} className="gd-crumb__link">
-              {ui.home}
-            </Link>
-            <span className="gd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <Link href={basePath} className="gd-crumb__link">
-              {ui.title}
-            </Link>
-            <span className="gd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="gd-crumb__current" aria-current="page">
-              {ui.crumbCurrent}
-            </span>
-          </nav>
-
           <article className="gd">
             <header className="gd__hd">
               <h1 className="gd__title">{post.title}</h1>

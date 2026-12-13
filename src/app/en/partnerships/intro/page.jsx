@@ -1,4 +1,5 @@
-import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
+import PageHeader from '@/components/PageHeader';
+import { partnershipHeader } from '@/lib/page-header';
 
 export const metadata = {
   title: 'About',
@@ -11,10 +12,7 @@ export default function EnPartnershipsIntroPage() {
     <main className="pi" role="main">
       <section className="pi-hero pi-wrap">
         <div className="pi-hero__copy">
-          <PartnershipTrail
-            ariaLabel="Breadcrumb"
-            items={[{ label: 'Partnerships' }, { label: 'About' }]}
-          />
+          <PageHeader {...partnershipHeader('en', 'intro')} />
           <div>
             <h1>
               A better partnership

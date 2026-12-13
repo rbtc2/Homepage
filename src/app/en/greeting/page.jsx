@@ -1,3 +1,6 @@
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
+
 export const metadata = {
   title: 'Greeting',
   description:
@@ -7,14 +10,7 @@ export const metadata = {
 export default function EnGreetingPage() {
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">About</p>
-          <h1 className="page-header__title" id="greeting-heading">
-            Greeting
-          </h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('greeting', 'en', { titleId: 'greeting-heading' })} />
 
       <article className="gt-wrap" aria-labelledby="greeting-heading">
         <div className="gt-layout gt-layout--with-photo">

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import PageHeader from '@/components/PageHeader';
+import { detailHeader } from '@/lib/page-header';
 import { notFound } from 'next/navigation';
 import ViewTracker from '@/components/ViewTracker';
 import SafeHtml from '@/components/board/SafeHtml';
@@ -22,7 +24,6 @@ export default async function WrNewsDetailView({ id, locale = 'ko' }) {
   const post = localizeWrNewsPost(raw, locale);
   const ui = wrNewsUi(locale);
   const basePath = locale === 'en' ? '/en/wr-news' : '/wr-news';
-  const homePath = locale === 'en' ? '/en' : '/';
 
   const secretAuth = await getWrNewsSecretAuth(id);
   const board = SECRET_BOARD_CONFIG.wr_news;
@@ -44,25 +45,8 @@ export default async function WrNewsDetailView({ id, locale = 'ko' }) {
     <>
       <ViewTracker table="wr_news" id={id} />
       <main role="main" className="wna-page">
+        <PageHeader {...detailHeader('wrNews', locale, ui.crumbCurrent)} />
         <div className="wna-wrap">
-          <nav className="wna-crumb" aria-label={locale === 'en' ? 'Breadcrumb' : '위치'}>
-            <Link href={homePath} className="wna-crumb__link">
-              {ui.home}
-            </Link>
-            <span className="wna-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <Link href={basePath} className="wna-crumb__link">
-              {ui.title}
-            </Link>
-            <span className="wna-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="wna-crumb__current" aria-current="page">
-              {ui.crumbCurrent}
-            </span>
-          </nav>
-
           <article className="wna">
             <header className="wna__hd">
               <p className="wna__eyebrow">{ui.title}</p>

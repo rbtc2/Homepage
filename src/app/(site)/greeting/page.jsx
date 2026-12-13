@@ -1,4 +1,7 @@
 
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
+
 export const metadata = {
   title: '인사말 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
   description:
@@ -9,14 +12,7 @@ export default function GreetingPage() {
   return (
     <>
       <main role="main">
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">단체 소개</p>
-            <h1 className="page-header__title" id="greeting-heading">
-              인사말
-            </h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('greeting', 'ko', { titleId: 'greeting-heading' })} />
 
         <article
           className="gt-wrap"

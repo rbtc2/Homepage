@@ -1,3 +1,5 @@
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
 import {
   getSiteFooterSettings,
   resolveSignupApplicationHref,
@@ -32,12 +34,7 @@ export default async function MemberPage() {
   return (
     <>
       <main className="su-main" role="main">
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">단체 후원</p>
-            <h1 className="page-header__title">회원가입</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('member')} />
 
         <div className="su-wrap" aria-label="회원가입 안내">
           <section className="su-block" aria-labelledby="su-intro-heading">

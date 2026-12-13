@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import PageHeader from '@/components/PageHeader';
+import { detailHeader } from '@/lib/page-header';
 import ViewTracker from '@/components/ViewTracker';
 import SafeHtml from '@/components/board/SafeHtml';
 import SecretPostGate from '@/components/board/SecretPostGate';
@@ -34,25 +36,8 @@ export default async function DisclosureDetailPage({ params }) {
     <>
       <ViewTracker table="disclosures" id={id} />
       <main role="main">
+        <PageHeader {...detailHeader('disclosures')} />
         <div className="nd-wrap">
-          <nav className="nd-crumb" aria-label="위치">
-            <Link href="/" className="nd-crumb__link">
-              홈
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <Link href="/disclosures" className="nd-crumb__link">
-              공시자료
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="nd-crumb__current" aria-current="page">
-              상세
-            </span>
-          </nav>
-
           <article className="nd">
             <header className="nd__hd">
               <h1 className="nd__title">{disclosure.title}</h1>

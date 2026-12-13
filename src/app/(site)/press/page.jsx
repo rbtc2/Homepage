@@ -1,9 +1,11 @@
+import PageHeader from '@/components/PageHeader';
 import BoardSearchForm from '@/components/board/BoardSearchForm';
 import BoardMeta from '@/components/board/BoardMeta';
 import BoardPagination from '@/components/board/BoardPagination';
 import PressBoardList from '@/components/press/PressBoardList';
 import { getFeaturedPress, getPressPage, searchPressPage } from '@/lib/press-coverage';
 import { pressUi } from '@/lib/press-ui';
+import { sectionHeader } from '@/lib/page-header';
 import { addRowNums, calcTotalPages } from '@/lib/paginate';
 
 export const metadata = { title: '언론보도 | 국제인권연대 월드라이츠(WORLD RIGHTS)' };
@@ -46,12 +48,7 @@ export default async function PressPage({ searchParams }) {
 
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">{ui.sectionLabel}</p>
-          <h1 className="page-header__title">{ui.title}</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('press', 'ko', { title: ui.title })} />
       <div className="notice-board press-board">
         <div className="notice-board__inner">
           <div className="notice-board__toolbar">

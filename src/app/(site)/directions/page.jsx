@@ -1,4 +1,7 @@
 
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
+
 export const metadata = {
   title: '오시는 길 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
 };
@@ -45,13 +48,7 @@ export default function DirectionsPage() {
     <>
       <main role="main">
 
-        {/* 페이지 헤더 */}
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">단체 소개</p>
-            <h1 className="page-header__title">오시는 길</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('directions')} />
 
         <div className="dr-wrap">
 

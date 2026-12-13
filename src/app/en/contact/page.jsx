@@ -1,4 +1,6 @@
+import PageHeader from '@/components/PageHeader';
 import { EN_OFFICE_ADDRESS } from '@/lib/i18n';
+import { sectionHeader } from '@/lib/page-header';
 
 export const metadata = {
   title: 'Contact',
@@ -41,12 +43,7 @@ function BusIcon() {
 export default function EnContactPage() {
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">About</p>
-          <h1 className="page-header__title">Contact</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('directions', 'en')} />
 
       <div className="dr-wrap">
         <section aria-label="Map">

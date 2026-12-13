@@ -1,10 +1,11 @@
 import HistoryTimeline from '@/components/history/HistoryTimeline';
+import PageHeader from '@/components/PageHeader';
 import {
   FALLBACK_HISTORY_EVENTS,
   getHistoryEvents,
   groupHistoryByYear,
 } from '@/lib/history';
-import { historyUi } from '@/lib/history-ui';
+import { sectionHeader } from '@/lib/page-header';
 
 export const metadata = {
   title: '연혁 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
@@ -13,7 +14,6 @@ export const metadata = {
 export const revalidate = 60;
 
 export default async function HistoryPage() {
-  const ui = historyUi('ko');
   let grouped = [];
   try {
     grouped = groupHistoryByYear(await getHistoryEvents());
@@ -23,12 +23,7 @@ export default async function HistoryPage() {
 
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">{ui.sectionLabel}</p>
-          <h1 className="page-header__title">{ui.title}</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('history')} />
 
       <div className="hy-wrap">
         <HistoryTimeline grouped={grouped} locale="ko" />

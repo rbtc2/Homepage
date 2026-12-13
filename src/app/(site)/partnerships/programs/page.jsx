@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
+import PageHeader from '@/components/PageHeader';
+import { partnershipHeader } from '@/lib/page-header';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
@@ -60,13 +61,7 @@ export default function PartnershipProgramsPage() {
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="페이지 목차" />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <PartnershipTrail
-            ariaLabel="위치"
-            items={[
-              { label: '파트너십', href: '/partnerships/intro' },
-              { label: '프로그램' },
-            ]}
-          />
+          <PageHeader {...partnershipHeader('ko', 'programs')} />
           <h1>
             우리의 즐거운 하루가,
             <br />

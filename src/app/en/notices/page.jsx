@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import BoardSearchForm from '@/components/board/BoardSearchForm';
 import BoardMeta from '@/components/board/BoardMeta';
 import BoardTable from '@/components/board/BoardTable';
@@ -13,6 +14,7 @@ import {
 import { getBoardCategoryState } from '@/lib/board-categories';
 import { categoryLabel } from '@/lib/archive-category-shared';
 import { noticesUi } from '@/lib/notices-ui';
+import { sectionHeader } from '@/lib/page-header';
 import { addRowNums, buildBoardHref, calcTotalPages } from '@/lib/paginate';
 
 export const metadata = { title: 'Notices | WORLD RIGHTS' };
@@ -77,12 +79,7 @@ export default async function EnNoticesPage({ searchParams }) {
 
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">{ui.sectionLabel}</p>
-          <h1 className="page-header__title">{ui.title}</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('notices', 'en', { title: ui.title })} />
       <div className="notice-board">
         <div className="notice-board__inner">
           {showCategories ? (

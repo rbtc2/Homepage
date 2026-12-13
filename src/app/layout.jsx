@@ -7,7 +7,7 @@ import './globals.css';
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-NV9MRFDM';
 
 const notoSansKR = Noto_Sans_KR({
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-noto',

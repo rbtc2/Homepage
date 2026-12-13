@@ -1,6 +1,8 @@
+import PageHeader from '@/components/PageHeader';
 import GalleryGrid from '@/components/gallery/GalleryGrid';
 import GalleryFilterBar from '@/components/gallery/GalleryFilterBar';
 import { getGalleryPage, getGalleryYears } from '@/lib/gallery';
+import { sectionHeader } from '@/lib/page-header';
 import { calcTotalPages } from '@/lib/paginate';
 
 export const metadata = { title: '포토갤러리 | 국제인권연대 월드라이츠(WORLD RIGHTS)' };
@@ -24,12 +26,7 @@ export default async function GalleryPage({ searchParams }) {
   return (
     <>
       <main role="main">
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">커뮤니티</p>
-            <h1 className="page-header__title">포토갤러리</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('gallery')} />
 
         <div className="gallery-board">
           <div className="gallery-board__inner">

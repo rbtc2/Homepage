@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { PartnershipTrail } from '@/components/partnerships/PartnershipTrail';
+import PageHeader from '@/components/PageHeader';
+import { partnershipHeader } from '@/lib/page-header';
 import ProgramCard from '@/components/partnerships/ProgramCard';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import ProgramSectionNav from '@/components/partnerships/ProgramSectionNav';
@@ -58,13 +59,7 @@ export default function EnPartnershipProgramsPage() {
       <ProgramSectionNav items={SECTION_NAV} ariaLabel="Page sections" />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <PartnershipTrail
-            ariaLabel="Breadcrumb"
-            items={[
-              { label: 'Partnerships', href: '/en/partnerships/intro' },
-              { label: 'Programs' },
-            ]}
-          />
+          <PageHeader {...partnershipHeader('en', 'programs')} />
           <h1>
             A joyful day for us,
             <br />

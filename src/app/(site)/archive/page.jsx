@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import BoardSearchForm from '@/components/board/BoardSearchForm';
 import BoardMeta from '@/components/board/BoardMeta';
 import BoardTable from '@/components/board/BoardTable';
@@ -10,6 +11,7 @@ import {
   categoryLabel,
   getArchiveCategoryState,
 } from '@/lib/archive-categories';
+import { sectionHeader } from '@/lib/page-header';
 import { addRowNums, buildBoardHref, calcTotalPages } from '@/lib/paginate';
 
 export const metadata = { title: '자료실 | 국제인권연대 월드라이츠(WORLD RIGHTS)' };
@@ -51,12 +53,7 @@ export default async function ArchivePage({ searchParams, locale = 'ko' }) {
   return (
     <>
       <main role="main">
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">커뮤니티</p>
-            <h1 className="page-header__title">자료실</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('archive', locale)} />
         <div className="notice-board">
           <div className="notice-board__inner">
             {showCategories ? (

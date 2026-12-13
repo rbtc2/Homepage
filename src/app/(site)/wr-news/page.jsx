@@ -1,7 +1,9 @@
+import PageHeader from '@/components/PageHeader';
 import BoardSearchForm from '@/components/board/BoardSearchForm';
 import BoardMeta from '@/components/board/BoardMeta';
 import WrNewsList from '@/components/wr-news/WrNewsList';
 import { getWrNewsPage, searchWrNewsPage } from '@/lib/wr-news';
+import { sectionHeader } from '@/lib/page-header';
 import { calcTotalPages } from '@/lib/paginate';
 
 export const metadata = {
@@ -37,12 +39,7 @@ export default async function WrNewsPage({ searchParams }) {
   return (
     <>
       <main role="main">
-        <div className="page-header">
-          <div className="page-header__inner">
-            <p className="page-header__label">단체 활동</p>
-            <h1 className="page-header__title">WR뉴스</h1>
-          </div>
-        </div>
+        <PageHeader {...sectionHeader('wrNews')} />
 
         <div className="wr-news-board">
           <div className="wr-news-board__inner">

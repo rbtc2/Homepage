@@ -1,5 +1,7 @@
 import { AboutColors, AboutMark } from '@/components/about/AboutPreview';
 import { VALUES, VISIONS } from '@/components/about/about-preview-copy';
+import PageHeader from '@/components/PageHeader';
+import { sectionHeader } from '@/lib/page-header';
 
 export const metadata = {
   title: '소개 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
@@ -8,12 +10,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="ao ao-b" role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">단체 소개</p>
-          <h1 className="page-header__title">소개</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('about')} />
       <div className="ao-b-stage">
         <section className="ao-b-panel" aria-labelledby="ao-b-slogan">
           <div className="ao-b-sticky">

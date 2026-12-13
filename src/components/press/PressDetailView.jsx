@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import PageHeader from '@/components/PageHeader';
+import { detailHeader } from '@/lib/page-header';
 import ViewTracker from '@/components/ViewTracker';
 import SafeHtml from '@/components/board/SafeHtml';
 import SecretPostGate from '@/components/board/SecretPostGate';
@@ -14,7 +16,6 @@ export default async function PressDetailView({ id, locale = 'ko' }) {
 
   const ui = pressUi(locale);
   const basePath = locale === 'en' ? '/en/press' : '/press';
-  const homePath = locale === 'en' ? '/en' : '/';
 
   const secretAuth = await getPressSecretAuth(id);
   const board = SECRET_BOARD_CONFIG.press_coverage;
@@ -31,24 +32,8 @@ export default async function PressDetailView({ id, locale = 'ko' }) {
     <>
       <ViewTracker table="press_coverage" id={id} />
       <main role="main">
+        <PageHeader {...detailHeader('press', locale, ui.crumbCurrent)} />
         <div className="nd-wrap pd-wrap">
-          <nav className="nd-crumb" aria-label={ui.crumbAria}>
-            <Link href={homePath} className="nd-crumb__link">
-              {ui.home}
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <Link href={basePath} className="nd-crumb__link">
-              {ui.title}
-            </Link>
-            <span className="nd-crumb__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="nd-crumb__current" aria-current="page">
-              {ui.crumbCurrent}
-            </span>
-          </nav>
 
           <article className="nd pd">
             <header className="nd__hd pd__hd">

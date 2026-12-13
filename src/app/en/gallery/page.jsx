@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import GalleryGrid from '@/components/gallery/GalleryGrid';
 import GalleryFilterBar from '@/components/gallery/GalleryFilterBar';
 import {
@@ -6,6 +7,7 @@ import {
   localizeGalleryPosts,
 } from '@/lib/gallery';
 import { galleryUi } from '@/lib/gallery-ui';
+import { sectionHeader } from '@/lib/page-header';
 import { calcTotalPages } from '@/lib/paginate';
 
 export const metadata = { title: 'Gallery | WORLD RIGHTS' };
@@ -31,12 +33,7 @@ export default async function EnGalleryPage({ searchParams }) {
 
   return (
     <main role="main">
-      <div className="page-header">
-        <div className="page-header__inner">
-          <p className="page-header__label">{ui.sectionLabel}</p>
-          <h1 className="page-header__title">{ui.title}</h1>
-        </div>
-      </div>
+      <PageHeader {...sectionHeader('gallery', 'en', { title: ui.title })} />
 
       <div className="gallery-board">
         <div className="gallery-board__inner">
