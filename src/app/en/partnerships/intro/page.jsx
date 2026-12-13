@@ -27,9 +27,16 @@ export default function EnPartnershipsIntroPage() {
             </p>
           </div>
         </div>
-        <div className="pi-photo" role="img" aria-label="Photo placeholder">
-          <strong>(Photo)</strong>
-          <span>4:5 · portrait, people or a workshop</span>
+        <div className="pi-photo pi-photo--img">
+          <Image
+            src="/images/partnerships/intro/01.webp"
+            alt="People sharing introductions in a workshop"
+            fill
+            priority
+            sizes="(max-width: 860px) min(420px, calc(100vw - 40px)), 497px"
+            quality={85}
+            className="pi-photo__img"
+          />
         </div>
       </section>
 

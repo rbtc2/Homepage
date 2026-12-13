@@ -27,9 +27,16 @@ export default function PartnershipsIntroPage() {
             </p>
           </div>
         </div>
-        <div className="pi-photo" role="img" aria-label="사진 자리">
-          <strong>(사진)</strong>
-          <span>4:5 · 세로. 사람 또는 워크숍</span>
+        <div className="pi-photo pi-photo--img">
+          <Image
+            src="/images/partnerships/intro/01.webp"
+            alt="워크숍에서 자기소개를 나누는 사람들"
+            fill
+            priority
+            sizes="(max-width: 860px) min(420px, calc(100vw - 40px)), 497px"
+            quality={85}
+            className="pi-photo__img"
+          />
         </div>
       </section>
 
