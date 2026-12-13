@@ -45,9 +45,9 @@ export default function EnPartnershipsIntroPage() {
           <div>
             <p className="pi-kicker">Our Approach</p>
             <h2 id="pi-approach-title">
-              Connecting each other&apos;s possibilities,
+              We connect possibilities
               <br />
-              we create new opportunities.
+              and create new opportunities.
             </h2>
             <p className="pi-lede">
               World Rights plans collaborative programs in education, culture, and human rights
