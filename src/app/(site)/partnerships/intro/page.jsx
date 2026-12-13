@@ -78,9 +78,15 @@ export default function PartnershipsIntroPage() {
           </div>
 
           <article className="pi-program">
-            <div className="pi-photo" role="img" aria-label="사진 자리">
-              <strong>(사진)</strong>
-              <span>4:5 · 문화 워크숍</span>
+            <div className="pi-photo pi-photo--img">
+              <Image
+                src="/images/partnerships/intro/03.webp"
+                alt="문화 워크숍에서 마트료시카를 색칠하는 사람들"
+                fill
+                sizes="(max-width: 860px) calc(100vw - 40px), 395px"
+                quality={85}
+                className="pi-photo__img"
+              />
             </div>
             <div>
               <p className="pi-index">01 - CULTURE FOR IMPACT</p>

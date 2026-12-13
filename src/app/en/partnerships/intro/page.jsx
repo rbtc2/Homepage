@@ -79,9 +79,15 @@ export default function EnPartnershipsIntroPage() {
           </div>
 
           <article className="pi-program">
-            <div className="pi-photo" role="img" aria-label="Photo placeholder">
-              <strong>(Photo)</strong>
-              <span>4:5 · cultural workshop</span>
+            <div className="pi-photo pi-photo--img">
+              <Image
+                src="/images/partnerships/intro/03.webp"
+                alt="People painting matryoshka dolls at a cultural workshop"
+                fill
+                sizes="(max-width: 860px) calc(100vw - 40px), 395px"
+                quality={85}
+                className="pi-photo__img"
+              />
             </div>
             <div>
               <p className="pi-index">01 - CULTURE FOR IMPACT</p>
