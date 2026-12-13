@@ -65,9 +65,9 @@ export default async function Footer({ locale = 'ko' }) {
           </p>
           <p className="footer__line">
             {ui.representative} {representativeName}
-            <span className="footer__sep">|</span>
+            {' | '}
             {ui.phone} {mainPhone}
-            <span className="footer__sep">|</span>
+            {' | '}
             {ui.fax} {faxNumber}
           </p>
           <p className="footer__line">ⓒ WORLD RIGHTS. ALL RIGHTS RESERVED.</p>

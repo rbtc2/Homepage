@@ -45,10 +45,6 @@
   margin: 0;
 }
 
-.footer__sep {
-  margin: 0 0.15em;
-}
-
 .footer__sns {
   display: flex;
   align-items: center;
