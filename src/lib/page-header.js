@@ -166,7 +166,6 @@ export function partnershipHeader(locale = 'ko', page = 'intro', currentLabel) {
 
   return {
     locale,
-    layout: 'inline',
     eyebrow: 'Partnerships',
     breadcrumbs: [home, { label: labels.section }, { label: labels.intro }],
   };

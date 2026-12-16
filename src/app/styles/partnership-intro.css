@@ -31,13 +31,16 @@
   grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
   gap: 80px;
   align-items: stretch;
-  padding: 72px 0 96px;
+  padding: 24px 0 96px;
 }
 
 .pi-hero__copy {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+}
+
+.pi-hero__lead {
+  margin-top: auto;
 }
 
 .pi h1,
@@ -255,7 +258,7 @@
   }
 
   .pi-hero {
-    padding-top: 48px;
+    padding-top: 16px;
   }
 
   .pi-hero .pi-photo {

@@ -12,10 +12,10 @@ export const metadata = {
 export default function PartnershipsIntroPage() {
   return (
     <main className="pi" role="main">
+      <PageHeader {...partnershipHeader('ko', 'intro')} />
       <section className="pi-hero pi-wrap">
         <div className="pi-hero__copy">
-          <PageHeader {...partnershipHeader('ko', 'intro')} />
-          <div>
+          <div className="pi-hero__lead">
             <h1>
               더 나은 세상을 만드는
               <br />
