@@ -81,31 +81,6 @@
   border-top: 2px solid var(--ink);
 }
 
-.gt-section-head {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: clamp(1.65rem, 3.8vw, 2.2rem);
-}
-
-.gt-section-head__eyebrow {
-  margin: 0;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--brand);
-  white-space: nowrap;
-}
-
-.gt-section-head__rule {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-  border: none;
-  margin: 0;
-}
-
 .gt-prose__lead-wrap {
   position: relative;
   padding-left: 1rem;

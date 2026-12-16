@@ -15,11 +15,6 @@ export default function EnGreetingPage() {
       <article className="gt-wrap" aria-labelledby="greeting-heading">
         <div className="gt-layout gt-layout--with-photo">
           <div className="gt-prose">
-            <header className="gt-section-head">
-              <p className="gt-section-head__eyebrow">Greeting</p>
-              <hr className="gt-section-head__rule" />
-            </header>
-
             <div className="gt-prose__lead-wrap">
               <p className="gt-prose__lead">
                 WORLD RIGHTS stands with those working toward a society where

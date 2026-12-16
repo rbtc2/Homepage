@@ -21,11 +21,6 @@ export default function GreetingPage() {
         >
           <div className="gt-layout gt-layout--with-photo">
             <div className="gt-prose">
-              <header className="gt-section-head">
-                <p className="gt-section-head__eyebrow">Greeting</p>
-                <hr className="gt-section-head__rule" />
-              </header>
-
               <div className="gt-prose__lead-wrap">
                 <p className="gt-prose__lead">
                   정체성이 가능성을 제한하지 않는 사회를 향해, 월드라이츠가
