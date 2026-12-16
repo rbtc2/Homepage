@@ -140,7 +140,6 @@ export function partnershipHeader(locale = 'ko', page = 'intro', currentLabel) {
   if (page === 'programs') {
     return {
       locale,
-      layout: 'inline',
       eyebrow: 'Programs',
       breadcrumbs: [
         home,

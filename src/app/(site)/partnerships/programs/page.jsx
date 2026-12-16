@@ -58,9 +58,9 @@ export default function PartnershipProgramsPage() {
   return (
     <ProgramApplyProvider>
     <main className="pp" role="main">
+      <PageHeader {...partnershipHeader('ko', 'programs')} />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <PageHeader {...partnershipHeader('ko', 'programs')} />
           <h1>
             우리의 즐거운 하루가,
             <br />

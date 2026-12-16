@@ -56,9 +56,9 @@ export const metadata = {
 export default function EnPartnershipProgramsPage() {
   return (
     <main className="pp" role="main">
+      <PageHeader {...partnershipHeader('en', 'programs')} />
       <section className="pp-hero">
         <div className="pp-wrap">
-          <PageHeader {...partnershipHeader('en', 'programs')} />
           <h1>
             A joyful day for us,
             <br />
