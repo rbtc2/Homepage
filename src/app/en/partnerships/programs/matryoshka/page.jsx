@@ -2,7 +2,7 @@ import { DetailShell } from '@/components/partnerships/program-detail/DetailShel
 import { ProgramDetail } from '@/components/partnerships/program-detail/ProgramDetail';
 
 export const metadata = {
-  title: 'Create Your Own Matryoshka',
+  title: 'A journey into the world of matryoshka',
 };
 
 export default function MatryoshkaProgramPage() {

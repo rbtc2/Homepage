@@ -11,7 +11,7 @@ import {
 
 export const TOTAL_STEPS = 5;
 
-export const MATRYOSHKA_PROGRAM = '나만의 마트료시카';
+export const MATRYOSHKA_PROGRAM = '마트료시카의 세계로 떠나는 여행';
 
 export const LESSON_OPTIONS = [
   { value: '120', label: '120분 수업' },

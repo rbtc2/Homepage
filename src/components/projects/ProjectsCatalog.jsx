@@ -28,31 +28,34 @@ const TAGS = ['이주여성', '역량 강화', '자립 기반'];
 export default function ProjectsCatalog() {
   return (
     <>
-      <section className="pp-hero">
-        <div className="pp-wrap">
-          <h1 id="projects-heading">
-            가능성을 발견하고,
-            <br />
-            변화의 기회를 만듭니다.
-          </h1>
-          <p className="pp-lede">
-            누구나 자신의 경험과 역량을 발휘하고 사회의 주체로 참여할 수 있도록,
-            월드라이츠는 지속 가능한 변화를 만들어갑니다.
-          </p>
-          <div className="pp-actions">
-            <a className="pp-btn" href="#introduce">
-              진행사업 살펴보기
-            </a>
+      <section className="pp-hero pj-hero">
+        <div className="pp-wrap pj-hero__grid">
+          <div>
+            <h1 id="projects-heading">
+              가능성을 발견하고,
+              <br />
+              <em>변화의 기회를</em>
+              <br />
+              <em>만듭니다.</em>
+            </h1>
+            <p className="pp-lede">
+              누구나 자신의 경험과 역량을 발휘하고 사회의 주체로 참여할 수 있도록,
+              월드라이츠는 지속 가능한 변화를 만들어갑니다.
+            </p>
+            <div className="pp-actions">
+              <a className="pp-btn" href="#introduce">
+                진행사업 살펴보기
+              </a>
+            </div>
+          </div>
+          <div className="pp-photo pj-hero__photo" role="img" aria-label="활동 사진 자리">
+            <strong>(사진)</strong>
+            <span>활동 현장</span>
           </div>
         </div>
       </section>
 
       <SectionNav items={SECTIONS} label="페이지 내 이동" />
-
-      <div className="pp-photo pp-photo--wide" role="img" aria-label="활동 사진 자리">
-        <strong>(사진)</strong>
-        <span>16:9 · 활동 현장</span>
-      </div>
 
       <section className="pp-band" id="approach" aria-labelledby="approach-heading">
         <div className="pp-wrap">

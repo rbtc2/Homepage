@@ -10,6 +10,32 @@
   scroll-margin-top: 72px;
 }
 
+.pj-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.pj-hero h1 {
+  font-size: clamp(32px, 3.15vw, 48px);
+  line-height: 1.28;
+  white-space: nowrap;
+}
+
+.pj-hero h1 em {
+  color: #001c65;
+  font-style: normal;
+}
+
+.pj-hero .pp-lede {
+  max-width: 28em;
+}
+
+.pj-hero__photo {
+  aspect-ratio: 4 / 3;
+}
+
 .pj-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -65,9 +91,15 @@
 }
 
 @media (max-width: 900px) {
+  .pj-hero__grid,
   .pj-steps,
   .pj-feature {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .pj-hero h1 {
+    font-size: 30px;
+    white-space: normal;
   }
 }

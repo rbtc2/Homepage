@@ -237,7 +237,7 @@ export default function EnPartnershipProgramsPage() {
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Russia · Art &amp; Craft</p>
-                <h3>A matryoshka of your own</h3>
+                <h3>A journey into the world of matryoshka</h3>
                 <p className="pp-prog__lede">
                   Russian culture, and a story of your own, held in a small doll.
                 </p>

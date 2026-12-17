@@ -2,7 +2,7 @@ import { DetailShell } from '@/components/partnerships/program-detail/DetailShel
 import { ProgramDetail } from '@/components/partnerships/program-detail/ProgramDetail';
 
 export const metadata = {
-  title: '나만의 마트료시카 만들기 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
+  title: '마트료시카의 세계로 떠나는 여행 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
 };
 
 export default function MatryoshkaProgramPage() {

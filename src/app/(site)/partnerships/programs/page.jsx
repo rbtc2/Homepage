@@ -232,7 +232,7 @@ export default function PartnershipProgramsPage() {
               </div>
               <div className="pp-prog__body">
                 <p className="pp-prog__cat">Russia · Art &amp; Craft</p>
-                <h3>나만의 마트료시카</h3>
+                <h3>마트료시카의 세계로 떠나는 여행</h3>
                 <p className="pp-prog__lede">
                   작은 인형에 담아보는 러시아의 문화와 나만의 이야기.
                 </p>
