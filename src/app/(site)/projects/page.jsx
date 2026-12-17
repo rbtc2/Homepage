@@ -1,4 +1,6 @@
+import PageHeader from '@/components/PageHeader';
 import ProjectsCatalog from '@/components/projects/ProjectsCatalog';
+import { homeCrumb } from '@/lib/page-header';
 
 export const metadata = {
   title: '진행사업 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
@@ -8,7 +10,12 @@ export const metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main role="main" className="pj" lang="ko">
+    <main className="pp pj" role="main" lang="ko">
+      <PageHeader
+        locale="ko"
+        eyebrow="Our Projects"
+        breadcrumbs={[homeCrumb('ko'), { label: '진행사업' }]}
+      />
       <ProjectsCatalog />
     </main>
   );
