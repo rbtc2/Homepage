@@ -66,7 +66,7 @@ const PROGRAMS = [
     lede: '함께 만들고 맛보며 경험하는 새로운 식문화.',
     status: 'soon',
     statusLabel: '준비 중',
-    placeholder: '또띠야',
+    image: { src: '/images/programs/tortilla.webp', alt: '함께 만드는 코스타리카 또띠야' },
   },
   {
     id: 'madugum',

@@ -65,7 +65,7 @@ const PROGRAMS = [
     lede: 'A new food culture, cooked and tasted together.',
     status: 'soon',
     statusLabel: 'Coming soon',
-    placeholder: 'Tortilla',
+    image: { src: '/images/programs/tortilla.webp', alt: 'Costa Rican tortillas made together' },
   },
   {
     id: 'madugum',
