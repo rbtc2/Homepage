@@ -104,7 +104,16 @@ export default function ProjectsCatalog() {
           </div>
 
           <article className="pj-feature" id="cultural-instructors">
-            <div className="pj-photo pj-feature__photo" role="img" aria-label="사업 사진 자리" />
+            <div className="pj-photo pj-feature__photo">
+              <Image
+                src="/images/projects/cultural-instructors.webp"
+                alt="문화강사 양성 수업에서 강사가 참여자들에게 설명하는 장면"
+                fill
+                sizes="(max-width: 900px) 100vw, 640px"
+                quality={90}
+                className="pj-feature__img"
+              />
+            </div>
             <div className="pj-feature__copy">
               <p className="pj-status">
                 <span>사업 운영 중</span>

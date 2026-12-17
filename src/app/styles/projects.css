@@ -151,7 +151,13 @@ main.pj .pj-step h3 {
 }
 
 .pj-feature__photo {
+  position: relative;
   min-height: 280px;
+  overflow: hidden;
+}
+
+.pj-feature__img {
+  object-fit: cover;
 }
 
 .pj-feature__copy {
