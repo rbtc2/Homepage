@@ -69,24 +69,23 @@ export default function ProgramShowcase({ programs, labels }) {
                 <span>{active.placeholder}</span>
               </>
             )}
-            {active.status === 'soon' ? (
-              <span className="pp-feature__veil">{active.statusLabel}</span>
-            ) : null}
+            <span className={`pp-status pp-status--${active.status}`}>
+              <span
+                className={active.status === 'open' ? 'pp-dot pp-dot--open' : 'pp-dot'}
+                aria-hidden="true"
+              />
+              {active.statusLabel}
+            </span>
           </div>
           <div className="pp-feature__copy" aria-live="polite">
             <p className="pp-feature__cat">{active.category}</p>
             <h3 id="pp-feature-title">{active.title}</h3>
             <p className="pp-feature__lede">{active.lede}</p>
-            <div className="pp-feature__foot">
-              <span className={`pp-feature__status pp-feature__status--${active.status}`}>
-                {active.statusLabel}
-              </span>
-              {active.href ? (
-                <Link className="pp-feature__more" href={active.href}>
-                  {labels.detail}
-                </Link>
-              ) : null}
-            </div>
+            {active.href ? (
+              <Link className="pp-feature__more" href={active.href}>
+                {labels.detail}
+              </Link>
+            ) : null}
           </div>
         </div>
       </article>
@@ -105,7 +104,7 @@ export default function ProgramShowcase({ programs, labels }) {
           aria-labelledby="pp-plist-label"
           onKeyDown={onListKeyDown}
         >
-          {programs.map((program, index) => {
+          {programs.map((program) => {
             const selected = program.id === active.id;
             return (
               <button
@@ -121,13 +120,28 @@ export default function ProgramShowcase({ programs, labels }) {
                 className={selected ? 'pp-plist__item is-selected' : 'pp-plist__item'}
                 onClick={() => select(program.id)}
               >
-                <span className="pp-plist__index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="pp-plist__thumb" aria-hidden="true">
+                  {program.image ? (
+                    <Image
+                      src={program.image.src}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className="pp-plist__thumb-img"
+                    />
+                  ) : (
+                    <span className="pp-plist__thumb-fallback">{program.placeholder}</span>
+                  )}
+                </span>
                 <span className="pp-plist__text">
                   <span className="pp-plist__title">{program.title}</span>
-                  <span className="pp-plist__cat">{program.category}</span>
-                </span>
-                <span className={`pp-plist__status pp-plist__status--${program.status}`}>
-                  {program.statusLabel}
+                  <span className="pp-plist__meta">
+                    <span
+                      className={program.status === 'open' ? 'pp-dot pp-dot--open' : 'pp-dot'}
+                    />
+                    <span>{program.statusLabel}</span>
+                    <span className="pp-plist__cat">{program.category}</span>
+                  </span>
                 </span>
               </button>
             );

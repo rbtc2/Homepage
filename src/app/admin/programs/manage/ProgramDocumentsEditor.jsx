@@ -238,11 +238,9 @@ export default function ProgramDocumentsEditor({ programs, ready, loadMessage })
         {selected ? (
           <section className="program-desk__stage" aria-labelledby="program-desk-title">
             <header className="program-desk__stage-hd">
-              <div>
-                <p className="program-desk__kicker">{selected.status === 'open' ? '공개 중' : '페이지 준비 중'}</p>
-                <h2 id="program-desk-title">{selected.title}</h2>
-              </div>
-              <p>
+              <p className="program-desk__kicker">{selected.status === 'open' ? '공개 중' : '페이지 준비 중'}</p>
+              <h2 id="program-desk-title">{selected.title}</h2>
+              <p className="program-desk__stage-note">
                 {selected.status === 'open'
                   ? '올리면 프로그램 페이지의 다운로드가 바로 바뀝니다.'
                   : '페이지가 열리면 이 파일이 다운로드로 연결됩니다.'}
