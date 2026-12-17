@@ -99,36 +99,37 @@ main.pj .pj-sectionhead h2 {
 
 .pj-step {
   min-width: 0;
-  padding: 32px 28px 36px 0;
+  min-height: 230px;
+  padding: 34px 34px 40px 0;
 }
 
 .pj-step + .pj-step {
-  padding-left: 28px;
+  padding-left: 34px;
   border-left: 1px solid #b9c8d9;
 }
 
 .pj-step__word {
-  margin: 0 0 18px;
+  margin: 0 0 25px;
   color: #001c65;
-  font-size: clamp(28px, 2.4vw, 36px);
+  font-size: 38px;
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.15;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
 }
 
 main.pj .pj-step h3 {
-  margin: 0 0 12px;
-  font-size: 22px;
+  margin: 0 0 15px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.04em;
+  line-height: 1.22;
+  letter-spacing: -0.05em;
 }
 
 .pj-step p {
   margin: 0;
   color: #536273;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 .pj-feature {
@@ -260,13 +261,24 @@ main.pj .pj-feature h3 {
 
   .pj-step,
   .pj-step + .pj-step {
-    padding: 22px 0;
+    min-height: 0;
+    padding: 23px 0;
     border-left: 0;
     border-top: 1px solid #b9c8d9;
   }
 
   .pj-step:first-child {
     border-top: 0;
+  }
+
+  .pj-step__word {
+    margin-bottom: 11px;
+    font-size: 31px;
+  }
+
+  main.pj .pj-step h3 {
+    margin-bottom: 10px;
+    font-size: 22px;
   }
 
   .pj-feature__copy {
