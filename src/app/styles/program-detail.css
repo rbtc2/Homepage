@@ -556,6 +556,11 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   cursor: default;
+  text-decoration: none;
+}
+
+a.pd-textlink {
+  cursor: pointer;
 }
 
 .pd-textlink em {

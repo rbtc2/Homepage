@@ -607,6 +607,42 @@
   max-width: 36rem;
 }
 
+.adm-program-docs {
+  margin-top: 1.5rem;
+}
+
+.adm-program-docs .adm-settings__feedback {
+  margin: 0;
+}
+
+.adm-program-doc + .adm-program-doc {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.adm-program-doc__current {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.adm-program-doc__current a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.adm-program-doc__file {
+  max-width: 100%;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.adm-program-doc__file:disabled {
+  opacity: 0.6;
+}
+
 .adm-settings__card {
   background: var(--surface);
   border: 1px solid var(--line);

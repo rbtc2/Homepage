@@ -18,9 +18,13 @@ main.pj .pd-tabs {
 
 .pj-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: stretch;
+}
+
+.pj-hero__copy {
+  align-self: start;
 }
 
 main.pj .pj-hero h1 {
@@ -45,7 +49,7 @@ main.pj .pj-hero h1 em {
 }
 
 .pj-hero__photo {
-  aspect-ratio: 1.77;
+  min-height: max(100%, 460px);
 }
 
 .pj-eyebrow {
@@ -108,11 +112,11 @@ main.pj .pj-sectionhead h2 {
   border-left: 1px solid #b9c8d9;
 }
 
-.pj-step__word {
+.pj-step .pj-step__word {
   margin: 0 0 25px;
   color: #001c65;
   font-size: 38px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.1;
 }
@@ -254,6 +258,11 @@ main.pj .pj-feature h3 {
     white-space: normal;
   }
 
+  .pj-hero__photo {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
   .pj-approach,
   .pj-introduce {
     padding: 56px 0;
@@ -271,7 +280,7 @@ main.pj .pj-feature h3 {
     border-top: 0;
   }
 
-  .pj-step__word {
+  .pj-step .pj-step__word {
     margin-bottom: 11px;
     font-size: 31px;
   }

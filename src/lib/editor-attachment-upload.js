@@ -32,7 +32,7 @@ function getFileExtension(filename) {
   return match ? match[1].toLowerCase() : '';
 }
 
-function resolveUploadMeta(file) {
+export function resolveUploadMeta(file) {
   const name = file.name || 'file';
   const extFromName = getFileExtension(name);
 

@@ -9,8 +9,14 @@ import { Schedule } from '@/components/partnerships/program-detail/Schedule';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 import { ShareLink } from '@/components/partnerships/program-detail/ShareLink';
 
-export function ProgramDetail({ locale }) {
+function fileMark(name, fallback) {
+  const match = String(name ?? '').match(/\.([a-z0-9]{1,5})$/i);
+  return match ? match[1].toUpperCase() : fallback;
+}
+
+export function ProgramDetail({ locale, documents }) {
   const copy = detailCopy(locale);
+  const resourceFiles = [documents?.brochure ?? null, documents?.plan ?? null];
 
   return (
     <main className="pd">
@@ -176,19 +182,34 @@ export function ProgramDetail({ locale }) {
           <Lines lines={copy.resourcesTitle} id="pd-resources-title" />
           <p className="pd-lead">{copy.resourcesLead}</p>
           <div className="pd-resources">
-            {copy.resources.map((item) => (
-              <article className="pd-resource" key={item.meta}>
-                <span className="pd-filemark">{item.meta}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  {item.text ? <p>{item.text}</p> : null}
-                  <button type="button" className="pd-textlink" aria-disabled="true">
-                    {item.action}
-                    <em>{item.pending}</em>
-                  </button>
-                </div>
-              </article>
-            ))}
+            {copy.resources.map((item, index) => {
+              const file = resourceFiles[index];
+              return (
+                <article className="pd-resource" key={item.title}>
+                  <span className="pd-filemark">{file ? fileMark(file.name, item.meta) : item.meta}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    {item.text ? <p>{item.text}</p> : null}
+                    {file?.url ? (
+                      <a
+                        className="pd-textlink"
+                        href={file.url}
+                        download={file.name || undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.action}
+                      </a>
+                    ) : (
+                      <button type="button" className="pd-textlink" aria-disabled="true">
+                        {item.action}
+                        <em>{item.pending}</em>
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

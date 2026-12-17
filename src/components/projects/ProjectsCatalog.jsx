@@ -30,7 +30,7 @@ export default function ProjectsCatalog() {
     <>
       <section className="pp-hero pj-hero">
         <div className="pp-wrap pj-hero__grid">
-          <div>
+          <div className="pj-hero__copy">
             <h1 id="projects-heading">
               가능성을 발견하고,
               <br />
