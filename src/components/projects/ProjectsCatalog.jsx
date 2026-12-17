@@ -86,7 +86,7 @@ export default function ProjectsCatalog() {
         <div className="pp-wrap">
           <div className="pj-sectionhead">
             <div>
-              <p className="pj-eyebrow">Project Introduce</p>
+              <p className="pj-eyebrow">Project Introduction</p>
               <h2 id="introduce-heading">변화를 만들어가는 사업</h2>
             </div>
             <p>월드라이츠가 현재 추진하고 있는 공익사업을 소개합니다.</p>
