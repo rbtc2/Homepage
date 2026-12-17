@@ -93,7 +93,7 @@ const PROGRAMS = [
     lede: '한여름 하남에서 수박으로 담가먹던 된장, 달콤하고 짭짤한 그 맛을 같이 만들어요.',
     status: 'soon',
     statusLabel: '준비 중',
-    placeholder: '수박장',
+    image: { src: '/images/programs/watermelon.webp', alt: '수박으로 담근 하남 된장' },
   },
   {
     id: 'felt-fox',
@@ -102,7 +102,7 @@ const PROGRAMS = [
     lede: '양털을 다듬어 만드는 작은 여우로 만나는 몽골의 손맛.',
     status: 'soon',
     statusLabel: '준비 중',
-    placeholder: '여우 인형',
+    image: { src: '/images/programs/felt-fox.webp', alt: '몽골 여우 펠트 인형' },
   },
 ];
 

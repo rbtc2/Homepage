@@ -92,7 +92,7 @@ const PROGRAMS = [
     lede: 'Doenjang made with watermelon in a Henan summer. You make that sweet and salty taste together.',
     status: 'soon',
     statusLabel: 'Coming soon',
-    placeholder: 'Watermelon',
+    image: { src: '/images/programs/watermelon.webp', alt: 'Henan doenjang made with watermelon' },
   },
   {
     id: 'felt-fox',
@@ -101,7 +101,7 @@ const PROGRAMS = [
     lede: 'A small fox shaped from wool, and the handwork of Mongolia.',
     status: 'soon',
     statusLabel: 'Coming soon',
-    placeholder: 'Felt fox',
+    image: { src: '/images/programs/felt-fox.webp', alt: 'A Mongolian fox doll made of felt' },
   },
 ];
 

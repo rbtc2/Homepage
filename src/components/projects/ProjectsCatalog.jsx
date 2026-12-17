@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 
 const SECTIONS = [
@@ -48,7 +49,17 @@ export default function ProjectsCatalog() {
               </a>
             </div>
           </div>
-          <div className="pj-photo pj-hero__photo" role="img" aria-label="활동 사진 자리" />
+          <div className="pj-photo pj-hero__photo">
+            <Image
+              src="/images/programs/hero.webp"
+              alt="월드라이츠 예비 강사진"
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 640px"
+              quality={90}
+              className="pj-hero__img"
+            />
+          </div>
         </div>
       </section>
 
