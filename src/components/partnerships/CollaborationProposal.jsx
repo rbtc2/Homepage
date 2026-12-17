@@ -41,7 +41,7 @@ const COPY = {
     close: 'Close',
     kicker: 'Work With Us',
     title: ['A new change,', 'made together.'],
-    lead: 'Do you have an idea to pursue with World Rights? From a small suggestion to a new project, we welcome many kinds of collaboration.',
+    lead: "Have an idea for working with WORLD RIGHTS KOREA? We're always open to new connections and creative collaborations.",
     required: 'Required',
     typeTitle: 'What kind of collaboration do you have in mind?',
     typeHint: 'Choose the types you are interested in. You can select more than one.',
