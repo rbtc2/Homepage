@@ -88,6 +88,7 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openSection, setOpenSection] = useState(null);
   const pathname = usePathname();
   const router = useRouter();
   const ui = HEADER_UI[locale] ?? HEADER_UI.ko;
@@ -96,6 +97,7 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
 
   useEffect(() => {
     setMenuOpen(false);
+    setOpenSection(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -120,7 +122,14 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
     router.refresh();
   };
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setOpenSection(null);
+  };
+
+  const toggleSection = (id) => {
+    setOpenSection((current) => (current === id ? null : id));
+  };
 
   const account = isAdmin ? (
     <>
@@ -223,19 +232,27 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
         >
           {items.map((item) => {
             const current = item.children.some((child) => pathIsUnder(pathname, child.href));
-            const hasMenu = item.children.length > 0;
+            const sectionOpen = openSection === item.id;
+            const subId = `drawer-sub-${item.id}`;
             return (
-              <div key={item.id}>
-                <Link
-                  href={item.href}
+              <div
+                key={item.id}
+                className={sectionOpen ? 'header__drawer-group is-open' : 'header__drawer-group'}
+              >
+                <button
+                  type="button"
                   className={current ? 'header__drawer-link is-active' : 'header__drawer-link'}
-                  aria-current={current ? 'page' : undefined}
-                  onClick={closeMenu}
+                  aria-expanded={sectionOpen}
+                  aria-controls={subId}
+                  onClick={() => toggleSection(item.id)}
                 >
-                  {item.label}
-                </Link>
-                {hasMenu ? (
-                  <div className="header__drawer-sub">
+                  <span>{item.label}</span>
+                  <span className="header__drawer-mark" aria-hidden="true">
+                    {sectionOpen ? '−' : '+'}
+                  </span>
+                </button>
+                <div className="header__drawer-sub" id={subId}>
+                  <div className="header__drawer-sub-inner" inert={sectionOpen ? undefined : true}>
                     {item.children.map((child) => {
                       const childCurrent = pathIsUnder(pathname, child.href);
                       return (
@@ -251,7 +268,7 @@ export default function Header({ locale = 'ko', hiddenNavKeys = [] }) {
                       );
                     })}
                   </div>
-                ) : null}
+                </div>
               </div>
             );
           })}

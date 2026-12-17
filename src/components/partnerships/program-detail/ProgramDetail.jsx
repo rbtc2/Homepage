@@ -181,7 +181,7 @@ export function ProgramDetail({ locale }) {
                 <span className="pd-filemark">{item.meta}</span>
                 <div>
                   <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+                  {item.text ? <p>{item.text}</p> : null}
                   <button type="button" className="pd-textlink" aria-disabled="true">
                     {item.action}
                     <em>{item.pending}</em>
