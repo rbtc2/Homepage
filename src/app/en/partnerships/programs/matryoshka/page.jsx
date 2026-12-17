@@ -1,6 +1,6 @@
 import { DetailShell } from '@/components/partnerships/program-detail/DetailShell';
 import { ProgramDetail } from '@/components/partnerships/program-detail/ProgramDetail';
-import { getMatryoshkaDocuments } from '@/lib/program-documents';
+import { getProgramDocuments } from '@/lib/program-documents';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function MatryoshkaProgramPage() {
-  const documents = await getMatryoshkaDocuments();
+  const documents = await getProgramDocuments('matryoshka');
 
   return (
     <DetailShell>

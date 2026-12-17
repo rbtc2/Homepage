@@ -2,7 +2,8 @@ import { randomUUID } from 'crypto';
 import { revalidatePath } from 'next/cache';
 import { resolveAttachmentDisplayName } from '@/lib/attachment-display-name';
 import { resolveUploadMeta } from '@/lib/editor-attachment-upload';
-import { MATRYOSHKA_PROGRAM_ID, publicProgramFile } from '@/lib/program-documents';
+import { programById } from '@/lib/program-catalog';
+import { publicProgramFile } from '@/lib/program-documents';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
 const BUCKET = 'attachments';
@@ -18,44 +19,61 @@ function fail(message) {
   return { ok: false, message };
 }
 
-function revalidateProgramDocuments() {
+function revalidateProgramDocuments(program) {
   revalidatePath('/admin/programs');
-  revalidatePath('/partnerships/programs/matryoshka');
-  revalidatePath('/en/partnerships/programs/matryoshka');
+  revalidatePath('/admin/programs/manage');
+  for (const path of program?.paths ?? []) revalidatePath(path);
 }
 
-function mapDocuments(data) {
+function mapDocuments(data, programId) {
   return {
-    brochure: publicProgramFile({ url: data?.brochure_url, name: data?.brochure_name }),
-    plan: publicProgramFile({ url: data?.plan_url, name: data?.plan_name }),
+    brochure: publicProgramFile({ url: data?.brochure_url, name: data?.brochure_name }, programId),
+    plan: publicProgramFile({ url: data?.plan_url, name: data?.plan_name }, programId),
   };
 }
 
-async function readRow(supabase) {
+function storageErrorMessage(error) {
+  const message = error?.message ?? '';
+  if (/program_documents_id_check|check constraint/i.test(message)) {
+    return '이 프로그램을 저장하려면 데이터베이스 변경을 한 번 더 적용해 주세요.';
+  }
+  if (/program_documents|schema cache/i.test(message)) {
+    return '첨부 파일을 저장할 데이터베이스 변경이 아직 적용되지 않았습니다. Supabase에 마이그레이션을 적용한 뒤 다시 시도해 주세요.';
+  }
+  return '';
+}
+
+async function readRow(supabase, programId) {
   const { data, error } = await supabase
     .from('program_documents')
     .select('brochure_url, brochure_name, brochure_path, plan_url, plan_name, plan_path')
-    .eq('id', MATRYOSHKA_PROGRAM_ID)
+    .eq('id', programId)
     .maybeSingle();
   if (error) {
-    if (/program_documents|schema cache/i.test(error.message ?? '')) {
-      return {
-        error:
-          '첨부 파일을 저장할 데이터베이스 변경이 아직 적용되지 않았습니다. Supabase에 마이그레이션을 적용한 뒤 다시 시도해 주세요.',
-      };
-    }
-    return { error: error.message || '첨부 파일을 불러오지 못했습니다.' };
+    return { error: storageErrorMessage(error) || error.message || '첨부 파일을 불러오지 못했습니다.' };
   }
   return { row: data };
 }
 
-async function removeStored(supabase, path) {
-  if (!path || !String(path).startsWith(`program-documents/${MATRYOSHKA_PROGRAM_ID}/`)) return;
+async function removeStored(supabase, programId, path) {
+  const prefix = `program-documents/${programId}/`;
+  if (!path || !String(path).startsWith(prefix)) return;
   const { error } = await supabase.storage.from(BUCKET).remove([path]);
   if (error) console.error('program document remove failed', error.message);
 }
 
-export async function replaceProgramDocument({ kind, file }) {
+function adminClient() {
+  try {
+    return { supabase: getSupabaseAdmin() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { error: message || '서버 설정을 확인해 주세요.' };
+  }
+}
+
+export async function replaceProgramDocument({ programId, kind, file }) {
+  const program = programById(programId);
+  if (!program) return fail('프로그램을 다시 선택해 주세요.');
   if (!KINDS.has(kind)) return fail('바꿀 파일을 다시 선택해 주세요.');
   if (!file || typeof file === 'string' || !('size' in file)) {
     return fail('파일을 선택해 주세요.');
@@ -67,18 +85,14 @@ export async function replaceProgramDocument({ kind, file }) {
     return fail('PDF, Word, Excel, PowerPoint, ZIP, HWP 파일만 올릴 수 있습니다.');
   }
 
-  let supabase;
-  try {
-    supabase = getSupabaseAdmin();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return fail(message || '서버 설정을 확인해 주세요.');
-  }
+  const client = adminClient();
+  if (client.error) return fail(client.error);
+  const { supabase } = client;
 
-  const existing = await readRow(supabase);
+  const existing = await readRow(supabase, program.id);
   if (existing.error) return fail(existing.error);
 
-  const storagePath = `program-documents/${MATRYOSHKA_PROGRAM_ID}/${kind}/${Date.now()}-${randomUUID()}.${meta.ext}`;
+  const storagePath = `program-documents/${program.id}/${kind}/${Date.now()}-${randomUUID()}.${meta.ext}`;
   const buf = Buffer.from(await file.arrayBuffer());
   const { error: uploadError } = await supabase.storage.from(BUCKET).upload(storagePath, buf, {
     contentType: meta.mime,
@@ -107,7 +121,7 @@ export async function replaceProgramDocument({ kind, file }) {
     .from('program_documents')
     .upsert(
       {
-        id: MATRYOSHKA_PROGRAM_ID,
+        id: program.id,
         [columns.url]: publicUrl,
         [columns.name]: fileName,
         [columns.path]: storagePath,
@@ -115,37 +129,32 @@ export async function replaceProgramDocument({ kind, file }) {
       },
       { onConflict: 'id' }
     )
-    .select('brochure_url, brochure_name, plan_url, plan_name')
+    .select('id, brochure_url, brochure_name, plan_url, plan_name')
     .single();
 
   if (error) {
-    await removeStored(supabase, storagePath);
-    if (/program_documents|schema cache/i.test(error.message ?? '')) {
-      return fail('첨부 파일을 저장할 데이터베이스 변경이 아직 적용되지 않았습니다.');
-    }
-    return fail(error.message || '파일을 저장하지 못했습니다.');
+    await removeStored(supabase, program.id, storagePath);
+    return fail(storageErrorMessage(error) || error.message || '파일을 저장하지 못했습니다.');
   }
 
   if (previousPath && previousPath !== storagePath) {
-    await removeStored(supabase, previousPath);
+    await removeStored(supabase, program.id, previousPath);
   }
 
-  revalidateProgramDocuments();
-  return { ok: true, documents: mapDocuments(data) };
+  revalidateProgramDocuments(program);
+  return { ok: true, programId: program.id, documents: mapDocuments(data, program.id) };
 }
 
-export async function clearProgramDocument(kind) {
+export async function clearProgramDocument({ programId, kind }) {
+  const program = programById(programId);
+  if (!program) return fail('프로그램을 다시 선택해 주세요.');
   if (!KINDS.has(kind)) return fail('제거할 파일을 다시 선택해 주세요.');
 
-  let supabase;
-  try {
-    supabase = getSupabaseAdmin();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return fail(message || '서버 설정을 확인해 주세요.');
-  }
+  const client = adminClient();
+  if (client.error) return fail(client.error);
+  const { supabase } = client;
 
-  const existing = await readRow(supabase);
+  const existing = await readRow(supabase, program.id);
   if (existing.error) return fail(existing.error);
 
   const columns = COLUMNS[kind];
@@ -154,7 +163,7 @@ export async function clearProgramDocument(kind) {
     .from('program_documents')
     .upsert(
       {
-        id: MATRYOSHKA_PROGRAM_ID,
+        id: program.id,
         [columns.url]: null,
         [columns.name]: null,
         [columns.path]: null,
@@ -162,12 +171,14 @@ export async function clearProgramDocument(kind) {
       },
       { onConflict: 'id' }
     )
-    .select('brochure_url, brochure_name, plan_url, plan_name')
+    .select('id, brochure_url, brochure_name, plan_url, plan_name')
     .single();
 
-  if (error) return fail(error.message || '파일을 제거하지 못했습니다.');
+  if (error) {
+    return fail(storageErrorMessage(error) || error.message || '파일을 제거하지 못했습니다.');
+  }
 
-  await removeStored(supabase, previousPath);
-  revalidateProgramDocuments();
-  return { ok: true, documents: mapDocuments(data) };
+  await removeStored(supabase, program.id, previousPath);
+  revalidateProgramDocuments(program);
+  return { ok: true, programId: program.id, documents: mapDocuments(data, program.id) };
 }

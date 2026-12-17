@@ -44,7 +44,9 @@ export default function AdminBreadcrumb() {
       ? '일정 설정'
       : pathname === '/admin/programs/quote' || pathname.startsWith('/admin/programs/quote/')
         ? '견적 규칙'
-        : '';
+        : pathname === '/admin/programs/manage' || pathname.startsWith('/admin/programs/manage/')
+          ? '프로그램 관리'
+          : '';
     return (
       <nav className="adm-breadcrumb" aria-label="경로">
         <div className="adm-breadcrumb__inner">

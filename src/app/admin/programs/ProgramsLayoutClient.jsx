@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 
 const PROGRAMS_NAV = [
   { href: '/admin/programs', label: '개요', exact: true },
+  { href: '/admin/programs/manage', label: '프로그램 관리' },
   { href: '/admin/programs/quote', label: '견적 규칙' },
   { href: '/admin/programs/closed-dates', label: '일정 설정' },
 ];
