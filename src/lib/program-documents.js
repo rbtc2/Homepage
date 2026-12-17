@@ -58,6 +58,7 @@ export async function getProgramDocuments(programId) {
 export async function listProgramDocumentsAdmin() {
   const programs = PROGRAMS.map((program) => ({
     id: program.id,
+    short: program.short,
     title: program.title,
     status: program.status,
     documents: EMPTY,

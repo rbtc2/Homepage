@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
 import { partnershipHeader } from '@/lib/page-header';
-import ProgramCard from '@/components/partnerships/ProgramCard';
+import ProgramShowcase from '@/components/partnerships/ProgramShowcase';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
@@ -44,6 +44,46 @@ const FAQ_ITEMS = [
     question: 'Can this be used as a corporate social-contribution program?',
     answer:
       'It can sit alongside employee workshops, diversity education, and social-contribution work. Any reporting materials needed can be discussed separately.',
+  },
+];
+
+const PROGRAMS = [
+  {
+    id: 'matryoshka',
+    href: '/en/partnerships/programs/matryoshka',
+    category: 'Russia · Art & Craft',
+    title: 'A journey into the world of matryoshka',
+    lede: 'Russian culture, and a story of your own, held in a small doll.',
+    status: 'open',
+    statusLabel: 'Open to apply',
+    image: { src: '/images/programs/matryoshka.webp', alt: 'Matryoshka dolls on a table' },
+  },
+  {
+    id: 'tortilla',
+    category: 'Food & Cooking',
+    title: 'Tortillas, made together',
+    lede: 'A new food culture, cooked and tasted together.',
+    status: 'soon',
+    statusLabel: 'Coming soon',
+    placeholder: 'Tortilla',
+  },
+  {
+    id: 'madugum',
+    category: 'Mongolia · Music & Culture',
+    title: 'A story from the steppe',
+    lede: "Steppe culture, met through the morin khuur, Mongolia's traditional horsehead fiddle.",
+    status: 'soon',
+    statusLabel: 'Coming soon',
+    image: { src: '/images/programs/madugum.webp', alt: 'Mongolian morin khuur' },
+  },
+  {
+    id: 'water-puppet',
+    category: 'Vietnam · Culture & Art',
+    title: 'A story unfolding on water',
+    lede: 'Vietnamese culture and art, met through traditional water puppetry.',
+    status: 'soon',
+    statusLabel: 'Coming soon',
+    placeholder: 'Water puppetry',
   },
 ];
 
@@ -223,78 +263,14 @@ export default function EnPartnershipProgramsPage() {
             Experience cultures from around the world with professional instructors. Programs vary
             by who is taking part, their ages, and the purpose of the gathering.
           </p>
-          <div className="pp-progs">
-            <ProgramCard href="/en/partnerships/programs/matryoshka">
-              <div className="pp-photo pp-prog__photo">
-                <Image
-                  src="/images/programs/matryoshka.webp"
-                  alt="Matryoshka dolls on a table"
-                  fill
-                  sizes="(max-width: 720px) 100vw, 570px"
-                  quality={85}
-                  className="pp-prog__img"
-                />
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Russia · Art &amp; Craft</p>
-                <h3>A journey into the world of matryoshka</h3>
-                <p className="pp-prog__lede">
-                  Russian culture, and a story of your own, held in a small doll.
-                </p>
-                <span className="pp-prog__status pp-prog__status--open">Open to apply</span>
-              </div>
-            </ProgramCard>
-            <ProgramCard>
-              <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
-                <strong>Photo</strong>
-                <span>Tortilla</span>
-                <span className="pp-prog__veil" aria-hidden="true">Coming soon</span>
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Food &amp; Cooking</p>
-                <h3>Tortillas, made together</h3>
-                <p className="pp-prog__lede">A new food culture, cooked and tasted together.</p>
-                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
-              </div>
-            </ProgramCard>
-            <ProgramCard>
-              <div className="pp-photo pp-prog__photo">
-                <Image
-                  src="/images/programs/madugum.webp"
-                  alt="Mongolian morin khuur"
-                  fill
-                  sizes="(max-width: 720px) 100vw, 570px"
-                  quality={85}
-                  className="pp-prog__img"
-                />
-                <span className="pp-prog__veil" aria-hidden="true">Coming soon</span>
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
-                <h3>A story from the steppe</h3>
-                <p className="pp-prog__lede">
-                  Steppe culture, met through the morin khuur, Mongolia&apos;s traditional horsehead
-                  fiddle.
-                </p>
-                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
-              </div>
-            </ProgramCard>
-            <ProgramCard>
-              <div className="pp-photo pp-prog__photo" role="img" aria-label="Photo placeholder">
-                <strong>Photo</strong>
-                <span>Water puppetry</span>
-                <span className="pp-prog__veil" aria-hidden="true">Coming soon</span>
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Vietnam · Culture &amp; Art</p>
-                <h3>A story unfolding on water</h3>
-                <p className="pp-prog__lede">
-                  Vietnamese culture and art, met through traditional water puppetry.
-                </p>
-                <span className="pp-prog__status pp-prog__status--soon">Coming soon</span>
-              </div>
-            </ProgramCard>
-          </div>
+          <ProgramShowcase
+            programs={PROGRAMS}
+            labels={{
+              list: 'All programs',
+              detail: 'View this program',
+              photo: 'Photo',
+            }}
+          />
         </div>
       </section>
 

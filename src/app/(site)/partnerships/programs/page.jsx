@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
 import { partnershipHeader } from '@/lib/page-header';
-import ProgramCard from '@/components/partnerships/ProgramCard';
+import ProgramShowcase from '@/components/partnerships/ProgramShowcase';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 import { ProgramApplyButton, ProgramApplyProvider } from '@/components/partnerships/ProgramApply';
@@ -45,6 +45,46 @@ const FAQ_ITEMS = [
     question: '기업의 사회공헌 프로그램으로도 활용할 수 있나요?',
     answer:
       '기업의 임직원 워크숍, 다양성 교육 및 사회공헌 활동과 연계할 수 있으며, 필요한 결과보고 자료는 별도로 협의할 수 있습니다.',
+  },
+];
+
+const PROGRAMS = [
+  {
+    id: 'matryoshka',
+    href: '/partnerships/programs/matryoshka',
+    category: 'Russia · Art & Craft',
+    title: '마트료시카의 세계로 떠나는 여행',
+    lede: '작은 인형에 담아보는 러시아의 문화와 나만의 이야기.',
+    status: 'open',
+    statusLabel: '신청 가능',
+    image: { src: '/images/programs/matryoshka.webp', alt: '테이블 위 마트료시카' },
+  },
+  {
+    id: 'tortilla',
+    category: 'Food & Cooking',
+    title: '함께 만드는 또띠야',
+    lede: '함께 만들고 맛보며 경험하는 새로운 식문화.',
+    status: 'soon',
+    statusLabel: '준비 중',
+    placeholder: '또띠야',
+  },
+  {
+    id: 'madugum',
+    category: 'Mongolia · Music & Culture',
+    title: '초원에서 온 이야기',
+    lede: '몽골의 전통 악기 마두금으로 만나는 초원의 문화.',
+    status: 'soon',
+    statusLabel: '준비 중',
+    image: { src: '/images/programs/madugum.webp', alt: '몽골 전통 악기 마두금' },
+  },
+  {
+    id: 'water-puppet',
+    category: 'Vietnam · Culture & Art',
+    title: '물 위에 펼쳐지는 이야기',
+    lede: '베트남 전통 수중 인형극으로 만나는 문화와 예술.',
+    status: 'soon',
+    statusLabel: '준비 중',
+    placeholder: '수중 인형극',
   },
 ];
 
@@ -218,77 +258,14 @@ export default function PartnershipProgramsPage() {
             세계 곳곳의 문화를 전문 문화강사와 함께 경험해 보세요. 참여 대상과 연령, 모임의
             목적에 따라 다양한 문화 프로그램을 만나보실 수 있습니다.
           </p>
-          <div className="pp-progs">
-            <ProgramCard href="/partnerships/programs/matryoshka">
-              <div className="pp-photo pp-prog__photo">
-                <Image
-                  src="/images/programs/matryoshka.webp"
-                  alt="테이블 위 마트료시카"
-                  fill
-                  sizes="(max-width: 720px) 100vw, 570px"
-                  quality={85}
-                  className="pp-prog__img"
-                />
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Russia · Art &amp; Craft</p>
-                <h3>마트료시카의 세계로 떠나는 여행</h3>
-                <p className="pp-prog__lede">
-                  작은 인형에 담아보는 러시아의 문화와 나만의 이야기.
-                </p>
-                <span className="pp-prog__status pp-prog__status--open">신청 가능</span>
-              </div>
-            </ProgramCard>
-            <ProgramCard>
-              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
-                <strong>사진</strong>
-                <span>또띠야</span>
-                <span className="pp-prog__veil" aria-hidden="true">준비 중</span>
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Food &amp; Cooking</p>
-                <h3>함께 만드는 또띠야</h3>
-                <p className="pp-prog__lede">함께 만들고 맛보며 경험하는 새로운 식문화.</p>
-                <span className="pp-prog__status pp-prog__status--soon">준비 중</span>
-              </div>
-            </ProgramCard>
-            <ProgramCard>
-              <div className="pp-photo pp-prog__photo">
-                <Image
-                  src="/images/programs/madugum.webp"
-                  alt="몽골 전통 악기 마두금"
-                  fill
-                  sizes="(max-width: 720px) 100vw, 570px"
-                  quality={85}
-                  className="pp-prog__img"
-                />
-                <span className="pp-prog__veil" aria-hidden="true">준비 중</span>
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Mongolia · Music &amp; Culture</p>
-                <h3>초원에서 온 이야기</h3>
-                <p className="pp-prog__lede">
-                  몽골의 전통 악기 마두금으로 만나는 초원의 문화.
-                </p>
-                <span className="pp-prog__status pp-prog__status--soon">준비 중</span>
-              </div>
-            </ProgramCard>
-            <ProgramCard>
-              <div className="pp-photo pp-prog__photo" role="img" aria-label="사진 자리">
-                <strong>사진</strong>
-                <span>수중 인형극</span>
-                <span className="pp-prog__veil" aria-hidden="true">준비 중</span>
-              </div>
-              <div className="pp-prog__body">
-                <p className="pp-prog__cat">Vietnam · Culture &amp; Art</p>
-                <h3>물 위에 펼쳐지는 이야기</h3>
-                <p className="pp-prog__lede">
-                  베트남 전통 수중 인형극으로 만나는 문화와 예술.
-                </p>
-                <span className="pp-prog__status pp-prog__status--soon">준비 중</span>
-              </div>
-            </ProgramCard>
-          </div>
+          <ProgramShowcase
+            programs={PROGRAMS}
+            labels={{
+              list: '프로그램 목록',
+              detail: '프로그램 자세히 보기',
+              photo: '사진',
+            }}
+          />
         </div>
       </section>
 
