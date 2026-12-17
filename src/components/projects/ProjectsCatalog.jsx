@@ -48,31 +48,32 @@ export default function ProjectsCatalog() {
               </a>
             </div>
           </div>
-          <div className="pp-photo pj-hero__photo" role="img" aria-label="활동 사진 자리">
-            <strong>(사진)</strong>
-            <span>활동 현장</span>
-          </div>
+          <div className="pj-photo pj-hero__photo" role="img" aria-label="활동 사진 자리" />
         </div>
       </section>
 
       <SectionNav items={SECTIONS} label="페이지 내 이동" />
 
-      <section className="pp-band" id="approach" aria-labelledby="approach-heading">
+      <section className="pj-approach" id="approach" aria-labelledby="approach-heading">
         <div className="pp-wrap">
-          <p className="pp-kicker">Our Approach</p>
-          <h2 id="approach-heading">
-            우리가 변화를
-            <br />
-            만드는 방법.
-          </h2>
-          <p className="pp-lede pp-lede--spaced">
-            개인이 가진 가능성에서 출발하여 전문적인 역량을 키우고, 그 역량이 사회 속
-            새로운 기회로 이어지도록 지원합니다.
-          </p>
+          <div className="pj-sectionhead">
+            <div>
+              <p className="pj-eyebrow">Our Approach</p>
+              <h2 id="approach-heading">
+                우리가 변화를
+                <br />
+                만드는 방법.
+              </h2>
+            </div>
+            <p>
+              개인이 가진 가능성에서 출발하여 전문적인 역량을 키우고, 그 역량이 사회 속
+              새로운 기회로 이어지도록 지원합니다.
+            </p>
+          </div>
           <div className="pj-steps">
             {APPROACH.map((step) => (
-              <article className="pp-step" key={step.word}>
-                <p className="pp-step__num">{step.word}</p>
+              <article className="pj-step" key={step.word}>
+                <p className="pj-step__word">{step.word}</p>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </article>
@@ -81,22 +82,28 @@ export default function ProjectsCatalog() {
         </div>
       </section>
 
-      <section className="pp-band" id="introduce" aria-labelledby="introduce-heading">
+      <section className="pj-introduce" id="introduce" aria-labelledby="introduce-heading">
         <div className="pp-wrap">
-          <p className="pp-kicker">Project Introduce</p>
-          <h2 id="introduce-heading">변화를 만들어가는 사업</h2>
-          <p className="pp-lede pp-lede--spaced">
-            월드라이츠가 현재 추진하고 있는 공익사업을 소개합니다.
-          </p>
+          <div className="pj-sectionhead">
+            <div>
+              <p className="pj-eyebrow">Project Introduce</p>
+              <h2 id="introduce-heading">변화를 만들어가는 사업</h2>
+            </div>
+            <p>월드라이츠가 현재 추진하고 있는 공익사업을 소개합니다.</p>
+          </div>
 
           <article className="pj-feature" id="cultural-instructors">
-            <div className="pp-photo pj-feature__photo" role="img" aria-label="사업 사진 자리">
-              <strong>(사진)</strong>
-              <span>3:2 · 양성과정</span>
-            </div>
+            <div className="pj-photo pj-feature__photo" role="img" aria-label="사업 사진 자리" />
             <div className="pj-feature__copy">
-              <p className="pp-prog__status pp-prog__status--open">사업 운영 중 · 2026 — 현재</p>
-              <h3>이주여성 문화강사 양성과정</h3>
+              <p className="pj-status">
+                <span>사업 운영 중</span>
+                <span>2026 — 현재</span>
+              </p>
+              <h3>
+                이주여성
+                <br />
+                문화강사 양성과정
+              </h3>
               <p className="pj-en" lang="en">
                 Migrant Women Cultural Instructor Program
               </p>
@@ -111,7 +118,7 @@ export default function ProjectsCatalog() {
                   </span>
                 ))}
               </div>
-              <a className="pp-btn pp-btn--solid" href="#cultural-instructors">
+              <a className="pj-btn" href="#cultural-instructors">
                 사업 자세히 보기
               </a>
             </div>

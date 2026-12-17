@@ -190,7 +190,6 @@ export function ProgramDetail({ locale }) {
               </article>
             ))}
           </div>
-          <p className="pd-note">{copy.resourcesNote}</p>
         </div>
       </section>
 

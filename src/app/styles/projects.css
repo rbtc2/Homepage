@@ -1,8 +1,14 @@
-/* 진행사업. 서체·간격·사진 비율은 파트너십 프로그램 페이지와 같다. */
+/* 진행사업. 시안 구성. 줄바꿈만 칸 너비에 맞게 고정한다. */
 
-.pj {
+main.pj {
+  background: #fff;
+  color: #121927;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+main.pj .pd-tabs {
+  background: #fff;
 }
 
 #approach,
@@ -17,13 +23,15 @@
   align-items: center;
 }
 
-.pj-hero h1 {
+main.pj .pj-hero h1 {
   font-size: clamp(32px, 3.15vw, 48px);
+  font-weight: 700;
   line-height: 1.28;
+  letter-spacing: -0.05em;
   white-space: nowrap;
 }
 
-.pj-hero h1 em {
+main.pj .pj-hero h1 em {
   color: #001c65;
   font-style: normal;
 }
@@ -32,74 +40,236 @@
   max-width: 28em;
 }
 
+.pj-photo {
+  background: #e8ecf2;
+}
+
 .pj-hero__photo {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1.77;
+}
+
+.pj-eyebrow {
+  margin: 0 0 14px;
+  color: #0071ce;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pj-sectionhead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.62fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+main.pj .pj-sectionhead h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.045em;
+}
+
+.pj-sectionhead > p {
+  margin: 0;
+  color: #626b77;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.pj-approach {
+  padding: 88px 0;
+  background: #f1f5fa;
+}
+
+.pj-introduce {
+  padding: 88px 0;
+  background: #fff;
 }
 
 .pj-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 20px;
-  margin-top: 40px;
+  border-top: 1px solid #b9c8d9;
+  border-bottom: 1px solid #b9c8d9;
+}
+
+.pj-step {
+  min-width: 0;
+  padding: 32px 28px 36px 0;
+}
+
+.pj-step + .pj-step {
+  padding-left: 28px;
+  border-left: 1px solid #b9c8d9;
+}
+
+.pj-step__word {
+  margin: 0 0 18px;
+  color: #001c65;
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+main.pj .pj-step h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+
+.pj-step p {
+  margin: 0;
+  color: #536273;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .pj-feature {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  gap: 48px;
-  align-items: center;
-  margin-top: 40px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  min-height: 420px;
+  border: 1px solid #d8dde4;
+  background: #fff;
 }
 
 .pj-feature__photo {
-  aspect-ratio: 3 / 2;
+  min-height: 280px;
 }
 
-.pj-feature h3 {
-  margin: 10px 0 0;
-  font-size: clamp(26px, 2.2vw, 32px);
-  line-height: 1.35;
+.pj-feature__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 36px;
+}
+
+.pj-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  color: #657282;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pj-status span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #001c65;
+}
+
+.pj-status span:first-child::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: #0071ce;
+}
+
+main.pj .pj-feature h3 {
+  margin: 0;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.045em;
 }
 
 .pj-en {
-  margin: 8px 0 0;
-  color: var(--pp-muted, #5c6d82);
+  margin: 10px 0 0;
+  color: #626b77;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
-.pj-feature__copy > p:not(.pj-en):not(.pp-prog__status) {
-  max-width: 36em;
-  margin: 16px 0 0;
-  color: var(--pp-muted, #5c6d82);
+.pj-feature__copy > p:not(.pj-en):not(.pj-status) {
+  margin: 18px 0;
+  color: #4f5966;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .pj-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 20px 0 24px;
+  margin: 0 0 24px;
 }
 
 .pj-tag {
-  padding: 5px 10px;
-  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border: 0;
+  background: #eaf1fb;
+  color: #001c65;
   font-size: 13px;
   font-weight: 500;
+}
+
+.pj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border: 1px solid #001c65;
+  background: #001c65;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.pj-btn:hover {
+  border-color: #0071ce;
+  background: #0071ce;
+}
+
+.pj-btn:focus-visible {
+  outline: 2px solid #0071ce;
+  outline-offset: 3px;
 }
 
 @media (max-width: 900px) {
   .pj-hero__grid,
+  .pj-sectionhead,
   .pj-steps,
   .pj-feature {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
 
-  .pj-hero h1 {
+  main.pj .pj-hero h1 {
     font-size: 30px;
     white-space: normal;
+  }
+
+  .pj-approach,
+  .pj-introduce {
+    padding: 56px 0;
+  }
+
+  .pj-step,
+  .pj-step + .pj-step {
+    padding: 22px 0;
+    border-left: 0;
+    border-top: 1px solid #b9c8d9;
+  }
+
+  .pj-step:first-child {
+    border-top: 0;
+  }
+
+  .pj-feature__copy {
+    padding: 24px 20px;
   }
 }
