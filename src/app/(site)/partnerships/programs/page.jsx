@@ -120,7 +120,6 @@ export default function PartnershipProgramsPage() {
             </div>
             <a className="pp-textlink" href="/projects">
               문화강사 양성과정 알아보기
-              <span aria-hidden="true"> &gt;</span>
             </a>
           </div>
           <div className="pp-photo pp-photo--portrait" role="img" aria-label="사진 자리">
