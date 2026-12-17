@@ -61,7 +61,7 @@ const PROGRAMS = [
   },
   {
     id: 'tortilla',
-    category: 'Food & Cooking',
+    category: 'Costa Rica · Food & Cooking',
     title: '함께 만드는 또띠야',
     lede: '함께 만들고 맛보며 경험하는 새로운 식문화.',
     status: 'soon',
@@ -85,6 +85,24 @@ const PROGRAMS = [
     status: 'soon',
     statusLabel: '준비 중',
     placeholder: '수중 인형극',
+  },
+  {
+    id: 'watermelon',
+    category: 'China · Food & Culture',
+    title: '중국 하남성 수박장 이야기',
+    lede: '한여름 하남에서 수박으로 담가먹던 된장, 달콤하고 짭짤한 그 맛을 같이 만들어요.',
+    status: 'soon',
+    statusLabel: '준비 중',
+    placeholder: '수박장',
+  },
+  {
+    id: 'felt-fox',
+    category: 'Mongolia · Art & Craft',
+    title: '몽골 여우 펠트 인형',
+    lede: '양털을 다듬어 만드는 작은 여우로 만나는 몽골의 손맛.',
+    status: 'soon',
+    statusLabel: '준비 중',
+    placeholder: '여우 인형',
   },
 ];
 

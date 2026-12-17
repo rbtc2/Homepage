@@ -28,6 +28,20 @@ export const PROGRAMS = [
     status: 'soon',
     paths: [],
   },
+  {
+    id: 'watermelon',
+    short: '수박장',
+    title: '중국 하남성 수박장 이야기',
+    status: 'soon',
+    paths: [],
+  },
+  {
+    id: 'felt-fox',
+    short: '여우 인형',
+    title: '몽골 여우 펠트 인형',
+    status: 'soon',
+    paths: [],
+  },
 ];
 
 const PROGRAM_BY_ID = new Map(PROGRAMS.map((program) => [program.id, program]));

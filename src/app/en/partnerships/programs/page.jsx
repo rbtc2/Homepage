@@ -60,7 +60,7 @@ const PROGRAMS = [
   },
   {
     id: 'tortilla',
-    category: 'Food & Cooking',
+    category: 'Costa Rica · Food & Cooking',
     title: 'Tortillas, made together',
     lede: 'A new food culture, cooked and tasted together.',
     status: 'soon',
@@ -84,6 +84,24 @@ const PROGRAMS = [
     status: 'soon',
     statusLabel: 'Coming soon',
     placeholder: 'Water puppetry',
+  },
+  {
+    id: 'watermelon',
+    category: 'China · Food & Culture',
+    title: 'Henan summer doenjang, made with watermelon',
+    lede: 'Doenjang made with watermelon in a Henan summer. You make that sweet and salty taste together.',
+    status: 'soon',
+    statusLabel: 'Coming soon',
+    placeholder: 'Watermelon',
+  },
+  {
+    id: 'felt-fox',
+    category: 'Mongolia · Art & Craft',
+    title: 'A Mongolian fox of felt',
+    lede: 'A small fox shaped from wool, and the handwork of Mongolia.',
+    status: 'soon',
+    statusLabel: 'Coming soon',
+    placeholder: 'Felt fox',
   },
 ];
 
