@@ -891,6 +891,48 @@
   padding: 8px 28px 28px;
 }
 
+.pq-modal__chat {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #39251b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  word-break: keep-all;
+}
+
+.pq-modal__chat small {
+  display: block;
+  margin-top: 3px;
+  color: #625e54;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.pq-modal__chat:hover strong,
+.pq-modal__chat:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .pq-modal__chat {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  .pq-modal__chat strong {
+    grid-column: 2;
+  }
+}
+
 .pq-modal__required {
   margin: 18px 0 0;
   color: #5c6d82;

@@ -13,6 +13,9 @@ const COPY = {
     kicker: 'Program inquiry',
     title: '프로그램 문의하기',
     lead: '일정이나 견적 전에 궁금한 점을 남겨 주세요. 담당자가 확인한 뒤 이메일로 답변드립니다.',
+    chatTitle: '간단한 문의는 카카오톡 1:1 채팅으로',
+    chatHours: '평일 09:00~17:00 (공휴일 제외)',
+    chatAction: '채팅하기',
     applyHint: '예상 견적이 필요하시면 프로그램 신청을 이용해 주세요.',
     apply: '프로그램 신청',
     required: '필수 입력 항목',
@@ -38,6 +41,9 @@ const COPY = {
     kicker: 'Program inquiry',
     title: 'Inquire about a program',
     lead: 'Leave a question before dates or a quote. A coordinator will review it and reply by email.',
+    chatTitle: 'Quick questions? Chat with us on KakaoTalk',
+    chatHours: 'Weekdays 09:00–17:00 KST, excluding public holidays',
+    chatAction: 'Start chat',
     applyHint: 'If you need an estimate, use the program application.',
     apply: 'Apply for a program',
     required: 'Required',
@@ -229,6 +235,21 @@ function ProgramInquiryDialog({ locale, onClose }) {
         </header>
 
         <form className="pq-modal__form" onSubmit={handleSubmit} noValidate>
+          <a
+            className="pq-modal__chat"
+            href="https://pf.kakao.com/_xdZxnCX/chat"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3C6.2 3 1.5 6.6 1.5 11c0 2.8 1.9 5.2 4.8 6.6L5 21.5l5-2.7 2 .2c5.8 0 10.5-3.6 10.5-8S17.8 3 12 3Z" />
+            </svg>
+            <span>
+              {copy.chatTitle}
+              <small>{copy.chatHours}</small>
+            </span>
+            <strong>{copy.chatAction} <span aria-hidden="true">↗</span></strong>
+          </a>
           <label className="pq-modal__hp" aria-hidden="true">
             Website
             <input

@@ -52,7 +52,7 @@ export default function ProjectsCatalog() {
           </div>
           <div className="pj-photo pj-hero__photo">
             <Image
-              src="/images/programs/hero.webp"
+              src="/images/projects/hero.webp"
               alt="월드라이츠 예비 강사진"
               fill
               priority

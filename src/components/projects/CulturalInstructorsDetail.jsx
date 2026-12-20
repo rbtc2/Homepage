@@ -87,7 +87,6 @@ function PhotoSlot({ label, className = '' }) {
   return (
     <div className={`pj-slot ${className}`.trim()} role="img" aria-label={`${label} 사진 자리`}>
       <span className="pj-slot__mark">사진 자리</span>
-      <span className="pj-slot__label">{label}</span>
     </div>
   );
 }
@@ -123,10 +122,6 @@ export default async function CulturalInstructorsDetail() {
           </div>
 
           <PhotoSlot className="pj-slot--banner" label="이주여성 문화강사 양성과정 2기 교육 현장" />
-          <p className="pj-caption">
-            <span>이주여성 문화강사 양성과정 2기 · 교육 현장</span>
-            <span>2026</span>
-          </p>
         </div>
       </section>
 
@@ -247,7 +242,6 @@ export default async function CulturalInstructorsDetail() {
           <div className="pj-support">
             <figure className="pj-support__figure">
               <PhotoSlot className="pj-slot--support" label="문화 콘텐츠 강사 양성과정 특강" />
-              <figcaption className="pj-note">문화 콘텐츠 강사 양성과정 · 교육 활동</figcaption>
             </figure>
             <div className="pj-support__list">
               {SUPPORT.map((item) => (
