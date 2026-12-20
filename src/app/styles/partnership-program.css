@@ -7,7 +7,7 @@
   --pp-line: var(--line);
   --pp-photo: #dfe6f0;
   flex: 1;
-  background: var(--pp-paper);
+  background: #fff;
   color: var(--pp-ink);
   font-family: var(--font-noto), "Noto Sans KR", system-ui, sans-serif;
   line-height: 1.7;
@@ -141,7 +141,7 @@
 }
 
 .pp .pd-tabs {
-  background: var(--pp-paper);
+  background: #fff;
   border-color: var(--pp-line);
 }
 
@@ -167,6 +167,7 @@
 }
 
 .pp-band {
+  background: var(--pp-paper);
   padding: 72px 0;
   border-top: 1px solid var(--pp-line);
 }
