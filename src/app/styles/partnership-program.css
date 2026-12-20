@@ -170,7 +170,7 @@
 }
 
 .pp-band {
-  background: var(--pp-paper);
+  background: var(--section-bg);
   padding: 72px 0;
   border-top: 1px solid var(--pp-line);
 }

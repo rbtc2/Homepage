@@ -226,7 +226,7 @@
   align-items: center;
   margin: 72px 0 88px;
   padding: 62px 54px;
-  background: #f1f5fa;
+  background: var(--section-bg);
   text-align: left;
 }
 

@@ -92,7 +92,7 @@ main.pj .pj-sectionhead h2 {
 
 .pj-approach {
   padding: 88px 0;
-  background: #f1f5fa;
+  background: var(--section-bg);
 }
 
 .pj-introduce {
@@ -406,7 +406,7 @@ main.pj-detail .pj-detail-hero h1 {
 }
 
 .pj-detail-section--pale {
-  background: #f1f5fa;
+  background: var(--section-bg);
 }
 
 .pj-split {

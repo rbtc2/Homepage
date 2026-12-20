@@ -10,6 +10,7 @@
   --line: #d8dee8;
   --surface: #ffffff;
   --canvas: #eef2f7;
+  --section-bg: #f1f5fa;
   --brand: #124fa6;
   --brand-mid: #1e62c4;
   --brand-deep: #0c3a78;
@@ -32,7 +33,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--canvas);
+  background: var(--section-bg);
   display: flex;
   flex-direction: column;
 }

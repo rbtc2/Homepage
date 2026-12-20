@@ -1,6 +1,6 @@
 /* ── Notice board ─────────────────────────────────────────── */
 .notice-board {
-  background: var(--canvas);
+  background: var(--section-bg);
 }
 
 .notice-board__inner {

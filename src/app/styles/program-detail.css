@@ -7,7 +7,7 @@
   --pd-paper: var(--canvas);
   --pd-card: #f7f9fc;
   flex: 1;
-  background: var(--pd-paper);
+  background: var(--section-bg);
   color: var(--pd-ink);
   font-family: var(--font-noto), 'Noto Sans KR', system-ui, sans-serif;
   font-size: 16px;
@@ -173,9 +173,9 @@
   align-items: center;
   justify-content: center;
   padding: 14px 22px;
-  border: 1px solid var(--pd-ink);
-  background: transparent;
-  color: var(--pd-ink);
+  border: 1px solid var(--action-navy);
+  background: #fff;
+  color: var(--action-navy);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -184,27 +184,30 @@
   cursor: pointer;
 }
 
-.pd-btn:hover {
-  opacity: 0.62;
+.pd-btn:hover,
+a.pd-textlink:hover {
+  border-color: var(--action-blue);
+  color: var(--action-blue);
 }
 
 .pd-btn:focus-visible,
 .pd-textlink:focus-visible,
 .pd-tabs a:focus-visible,
 .pd-faq__list summary:focus-visible {
-  outline: 2px solid var(--pd-ink);
+  outline: 2px solid var(--action-navy);
   outline-offset: 3px;
 }
 
 .pd-btn--solid,
 .pd-duration .pd-btn[aria-selected='true'] {
-  background: var(--pd-ink);
-  color: var(--pd-paper);
+  background: var(--action-navy);
+  color: #fff;
 }
 
 .pd-btn--solid:hover,
 .pd-duration .pd-btn[aria-selected='true']:hover {
-  opacity: 0.86;
+  background: var(--action-blue);
+  color: #fff;
 }
 
 .pd-facts {
@@ -244,7 +247,7 @@
   position: sticky;
   top: 0;
   z-index: 8;
-  background: var(--pd-paper);
+  background: var(--section-bg);
   border-top: 1px solid var(--pd-line);
   border-bottom: 1px solid var(--pd-line);
 }
@@ -560,6 +563,8 @@
 }
 
 a.pd-textlink {
+  color: var(--action-navy);
+  border-color: currentColor;
   cursor: pointer;
 }
 
@@ -647,6 +652,7 @@ a.pd-textlink {
 }
 
 .pd-cta .pd-btn {
+  background: transparent;
   border-color: var(--pd-paper);
   color: var(--pd-paper);
 }
@@ -657,7 +663,7 @@ a.pd-textlink {
 
 .pd-cta .pd-btn--solid {
   background: var(--pd-paper);
-  color: var(--pd-ink);
+  color: var(--action-navy);
 }
 
 .pd-cta .pd-btn--solid:hover {

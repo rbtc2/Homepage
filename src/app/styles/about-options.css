@@ -4,7 +4,7 @@
   --ao-ink: #111111;
   --ao-muted: #5c6d82;
   --ao-line: #d8dee8;
-  --ao-paper: #eef2f7;
+  --ao-paper: var(--section-bg);
   --ao-navy: #001c65;
   --ao-blue: #0071ce;
   --ao-white: #ffffff;

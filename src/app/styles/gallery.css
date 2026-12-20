@@ -79,7 +79,7 @@
 
 /* ── Gallery board wrapper ────────────────────────────────── */
 .gallery-board {
-  background: var(--canvas);
+  background: var(--section-bg);
 }
 
 .gallery-board__inner {
