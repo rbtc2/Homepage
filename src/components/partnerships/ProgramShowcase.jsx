@@ -130,7 +130,19 @@ export default function ProgramShowcase({ programs, labels }) {
                       className="pp-plist__thumb-img"
                     />
                   ) : (
-                    <span className="pp-plist__thumb-fallback">{program.placeholder}</span>
+                    <span className="pp-plist__thumb-fallback">
+                      <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                        <rect x="3" y="6" width="26" height="20" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                        <circle cx="11" cy="13" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+                        <path
+                          d="M3 22l7-6 5 4 4-3 10 7"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
                   )}
                 </span>
                 <span className="pp-plist__text">

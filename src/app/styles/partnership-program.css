@@ -531,12 +531,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 4px;
-  color: var(--pp-muted);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
+  color: #8a97a8;
 }
 
 .pp-plist__text {

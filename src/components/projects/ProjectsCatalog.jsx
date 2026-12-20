@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 
 const SECTIONS = [
@@ -138,9 +139,9 @@ export default function ProjectsCatalog() {
                   </span>
                 ))}
               </div>
-              <a className="pj-btn" href="#cultural-instructors">
+              <Link className="pj-btn" href="/projects/cultural-instructors">
                 사업 자세히 보기
-              </a>
+              </Link>
             </div>
           </article>
         </div>

@@ -28,8 +28,8 @@ const PAGES = {
   },
   projects: {
     eyebrow: 'Our Projects',
-    ko: { title: '진행사업', href: '/projects' },
-    en: { title: 'Ongoing projects', href: '/en/projects' },
+    ko: { title: '진행사업', href: '/projects', detail: '상세' },
+    en: { title: 'Ongoing projects', href: '/en/projects', detail: 'Project' },
   },
   wrNews: {
     eyebrow: 'WR News',
