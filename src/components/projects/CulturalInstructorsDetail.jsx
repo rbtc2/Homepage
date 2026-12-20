@@ -1,3 +1,5 @@
+import GalleryMedia from '@/components/gallery/GalleryMedia';
+import { getLatestGallery } from '@/lib/gallery';
 import Link from 'next/link';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 
@@ -81,27 +83,6 @@ const SUPPORT = [
   { title: '출강 기회 연계', body: '우수 수료자가 문화교육 현장에서 강사로 활동할 수 있도록 기회 연계' },
 ];
 
-const STORIES = [
-  {
-    href: '/gallery/4',
-    date: '2026.12.05',
-    title: ['이주여성 문화강사 양성과정', '2기 기초과정 수료'],
-    slot: '2기 기초과정 수료식',
-  },
-  {
-    href: '/gallery/3',
-    date: '2026.11.07',
-    title: ['이주여성 문화강사 양성과정', '2기 수업 공개'],
-    slot: '2기 수업 모습',
-  },
-  {
-    href: '/gallery/2',
-    date: '2026.08.21',
-    title: ['이주여성 문화 콘텐츠 강사', '양성과정 3주차 특강'],
-    slot: '3주차 특강',
-  },
-];
-
 function PhotoSlot({ label, className = '' }) {
   return (
     <div className={`pj-slot ${className}`.trim()} role="img" aria-label={`${label} 사진 자리`}>
@@ -111,7 +92,8 @@ function PhotoSlot({ label, className = '' }) {
   );
 }
 
-export default function CulturalInstructorsDetail() {
+export default async function CulturalInstructorsDetail() {
+  const stories = await getLatestGallery(3);
   return (
     <>
       <section className="pj-detail-hero" aria-labelledby="cultural-instructors-heading">
@@ -296,15 +278,13 @@ export default function CulturalInstructorsDetail() {
           </div>
 
           <div className="pj-stories">
-            {STORIES.map((story) => (
-              <Link className="pj-story" href={story.href} key={story.href}>
-                <PhotoSlot className="pj-slot--story" label={story.slot} />
-                <p className="pj-story__date">{story.date} · 활동사진</p>
-                <h3>
-                  {story.title[0]}
-                  <br />
-                  {story.title[1]}
-                </h3>
+            {stories.map((story) => (
+              <Link className="pj-story" href={`/gallery/${story.id}`} key={story.id}>
+                <div className="pj-slot--story" style={{ position: 'relative' }}>
+                  <GalleryMedia post={story} sizes="(max-width: 768px) 100vw, 33vw" />
+                </div>
+                {story.createdAt && <p className="pj-story__date">{story.createdAt}</p>}
+                <h3>{story.title}</h3>
               </Link>
             ))}
           </div>

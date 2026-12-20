@@ -2,6 +2,8 @@ import PageHeader from '@/components/PageHeader';
 import CulturalInstructorsDetail from '@/components/projects/CulturalInstructorsDetail';
 import { detailHeader } from '@/lib/page-header';
 
+export const revalidate = 60;
+
 export const metadata = {
   title: '이주여성 문화강사 양성과정 | 국제인권연대 월드라이츠(WORLD RIGHTS)',
   description:
