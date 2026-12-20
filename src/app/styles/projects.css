@@ -237,8 +237,8 @@ main.pj .pj-feature h3 {
   align-items: center;
   justify-content: center;
   padding: 13px 22px;
-  border: 1px solid #001c65;
-  background: #001c65;
+  border: 1px solid var(--action-navy);
+  background: var(--action-navy);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -247,12 +247,12 @@ main.pj .pj-feature h3 {
 }
 
 .pj-btn:hover {
-  border-color: #0071ce;
-  background: #0071ce;
+  border-color: var(--action-blue);
+  background: var(--action-blue);
 }
 
 .pj-btn:focus-visible {
-  outline: 2px solid #0071ce;
+  outline: 2px solid var(--action-blue);
   outline-offset: 3px;
 }
 
@@ -616,7 +616,7 @@ main.pj-detail .pj-support__item h3 {
 .pj-textlink:focus-visible,
 .pj-story:focus-visible,
 .pj-btn--ghost:focus-visible {
-  outline: 2px solid #0071ce;
+  outline: 2px solid var(--action-blue);
   outline-offset: 3px;
 }
 
@@ -684,11 +684,11 @@ main.pj-detail .pj-join__card h3 {
 
 .pj-btn--ghost {
   background: #fff;
-  color: #001c65;
+  color: var(--action-navy);
 }
 
 .pj-btn--ghost:hover {
-  background: #001c65;
+  background: var(--action-navy);
   color: #fff;
 }
 

@@ -469,9 +469,9 @@
 .pa-btn {
   min-width: 112px;
   padding: 13px 18px;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
+  border: 1px solid var(--action-navy);
+  background: #fff;
+  color: var(--action-navy);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -480,12 +480,18 @@
 }
 
 .pa-btn--solid {
-  background: var(--ink);
+  background: var(--action-navy);
   color: #fff;
 }
 
-.pa-btn:hover {
-  opacity: 0.78;
+.pa-btn:hover:not(:disabled) {
+  border-color: var(--action-blue);
+  color: var(--action-blue);
+}
+
+.pa-btn--solid:hover:not(:disabled) {
+  background: var(--action-blue);
+  color: #fff;
 }
 
 .pa-btn:disabled {

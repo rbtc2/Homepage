@@ -100,9 +100,9 @@
   align-items: center;
   justify-content: center;
   padding: 14px 22px;
-  border: 1px solid var(--pp-ink);
-  background: transparent;
-  color: var(--pp-ink);
+  border: 1px solid var(--action-navy);
+  background: #fff;
+  color: var(--action-navy);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -116,21 +116,24 @@
 }
 
 .pp-btn:hover {
-  opacity: 0.62;
+  color: var(--action-blue);
+  border-color: var(--action-blue);
 }
 
 .pp-btn:focus-visible {
-  outline: 2px solid var(--pp-ink);
+  outline: 2px solid var(--action-navy);
   outline-offset: 3px;
 }
 
 .pp-btn--solid {
-  background: var(--pp-ink);
+  background: var(--action-navy);
   color: var(--pp-paper);
 }
 
 .pp-btn--solid:hover {
-  opacity: 0.86;
+  color: #fff;
+  background: var(--action-blue);
+  border-color: var(--action-blue);
 }
 
 .pp-photo--wide {
@@ -200,8 +203,8 @@
   display: inline-block;
   margin-top: 28px;
   padding-bottom: 3px;
-  border-bottom: 1px solid var(--pp-ink);
-  color: var(--pp-ink);
+  border-bottom: 1px solid var(--action-navy);
+  color: var(--action-navy);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -209,11 +212,12 @@
 }
 
 .pp-textlink:hover {
-  opacity: 0.62;
+  color: var(--action-blue);
+  border-color: var(--action-blue);
 }
 
 .pp-textlink:focus-visible {
-  outline: 2px solid var(--pp-ink);
+  outline: 2px solid var(--action-navy);
   outline-offset: 3px;
 }
 
@@ -406,7 +410,7 @@
   margin-top: 6px;
   padding: 9px 14px;
   border-radius: 999px;
-  background: var(--pp-ink);
+  background: var(--action-navy);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -420,11 +424,11 @@
 }
 
 .pp-feature__more:hover {
-  opacity: 0.86;
+  background: var(--action-blue);
 }
 
 .pp-feature__more:focus-visible {
-  outline: 2px solid var(--pp-ink);
+  outline: 2px solid var(--action-navy);
   outline-offset: 3px;
 }
 
@@ -722,6 +726,7 @@
 }
 
 .pp-cta .pp-btn {
+  background: transparent;
   border-color: var(--pp-paper);
   color: var(--pp-paper);
 }
@@ -736,7 +741,7 @@
 
 .pp-cta .pp-btn--solid {
   background: var(--pp-paper);
-  color: var(--pp-ink);
+  color: var(--action-navy);
 }
 
 .pp-cta .pp-btn--solid:hover {
@@ -1073,8 +1078,8 @@
   width: 100%;
   margin-top: 20px;
   padding: 14px 22px;
-  border: 1px solid #111111;
-  background: #111111;
+  border: 1px solid var(--action-navy);
+  background: var(--action-navy);
   color: #fff;
   font: inherit;
   font-size: 15px;
@@ -1082,8 +1087,9 @@
   cursor: pointer;
 }
 
-.pq-modal__submit:hover {
-  opacity: 0.72;
+.pq-modal__submit:hover:not(:disabled) {
+  background: var(--action-blue);
+  border-color: var(--action-blue);
 }
 
 .pq-modal__submit:disabled,
