@@ -86,6 +86,10 @@ export function ProgramApplyButton({ className, children }) {
   );
 }
 
+export function useProgramApply() {
+  return use(ApplyContext);
+}
+
 function focusField(key) {
   const node = document.getElementById(`pa-field-${key}`);
   if (!node) return;

@@ -94,6 +94,26 @@ export async function deliverCollaborationProposal({ subject, text }) {
   }
 }
 
+export async function deliverProgramInquiry({ subject, text, replyTo }) {
+  const config = readNotifyConfig();
+  const transporter = createTransport(config);
+
+  try {
+    await transporter.sendMail({
+      from: { name: '월드라이츠', address: config.smtpFrom },
+      to: NOTIFY_EMAIL,
+      replyTo,
+      subject,
+      text,
+    });
+  } catch (error) {
+    console.error('program inquiry mail failed', error?.code || 'error');
+    const deliveryError = new Error('delivery');
+    deliveryError.code = 'delivery';
+    throw deliveryError;
+  }
+}
+
 export async function deliverApplication(value, issuedOnInput, quotePdf, rules) {
   const config = readNotifyConfig();
   const issuedOn = resolveIssuedOn(issuedOnInput);

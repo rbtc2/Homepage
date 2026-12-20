@@ -4,6 +4,7 @@ import { partnershipHeader } from '@/lib/page-header';
 import ProgramShowcase from '@/components/partnerships/ProgramShowcase';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
+import { ProgramInquiryButton, ProgramInquiryProvider } from '@/components/partnerships/ProgramInquiry';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
@@ -113,6 +114,7 @@ export const metadata = {
 
 export default function EnPartnershipProgramsPage() {
   return (
+    <ProgramInquiryProvider locale="en">
     <main className="pp" role="main">
       <PageHeader {...partnershipHeader('en', 'programs')} />
       <section className="pp-hero">
@@ -356,12 +358,13 @@ export default function EnPartnershipProgramsPage() {
             <button className="pp-btn pp-btn--solid" type="button">
               Get a tailored quote
             </button>
-            <button className="pp-btn" type="button">
+            <ProgramInquiryButton className="pp-btn">
               Inquire about a program
-            </button>
+            </ProgramInquiryButton>
           </div>
         </div>
       </section>
     </main>
+    </ProgramInquiryProvider>
   );
 }

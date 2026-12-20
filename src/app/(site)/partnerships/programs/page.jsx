@@ -5,6 +5,7 @@ import ProgramShowcase from '@/components/partnerships/ProgramShowcase';
 import ProgramFaq from '@/components/partnerships/ProgramFaq';
 import { SectionNav } from '@/components/partnerships/program-detail/SectionNav';
 import { ProgramApplyButton, ProgramApplyProvider } from '@/components/partnerships/ProgramApply';
+import { ProgramInquiryButton, ProgramInquiryProvider } from '@/components/partnerships/ProgramInquiry';
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
@@ -115,6 +116,7 @@ export const metadata = {
 export default function PartnershipProgramsPage() {
   return (
     <ProgramApplyProvider>
+    <ProgramInquiryProvider locale="ko">
     <main className="pp" role="main">
       <PageHeader {...partnershipHeader('ko', 'programs')} />
       <section className="pp-hero">
@@ -352,13 +354,14 @@ export default function PartnershipProgramsPage() {
             <ProgramApplyButton className="pp-btn pp-btn--solid">
               프로그램 신청
             </ProgramApplyButton>
-            <button className="pp-btn" type="button">
+            <ProgramInquiryButton className="pp-btn">
               프로그램 문의하기
-            </button>
+            </ProgramInquiryButton>
           </div>
         </div>
       </section>
     </main>
+    </ProgramInquiryProvider>
     </ProgramApplyProvider>
   );
 }
