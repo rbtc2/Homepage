@@ -241,7 +241,9 @@ export function ProgramDetail({ locale, documents }) {
             <ApplyButton locale={locale} className="pd-btn pd-btn--solid">
               {copy.ctaApply}
             </ApplyButton>
-            <ShareLink className="pd-btn" label={copy.share} doneLabel={copy.shareDone} />
+            {locale === 'en' && (
+              <ShareLink className="pd-btn" label={copy.share} doneLabel={copy.shareDone} />
+            )}
           </div>
         </div>
       </section>
