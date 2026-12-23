@@ -11,21 +11,21 @@ const APPROACH = [
   {
     word: 'Discover',
     title: '가능성 발견',
-    body: '개인이 가진 경험과 잠재력에 주목하고 사회가 미처 발견하지 못한 가능성을 발견합니다.',
+    body: '개인이 가진 고유한 경험과 잠재력에 주목하고, 이를 새로운 가치로 발전시킬 수 있는 가능성을 탐색합니다',
   },
   {
     word: 'Empower',
     title: '역량 강화',
-    body: '체계적인 교육과 전문적인 지원을 통해 스스로 성장할 수 있는 기반을 마련합니다.',
+    body: '체계적인 교육과 맞춤형 지원을 통해 자신의 가능성을 차별화된 역량으로 발전시킬 수 있도록 지원합니다.',
   },
   {
     word: 'Connect',
     title: '기회 연결',
-    body: '성장한 역량이 사회 참여와 실질적인 기회로 이어질 수 있도록 연결합니다.',
+    body: '개인이 발전시킨 역량을 발휘할 수 있는 활동의 장을 마련하고, 실질적인 사회 참여와 자립의 기회를 확대합니다.',
   },
 ];
 
-const TAGS = ['이주여성', '역량 강화', '자립 기반'];
+const TAGS = ['이주여성', '역량 강화', '사회 참여', '자립 지원'];
 
 export default function ProjectsCatalog() {
   return (
@@ -41,8 +41,8 @@ export default function ProjectsCatalog() {
               <em>만듭니다.</em>
             </h1>
             <p className="pp-lede">
-              누구나 자신의 경험과 역량을 발휘하고 사회의 주체로 참여할 수 있도록,
-              월드라이츠는 지속 가능한 변화를 만들어갑니다.
+              누구나 자신의 경험과 역량을 발휘하며 사회의 주체로 참여할 수 있도록,
+              월드라이츠는 지속 가능한 변화의 기반을 마련합니다.
             </p>
             <div className="pp-actions">
               <a className="pp-btn" href="#introduce">
@@ -78,8 +78,8 @@ export default function ProjectsCatalog() {
               </h2>
             </div>
             <p>
-              개인이 가진 가능성에서 출발하여 전문적인 역량을 키우고, 그 역량이 사회 속
-              새로운 기회로 이어지도록 지원합니다.
+              개인의 가능성에서 출발하여 역량을 강화하고, 이를 바탕으로 사회에 참여할 수 있는
+              새로운 기회를 만들어갑니다.
             </p>
           </div>
           <div className="pj-steps">
@@ -117,7 +117,7 @@ export default function ProjectsCatalog() {
             </div>
             <div className="pj-feature__copy">
               <p className="pj-status">
-                <span>사업 운영 중</span>
+                <span>운영 중</span>
                 <span>2026 — 현재</span>
               </p>
               <h3>
@@ -129,8 +129,8 @@ export default function ProjectsCatalog() {
                 Migrant Women Cultural Instructor Program
               </p>
               <p>
-                이주여성이 가진 문화적 경험을 전문적인 교육 콘텐츠로 발전시키고, 전문
-                문화강사로서 사회에 참여할 수 있도록 지원합니다.
+                이주여성이 자신의 문화적 경험과 지식을 교육 콘텐츠로 발전시키고,
+                문화강사로 활동하며 사회 참여의 기회를 넓혀갈 수 있도록 지원합니다.
               </p>
               <div className="pj-tags">
                 {TAGS.map((tag) => (
