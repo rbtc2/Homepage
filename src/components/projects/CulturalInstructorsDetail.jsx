@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import GalleryMedia from '@/components/gallery/GalleryMedia';
 import { getLatestGallery } from '@/lib/gallery';
 import Link from 'next/link';
@@ -59,14 +60,6 @@ const SUPPORT = [
   },
 ];
 
-function PhotoSlot({ label, className = '' }) {
-  return (
-    <div className={`pj-slot ${className}`.trim()} role="img" aria-label={`${label} 사진 자리`}>
-      <span className="pj-slot__mark">사진 자리</span>
-    </div>
-  );
-}
-
 export default async function CulturalInstructorsDetail() {
   const stories = await getLatestGallery(3);
   return (
@@ -97,7 +90,16 @@ export default async function CulturalInstructorsDetail() {
             </div>
           </div>
 
-          <PhotoSlot className="pj-slot--banner" label="이주여성 문화강사 양성과정 2기 교육 현장" />
+          <div className="pj-photo pj-slot--banner">
+            <Image
+              src="/images/projects/cultural-instructors/hero.webp"
+              alt="이주여성 문화강사 양성과정 2기 교육 현장"
+              fill
+              preload
+              unoptimized
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
         </div>
       </section>
 
@@ -144,6 +146,9 @@ export default async function CulturalInstructorsDetail() {
                       </span>
                     ))}
                   </div>
+                  <p className="pj-culture-note">
+                    이외에도 자신만의 문화적 경험을 다양한 강의 주제로 발전시킬 수 있습니다.
+                  </p>
                 </dd>
               </div>
             </dl>
@@ -215,7 +220,15 @@ export default async function CulturalInstructorsDetail() {
 
           <div className="pj-support">
             <figure className="pj-support__figure">
-              <PhotoSlot className="pj-slot--support" label="문화 콘텐츠 강사 양성과정 특강" />
+              <div className="pj-photo pj-slot--support">
+                <Image
+                  src="/images/projects/cultural-instructors/lecture.webp"
+                  alt="문화 콘텐츠 강사 양성과정 특강"
+                  fill
+                  unoptimized
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
             </figure>
             <div className="pj-support__list">
               {SUPPORT.map((item) => (

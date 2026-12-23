@@ -60,6 +60,26 @@
   margin-top: 20px;
 }
 
+@media (min-width: 901px) {
+  .pp-programs .pp-band .pp-lede {
+    max-width: 46em;
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+}
+
+.pp-programs .pp-hero .pp-lede {
+  max-width: none;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .pp-programs .pp-hero .pp-lede {
+    max-width: 40em;
+  }
+}
+
 .pp-photo {
   display: flex;
   flex-direction: column;

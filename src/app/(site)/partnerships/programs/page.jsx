@@ -118,7 +118,7 @@ export default function PartnershipProgramsPage() {
   return (
     <ProgramApplyProvider>
     <ProgramInquiryProvider locale="ko">
-    <main className="pp" role="main">
+    <main className="pp pp-programs" role="main">
       <PageHeader {...partnershipHeader('ko', 'programs')} />
       <section className="pp-hero">
         <div className="pp-wrap">
