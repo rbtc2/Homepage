@@ -9,7 +9,7 @@ import { ProgramInquiryButton, ProgramInquiryProvider } from '@/components/partn
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
-  { id: 'pp-section-01', label: 'Our Story' },
+  { id: 'pp-section-01', label: '문화강사 소개' },
   { id: 'pp-section-02', label: '프로그램의 차별성' },
   { id: 'pp-section-03', label: '참여 대상' },
   { id: 'pp-section-04', label: '프로그램 소개' },
@@ -127,10 +127,9 @@ export default function PartnershipProgramsPage() {
             누군가의 새로운 기회로.
           </h1>
           <p className="pp-lede">
-            함께하는 사람들에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서의 새로운
-            가능성을.
+            함께하는 사람들에게는 특별한 문화 경험을, 이주여성에게는 전문 강사로서 활동할 수 있는 기회를.
             <br />
-            월드라이츠와 함께 즐거움과 사회적 가치를 더하는 특별한 시간을 만들어보세요.
+            월드라이츠와 함께 즐거움에 사회적 가치를 더하는 특별한 시간을 만들어 보세요.
           </p>
           <div className="pp-actions">
             <ScrollToButton className="pp-btn" targetId="pp-section-04">
@@ -158,7 +157,7 @@ export default function PartnershipProgramsPage() {
       <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">
           <div>
-            <p className="pp-kicker">Section 01 · Our Story</p>
+            <p className="pp-kicker">Section 01 · 문화강사 소개</p>
             <h2 id="pp-section-01-title">
               문화를 전하는 사람,
               <br />
@@ -166,12 +165,12 @@ export default function PartnershipProgramsPage() {
             </h2>
             <div className="pp-story">
               <p>
-                월드라이츠는 이주여성이 자신이 가진 문화적 경험과 역량을 바탕으로 전문 문화강사로
+                월드라이츠는 이주여성이 자신의 문화적 경험과 역량을 바탕으로 전문 문화강사로
                 성장할 수 있도록 지원합니다.
               </p>
               <p>
-                전문 교수법부터 콘텐츠 기획, 강의 실습까지. 체계적인 교육과정을 통해 준비된
-                문화강사들이 자신만의 문화와 이야기를 전합니다.
+                문화강사들은 체계적인 교육과정을 통해 자신만의 문화체험 콘텐츠를 개발하고,
+                각자의 문화와 이야기를 전합니다.
               </p>
               <p>
                 월드라이츠의 문화 프로그램은 이러한 전문성과 다양한 문화적 경험을 더 많은 사람과
@@ -198,8 +197,8 @@ export default function PartnershipProgramsPage() {
             이제 하나의 프로그램으로.
           </h2>
           <p className="pp-lede pp-lede--spaced">
-            월드라이츠의 문화 프로그램은 이주여성 전문 문화강사와 함께하는 참여형 문화체험
-            프로그램입니다. 새로운 문화를 경험하고, 함께하는 사람들과 소통하며, 일상 속에서
+            월드라이츠는 이주여성 전문 문화강사와 함께하는 참여형 문화체험 프로그램을 제공합니다.
+            새로운 문화를 경험하고, 함께하는 사람들과 소통하며, 일상 속에서
             자연스럽게 사회적 가치를 만들어갈 수 있습니다.
           </p>
           <div className="pp-rows">
@@ -214,7 +213,7 @@ export default function PartnershipProgramsPage() {
             <article className="pp-row">
               <b>02</b>
               <h3>함께하며 쌓는 유대감</h3>
-              <p>함께 만들고 이야기를 나누는 과정에서 자연스러운 소통과 교류, 팀빌딩을 경험합니다.</p>
+              <p>함께 만들고 이야기를 나누는 과정에서 자연스럽게 소통하고 서로에 대한 이해와 유대감을 높입니다.</p>
             </article>
             <article className="pp-row">
               <b>03</b>
@@ -223,10 +222,10 @@ export default function PartnershipProgramsPage() {
             </article>
             <article className="pp-row">
               <b>04</b>
-              <h3>지속 가능한 사회공헌</h3>
+              <h3>참여로 만드는 사회적 가치</h3>
               <p>
-                프로그램 참여를 통해 이주여성의 전문 강사 활동과 지속적인 경제활동 기회를
-                지원합니다.
+                프로그램 참여를 통해 이주여성의 전문 강사 활동과 경제적 자립 기반 마련에
+                동참할 수 있습니다.
               </p>
             </article>
           </div>
@@ -242,25 +241,25 @@ export default function PartnershipProgramsPage() {
             어디든 특별한 문화 경험을.
           </h2>
           <p className="pp-lede pp-lede--spaced">
-            조직의 규모나 형태에 관계없이, 함께하는 사람들과 의미 있는 시간을 만들고 싶은 누구나
+            모임의 규모나 형태에 관계없이, 새로운 문화 경험을 통해 의미 있는 시간을 만들고 싶은 누구나
             월드라이츠와 함께할 수 있습니다.
           </p>
           <div className="pp-cols">
             <article className="pp-col">
               <h3>기업 및 단체</h3>
-              <p>모이는 워크숍과 팀빌딩, 사내 복지 자리에 문화 경험을 더합니다.</p>
+              <p>임직원 워크숍, 팀빌딩, 사내 복지 프로그램에 특별한 문화 경험을 더합니다.</p>
             </article>
             <article className="pp-col">
               <h3>학교 및 교육기관</h3>
-              <p>수업과 방과 후, 방학 특강을 연령과 교육 목적에 맞게 구성합니다.</p>
+              <p>정규 수업, 방과 후 활동, 방학 특강 등 참여자의 연령과 교육 목적에 맞는 프로그램을 구성합니다.</p>
             </article>
             <article className="pp-col">
               <h3>공공기관 및 지역사회</h3>
-              <p>복지관과 도서관, 지역 행사에서 이웃이 함께하는 시간을 엽니다.</p>
+              <p>복지관, 도서관, 지역 행사 등에서 지역주민이 함께 즐길 수 있는 문화체험 프로그램을 제공합니다.</p>
             </article>
             <article className="pp-col">
               <h3>소규모 모임 및 커뮤니티</h3>
-              <p>동호회와 가족처럼 작은 모임도 인원과 목적에 맞춰 함께 기획합니다.</p>
+              <p>동호회, 가족, 친목 모임 등 소규모 모임에도 참여 인원과 목적에 맞는 문화체험 프로그램을 제안합니다.</p>
             </article>
           </div>
         </div>
