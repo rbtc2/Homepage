@@ -27,52 +27,16 @@ const CULTURES = ['음식', '공예', '전통문화', '생활문화'];
 
 const COURSES = [
   {
-    id: 'foundation',
-    kicker: 'Foundation Course',
-    title: '기초과정',
-    summary: '강사로서의 기본 역량과 콘텐츠 설계',
-    items: [
-      {
-        title: '강의 콘텐츠 기획',
-        body: '문화적 경험을 교육 주제로 발전시키고 대상에 맞는 강의 흐름 구성',
-      },
-      {
-        title: '전문 교수법',
-        body: '참여자 특성, 학습목표와 활동에 맞는 수업 설계',
-      },
-      {
-        title: '스피치 및 커뮤니케이션',
-        body: '강사의 전문적인 표현과 효과적인 전달 방식 연습',
-      },
-      {
-        title: '강의 실습',
-        body: '강의자료 및 발표 실습을 통한 기본 강의 역량 강화',
-      },
-    ],
+    stage: '기초과정',
+    title: '나만의 문화 콘텐츠를 강의로',
+    summary: '자신의 문화적 경험과 지식을 바탕으로 교육 콘텐츠를 기획하고, 강사로서 필요한 기본 역량을 갖추는 과정입니다.',
+    goal: '개인별 문화체험형 강의 콘텐츠 개발 및 기본 강의 역량 함양',
   },
   {
-    id: 'advanced',
-    kicker: 'Advanced Course',
-    title: '심화과정',
-    summary: '실전 출강을 위한 전문성 강화',
-    items: [
-      {
-        title: '개인별 콘텐츠 고도화',
-        body: '강의 주제, 구성 및 교육 자료를 구체화하고 보완',
-      },
-      {
-        title: '강의 시연 및 피드백',
-        body: '실제 강의에 가까운 환경에서 발표하고 개선점 점검',
-      },
-      {
-        title: '강의 포트폴리오 제작',
-        body: '강사 소개와 강의 계획 등 전문 강사 활동을 위한 자료 정리',
-      },
-      {
-        title: '강사 활동 연계',
-        body: '우수 수료자의 전문 강사 활동 기회 연계',
-      },
-    ],
+    stage: '심화과정',
+    title: '나만의 강의를 실제 교육 현장으로',
+    summary: '기초과정에서 개발한 강의 콘텐츠를 발전시키고, 실습과 피드백을 통해 실제 교육 현장에서 필요한 역량을 강화하는 과정입니다.',
+    goal: '개인별 강의 콘텐츠 완성도 향상 및 실전 강의 역량 강화',
   },
 ];
 
@@ -195,7 +159,7 @@ export default async function CulturalInstructorsDetail() {
         <div className="pp-wrap">
           <div className="pj-sectionhead">
             <div>
-              <p className="pj-eyebrow">Curriculum</p>
+              <p className="pj-eyebrow">TRAINING PROGRAM</p>
               <h2 id="curriculum-heading">
                 경험에서 강의로,
                 <br />
@@ -203,37 +167,32 @@ export default async function CulturalInstructorsDetail() {
               </h2>
             </div>
             <p>
-              기초과정에서 강사의 기본 역량과 강의 콘텐츠를 발전시키고, 심화과정을 통해
-              시연과 피드백을 바탕으로 실전 강의 역량을 높입니다.
+              개인의 문화적 경험을 교육 콘텐츠로 발전시키는 기초과정부터 실전 강의 역량을
+              강화하는 심화과정까지, 단계별 교육을 통해 문화강사로서의 성장을 지원합니다.
             </p>
           </div>
 
           <div className="pj-courses">
-            {COURSES.map((course) => (
-              <article
-                className={`pj-course${course.id === 'advanced' ? ' pj-course--advanced' : ''}`}
-                key={course.id}
-              >
-                <header className="pj-course__head">
-                  <p className="pj-eyebrow">{course.kicker}</p>
-                  <h3>{course.title}</h3>
-                  <p>{course.summary}</p>
-                </header>
-                <ol className="pj-course__list">
-                  {course.items.map((item, index) => (
-                    <li key={item.title}>
-                      <span className="pj-course__num">{String(index + 1).padStart(2, '0')}</span>
-                      <div>
-                        <h4>{item.title}</h4>
-                        <p>{item.body}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+            {COURSES.map((course, index) => (
+              <article className="pj-course" key={course.stage}>
+                <h3>
+                  <span className="pj-course__stage">
+                    <span aria-hidden="true">0{index + 1}</span>
+                    {course.stage}
+                  </span>
+                  {course.title}
+                </h3>
+                <p className="pj-course__summary">{course.summary}</p>
+                <dl className="pj-course__goal">
+                  <dt>교육 목표</dt>
+                  <dd>{course.goal}</dd>
+                </dl>
               </article>
             ))}
           </div>
-          <p className="pj-note">교육과정은 기수별 운영 계획에 따라 조정될 수 있습니다.</p>
+          <p className="pj-note">
+            * 세부 교육 내용은 기수별 운영 계획 및 참여자의 특성에 따라 조정됩니다.
+          </p>
         </div>
       </section>
 

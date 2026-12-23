@@ -481,72 +481,80 @@ main.pj-detail .pj-storyhead h2 {
 }
 
 .pj-course {
+  --course-color: #0068bc;
+  --goal-bg: #edf7ff;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 32px;
+  padding: clamp(24px, 3vw, 42px);
   background: #fff;
-  border-top: 3px solid #0071ce;
+  border-top: 3px solid var(--course-color);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.pj-course--advanced {
-  border-top-color: #001c65;
-}
-
-.pj-course__head {
-  padding-bottom: 20px;
-  border-bottom: 1px solid #e4e8ef;
+.pj-course:nth-child(2) {
+  --course-color: #001c65;
+  --goal-bg: #f0f3fb;
 }
 
 main.pj-detail .pj-course h3 {
   margin: 0;
-  font-size: 30px;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.35;
   font-weight: 700;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
-.pj-course__head p:last-child {
-  margin: 10px 0 0;
-  color: #626b77;
+.pj-course__stage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: var(--course-color);
+  font-size: 16px;
+  letter-spacing: -0.02em;
 }
 
-.pj-course__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.pj-course__stage span {
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
-.pj-course__list li {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 10px;
-  padding: 18px 0;
-  border-bottom: 1px solid #e4e8ef;
+.pj-course__stage::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.2;
 }
 
-.pj-course__list li:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+.pj-course__summary {
+  margin: 14px 0 28px;
+  color: #525e6e;
+  line-height: 1.8;
 }
 
-.pj-course__num {
-  padding-top: 3px;
-  color: #0071ce;
-  font-size: 13px;
+.pj-course__goal {
+  margin: auto 0 0;
+  padding: 18px 20px;
+  background: var(--goal-bg);
+  line-height: 1.6;
+}
+
+.pj-course__goal dt {
+  color: var(--course-color);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
-main.pj-detail .pj-course h4 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.pj-course__list p {
-  margin: 6px 0 0;
-  color: #626b77;
-  font-size: 15px;
-  line-height: 1.7;
+.pj-course__goal dd {
+  margin: 5px 0 0;
+  color: #192e49;
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 .pj-note {
