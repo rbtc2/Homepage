@@ -9,7 +9,7 @@ import { ProgramInquiryButton, ProgramInquiryProvider } from '@/components/partn
 import ScrollToButton from '@/components/partnerships/ScrollToButton';
 
 const SECTION_NAV = [
-  { id: 'pp-section-01', label: '문화강사 소개' },
+  { id: 'pp-section-01', label: '소개' },
   { id: 'pp-section-02', label: '프로그램의 차별성' },
   { id: 'pp-section-03', label: '참여 대상' },
   { id: 'pp-section-04', label: '프로그램 소개' },
@@ -53,7 +53,7 @@ const PROGRAMS = [
   {
     id: 'matryoshka',
     href: '/partnerships/programs/matryoshka',
-    category: 'Russia · Art & Craft',
+    category: 'Russia · Arts & Craft',
     title: '마트료시카의 세계로 떠나는 여행',
     lede: '작은 인형에 담아보는 러시아의 문화와 나만의 이야기.',
     status: 'open',
@@ -98,7 +98,7 @@ const PROGRAMS = [
   },
   {
     id: 'felt-fox',
-    category: 'Mongolia · Art & Craft',
+    category: 'Mongolia · Arts & Craft',
     title: '몽골 여우 펠트 인형',
     lede: '양털을 다듬어 만드는 작은 여우로 만나는 몽골의 손맛.',
     status: 'soon',
@@ -157,7 +157,7 @@ export default function PartnershipProgramsPage() {
       <section className="pp-band" id="pp-section-01" aria-labelledby="pp-section-01-title">
         <div className="pp-wrap pp-split">
           <div>
-            <p className="pp-kicker">Section 01 · 문화강사 소개</p>
+            <p className="pp-kicker">Section 01 · 소개</p>
             <h2 id="pp-section-01-title">
               문화를 전하는 사람,
               <br />
@@ -274,8 +274,8 @@ export default function PartnershipProgramsPage() {
             다채로운 경험.
           </h2>
           <p className="pp-lede pp-lede--spaced">
-            세계 곳곳의 문화를 전문 문화강사와 함께 경험해 보세요. 참여 대상과 연령, 모임의
-            목적에 따라 다양한 문화 프로그램을 만나보실 수 있습니다.
+            세계 곳곳의 문화를 전문 문화강사와 함께 경험해 보세요. 참여자의 연령과 관심사,
+            모임의 목적에 맞는 다양한 문화체험 프로그램을 만나보실 수 있습니다.
           </p>
           <ProgramShowcase
             programs={PROGRAMS}
@@ -297,8 +297,8 @@ export default function PartnershipProgramsPage() {
             어렵지 않게 시작하세요.
           </h2>
           <p className="pp-lede pp-lede--spaced">
-            기업의 워크숍부터 작은 모임의 특별활동까지. 참여 인원과 목적에 맞는 프로그램을 선택해
-            주세요. 월드라이츠가 프로그램 준비부터 운영까지 함께합니다.
+            기업 워크숍부터 소규모 모임까지, 참여 인원과 목적에 맞는 프로그램을 선택해 주세요.
+            월드라이츠가 프로그램 준비부터 운영까지 함께합니다.
           </p>
           <div className="pp-steps">
             <article className="pp-step">
@@ -308,13 +308,13 @@ export default function PartnershipProgramsPage() {
             </article>
             <article className="pp-step">
               <p className="pp-step__num">Step 02</p>
-              <h3>맞춤 견적 신청</h3>
-              <p>참여 인원과 희망 조건을 입력하고 예상 견적을 받아보세요.</p>
+              <h3>예상 견적 확인</h3>
+              <p>참여 인원과 희망 조건을 입력하고 예상 비용을 확인해 보세요.</p>
             </article>
             <article className="pp-step">
               <p className="pp-step__num">Step 03</p>
-              <h3>일정 및 세부사항 협의</h3>
-              <p>월드라이츠 담당자와 함께 일정, 장소, 세부 프로그램을 확정합니다.</p>
+              <h3>신청 및 세부사항 협의</h3>
+              <p>프로그램 신청 후 담당자와 일정, 장소, 비용 및 세부 운영 내용을 협의합니다.</p>
             </article>
             <article className="pp-step">
               <p className="pp-step__num">Step 04</p>
@@ -323,7 +323,7 @@ export default function PartnershipProgramsPage() {
             </article>
           </div>
           <p className="pp-note">
-            견적 신청만으로 프로그램 예약이나 결제가 확정되지 않습니다.
+            예상 견적 확인 및 프로그램 신청만으로 예약이나 결제가 확정되지 않습니다.
           </p>
         </div>
       </section>
