@@ -56,8 +56,7 @@ export default function ProjectsCatalog() {
               alt="월드라이츠 예비 강사진"
               fill
               priority
-              sizes="(max-width: 900px) 100vw, 800px"
-              quality={90}
+              unoptimized
               className="pj-hero__img"
             />
           </div>
@@ -110,8 +109,7 @@ export default function ProjectsCatalog() {
                 src="/images/projects/cultural-instructors.webp"
                 alt="문화강사 양성 수업에서 강사가 참여자들에게 설명하는 장면"
                 fill
-                sizes="(max-width: 900px) 100vw, 750px"
-                quality={90}
+                unoptimized
                 className="pj-feature__img"
               />
             </div>
