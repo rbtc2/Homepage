@@ -719,6 +719,19 @@
   color: var(--pp-muted);
 }
 
+.pp-programs .pp-faq__a {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 901px) {
+  .pp-programs .pp-faq__a {
+    max-width: 64em;
+    white-space: pre-line;
+    text-wrap: pretty;
+  }
+}
+
 .pp-cta {
   padding: 88px 0 96px;
   background: var(--pp-ink);

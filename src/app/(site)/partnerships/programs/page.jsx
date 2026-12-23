@@ -353,7 +353,12 @@ export default function PartnershipProgramsPage() {
         <div className="pp-wrap">
           <p className="pp-kicker">Section 06 · 자주 묻는 질문</p>
           <h2 id="pp-section-06-title">궁금한 점이 있으신가요?</h2>
-          <ProgramFaq items={FAQ_ITEMS} />
+          <ProgramFaq
+            items={FAQ_ITEMS.map(({ question, answer }) => ({
+              question,
+              answer: answer.replace(/(?<!^네|^아닙니다)\. /g, '.\n'),
+            }))}
+          />
         </div>
       </section>
 
