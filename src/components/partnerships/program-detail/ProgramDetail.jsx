@@ -82,7 +82,7 @@ export function ProgramDetail({ locale, documents }) {
           </div>
           <div className="pd-frame">
             <Image
-              src="/images/programs/matryoshka.webp"
+              src="/images/programs/matryoshka-about.webp"
               alt={copy.aboutAlt}
               fill
               sizes="(max-width: 900px) 100vw, 520px"
