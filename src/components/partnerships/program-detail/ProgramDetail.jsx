@@ -85,8 +85,7 @@ export function ProgramDetail({ locale, documents }) {
               src="/images/programs/matryoshka-about.webp"
               alt={copy.aboutAlt}
               fill
-              sizes="(max-width: 900px) 100vw, 520px"
-              quality={85}
+              unoptimized
               className="pd-hero__img"
             />
           </div>
